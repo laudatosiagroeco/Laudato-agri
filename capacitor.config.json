@@ -1,0 +1,6 @@
+{
+  "appId": "com.laudatosi.agriapp",
+  "appName": "Gestion agricole",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
