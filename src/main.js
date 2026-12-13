@@ -679,7 +679,7 @@ const catalogData = {
       'À partir de J+3 mois ': 'contrôler la croissance et sélectionner les rejets.',
       'À la formation du régime' : 'surveiller le développement des fruits.',
       'À maturité' : 'récolter les régimes.'
-    ]
+    ],
   },
 
   'CULT-BAS-007': {
