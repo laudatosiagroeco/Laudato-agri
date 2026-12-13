@@ -17,19 +17,23 @@ export async function login(email, password) {
   });
 }
 
-// Déconnexion
+// Déconnexion locale
 export async function logout() {
-  return await supabase.auth.signOut();
+  return await supabase.auth.signOut({
+    scope: 'local'
+  });
 }
 
-// Récupérer le compte connecté
+// Récupérer la session conservée sur le téléphone
 export async function getCurrentUser() {
-  const { data, error } = await supabase.auth.getUser();
+  const { data, error } = await supabase.auth.getSession();
+
   if (error) throw error;
-  return data.user;
+
+  return data.session?.user ?? null;
 }
 
-// Récupérer ou créer l'exploitation de l'agriculteur
+// Récupérer ou créer l'exploitation
 export async function getOrCreateFarm(farmName = 'Mon exploitation') {
   const user = await getCurrentUser();
 
