@@ -732,6 +732,40 @@ if (page === 'crops')
     `;
   }
 
+  if (page === 'catalog') {
+    const crops = [
+      ['CULT-AIL-001', 'Ail', '🧄'],
+      ['CULT-ARA-002', 'Arachide', '🥜'],
+      ['CULT-AUB-AFR-003', 'Aubergine africaine (Jaxatu)', '🟢'],
+      ['CULT-AUB-VIO-004', 'Aubergine violette', '🍆'],
+      ['CULT-AVO-005', 'Avocatier', '🥑']
+    ];
+
+    return `
+      <div class="panel">
+        <h3>Catalogue agronomique biologique</h3>
+        <p class="muted">
+          Fiches techniques adaptées aux conditions agricoles du Sénégal.
+        </p>
+      </div>
+
+      <div class="grid-two">
+        ${crops.map(([id, name, emoji]) => `
+          <div class="panel">
+            <div class="panel-head">
+              <h3>${emoji} ${name}</h3>
+            </div>
+            <p class="muted">Référence : ${id}</p>
+            <button class="primary"
+              data-crop-info="${id}">
+              Consulter la fiche
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  
   return '';
 }
 
