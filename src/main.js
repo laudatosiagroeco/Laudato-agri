@@ -794,3 +794,238 @@ function openForm(kind) {
       ['unit', 'Unité (ha, m²)'],
       ['soil', 'Type de sol']
   
+    ],
+    crops: [
+      ['name', 'Culture'],
+      ['variety', 'Variété'],
+      ['plot', 'Parcelle'],
+      ['sowing', 'Date de semis']
+    ],
+    animals: [
+      ['species', 'Espèce'],
+      ['count', 'Effectif'],
+      ['category', 'Catégorie / lot'],
+      ['note', 'Notes']
+    ],
+    stocks: [
+      ['name', 'Article'],
+      ['quantity', 'Quantité'],
+      ['unit', 'Unité'],
+      ['category', 'Catégorie']
+    ],
+    sales: [
+      ['product', 'Produit vendu'],
+      ['customer', 'Client'],
+      ['amount', 'Montant'],
+      ['date', 'Date']
+    ],
+    expenses: [
+      ['label', 'Désignation'],
+      ['category', 'Catégorie'],
+      ['amount', 'Montant'],
+      ['date', 'Date']
+    ],
+    tasks: [
+      ['title', 'Tâche'],
+      ['date', 'Date prévue'],
+      ['responsible', 'Responsable'],
+      ['status', 'Statut']
+    ]
+  };
+
+  if (!defs[kind]) return;
+
+  const fields = defs[kind];
+  const overlay = document.createElement('div');
+
+  overlay.style.cssText = `
+    position:fixed;inset:0;background:#0008;z-index:9999;
+    display:flex;align-items:center;justify-content:center;
+    padding:16px;overflow:auto
+  `;
+
+  overlay.innerHTML = `
+    <div class="panel settings-panel"
+      style="width:100%;max-width:480px;max-height:90vh;overflow:auto">
+      <h3>Nouvel enregistrement</h3>
+
+      <form id="itemForm">
+        ${fields.map(([key, label]) => `
+          <label>
+            ${esc(label)}
+            <input name="${key}"
+              type="${['date', 'sowing'].includes(key) ? 'date' :
+                ['area', 'count', 'quantity', 'amount'].includes(key) ? 'number' : 'text'}"
+              ${['area', 'count', 'quantity', 'amount'].includes(key) ? 'step="any"' : ''}
+              required="${['name', 'species', 'product', 'label', 'title'].includes(key)}">
+          </label>
+        `).join('')}
+
+        <div class="button-row">
+          <button class="primary" type="submit">Enregistrer</button>
+          <button class="file-btn" type="button" id="cancelForm">Annuler</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  overlay.querySelector('#cancelForm').addEventListener('click', () => {
+    overlay.remove();
+  });
+
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) overlay.remove();
+  });
+
+  overlay.querySelector('#itemForm').addEventListener('submit', event => {
+    event.preventDefault();
+
+    const formData = new FormData(event.target);
+    const item = {
+      id: (globalThis.crypto?.randomUUID?.() ||
+        `${Date.now()}-${Math.random().toString(36).slice(2)}`)
+    };
+
+    for (const [key] of fields) {
+      item[key] = String(formData.get(key) || '').trim();
+    }
+
+    db[kind].push(item);
+    overlay.remove();
+    save();
+  });
+}
+
+function removeItem(kind, id) {
+  if (!Array.isArray(db[kind])) return;
+
+  if (!confirm('Voulez-vous vraiment supprimer cet enregistrement ?')) {
+    return;
+  }
+
+  db[kind] = db[kind].filter(item => String(item.id) !== String(id));
+  save();
+}
+
+function saveFarm() {
+  const name = document.querySelector('#farmName');
+  const country = document.querySelector('#farmCountry');
+  const currency = document.querySelector('#farmCurrency');
+
+  if (!name || !country || !currency) return;
+
+  db.farm.name = name.value.trim() || 'Mon exploitation';
+  db.farm.country = country.value.trim() || 'Sénégal';
+  db.farm.currency = currency.value.trim() || 'FCFA';
+
+  save();
+  alert('Informations de l’exploitation enregistrées.');
+}
+
+function exportData() {
+  const content = JSON.stringify(db, null, 2);
+  const blob = new Blob([content], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = `LAUDATO-AGRI-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+
+      if (!imported || typeof imported !== 'object') {
+        throw new Error('Fichier invalide.');
+      }
+
+      if (!confirm('Importer cette sauvegarde ? Les données actuelles seront remplacées.')) {
+        event.target.value = '';
+        return;
+      }
+
+      db = normalize(imported);
+      save();
+
+      alert('Sauvegarde importée avec succès.');
+    } catch (error) {
+      alert('Impossible de lire cette sauvegarde : ' + error.message);
+    }
+
+    event.target.value = '';
+  };
+
+  reader.onerror = () => {
+    alert('Erreur lors de la lecture du fichier.');
+    event.target.value = '';
+  };
+
+  reader.readAsText(file);
+}
+
+async function signOut() {
+  if (!confirm('Voulez-vous vous déconnecter ?')) return;
+
+  saveLocal();
+
+  try {
+    await logout();
+  } catch (error) {
+    console.error('Déconnexion :', error);
+  }
+
+  currentUser = null;
+  currentFarm = null;
+  cloudReady = false;
+  db = clone(empty);
+  page = 'dashboard';
+  authMessage = 'Vous êtes déconnecté.';
+
+  renderAuth();
+}
+
+window.addEventListener('online', async () => {
+  if (currentUser) {
+    await initializeAccount(currentUser);
+  } else {
+    setSyncStatus('Connecté');
+  }
+});
+
+window.addEventListener('offline', () => {
+  setSyncStatus('Hors connexion');
+});
+
+async function start() {
+  try {
+    const user = await getCurrentUser();
+
+    if (user) {
+      await initializeAccount(user);
+    } else {
+      renderAuth();
+    }
+  } catch (error) {
+    console.error('Démarrage :', error);
+    authMessage = 'Impossible de récupérer la session. Connectez-vous à nouveau.';
+    renderAuth();
+  }
+}
+
+start();
+
