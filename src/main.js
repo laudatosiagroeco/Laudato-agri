@@ -252,6 +252,7 @@ const titles = {
   dashboard: 'Tableau de bord',
   plots: 'Parcelles',
   crops: 'Cultures',
+  catalog: 'Catalogue agronomique',
   animals: 'Élevage',
   stocks: 'Stocks',
   sales: 'Ventes',
