@@ -676,7 +676,7 @@ const catalogData = {
       'J+7 à J+15' , 'contrôler la reprise.',
       'J+30 ', 'désherber et vérifier l’humidité du sol.',
       'Chaque mois' , 'pailler, apporter du compost si nécessaire et surveiller les ravageurs.',
-      'À partir de J+3 mois ': 'contrôler la croissance et sélectionner les rejets.',
+      'À partir de J+3 mois ','contrôler la croissance et sélectionner les rejets.',
       'À la formation du régime' , 'surveiller le développement des fruits.',
       'À maturité' , 'récolter les régimes.'
     ]
