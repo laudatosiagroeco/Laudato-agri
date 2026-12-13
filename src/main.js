@@ -498,6 +498,158 @@ function render() {
     ?.addEventListener('click', signOut);
 }
 
+const catalogData = {
+  'CULT-AIL-001': {
+    name: 'Ail',
+    scientificName: 'Allium sativum',
+    family: 'Amaryllidacées',
+    type: 'Culture maraîchère',
+    varieties: ['Gandiol', 'Mali', 'Cap-Vert', 'Jamaïque', 'Blanc d’Égypte 5'],
+    climate: 'Saison fraîche et sèche. Au Sénégal, privilégier généralement les plantations d’octobre à décembre.',
+    soil: 'Sol léger, sablo-limoneux, fertile et bien drainé.',
+    sowing: 'Plantation directe des caïeux sains. Profondeur de 3 à 5 cm.',
+    spacing: '20 cm entre les lignes et 10 cm entre les plants.',
+    fertility: 'Compost bien mûr avant plantation. Éviter le fumier frais et les excès d’azote. Veiller à une bonne disponibilité du potassium.',
+    irrigation: 'Arrosages réguliers sans excès. Réduire l’eau à l’approche de la maturité.',
+    maintenance: 'Désherbage régulier, paillage léger et surveillance du développement des bulbes.',
+    pests: 'Surveiller les thrips, la rouille et les pourritures. Utiliser des caïeux sains, pratiquer la rotation et éviter l’humidité excessive.',
+    harvest: 'Récolter lorsque les feuilles jaunissent et sèchent. Sécher les bulbes à l’ombre dans un endroit ventilé.',
+    cycle: 'Environ 4 à 5 mois.',
+    yield: 'Objectif indicatif : 6 à 9 tonnes/ha, selon variété, sol et conduite.',
+    calendar: [
+      ['J-15 à J-7', 'Préparer le sol et incorporer le compost mûr.'],
+      ['J0', 'Planter les caïeux.'],
+      ['J+15 à J+25', 'Contrôler la levée et les manques.'],
+      ['J+25 à J+35', 'Premier désherbage.'],
+      ['J+40 à J+50', 'Observer la croissance et la nutrition.'],
+      ['J+60 à J+75', 'Désherber et surveiller les ravageurs.'],
+      ['J+80 à J+100', 'Accompagner le grossissement des bulbes.'],
+      ['J+100 à J+150', 'Surveiller la maturité, récolter et sécher.']
+    ]
+  },
+
+  'CULT-ARA-002': {
+    name: 'Arachide',
+    scientificName: 'Arachis hypogaea',
+    family: 'Fabacées',
+    type: 'Légumineuse',
+    varieties: ['55-437', 'Fleur 11', 'GH 119-20', '73-33'],
+    climate: 'Culture de saison des pluies, adaptée aux températures chaudes.',
+    soil: 'Sol sableux ou sablo-limoneux, meuble et bien drainé.',
+    sowing: 'Semis direct à 3 à 5 cm de profondeur, au début de l’hivernage.',
+    spacing: '40 à 50 cm entre les lignes et 15 à 20 cm sur la ligne.',
+    fertility: 'Compost mûr avant semis. La plante fixe l’azote atmosphérique. Éviter les excès d’azote. Corriger les carences en calcium uniquement si nécessaire.',
+    irrigation: 'Maintenir une humidité suffisante pendant la floraison et la formation des gousses. Éviter l’engorgement.',
+    maintenance: 'Premier sarclage 15 à 20 jours après levée. Éviter de perturber les gynophores qui pénètrent dans le sol.',
+    pests: 'Surveiller les pucerons, chenilles, cercosporiose et rouille. Utiliser des semences saines et pratiquer la rotation.',
+    harvest: 'Arracher à maturité, sécher correctement les gousses et stocker dans un endroit sec.',
+    cycle: 'Environ 80 à 120 jours selon la variété.',
+    yield: 'Objectif indicatif : 1 à 2 tonnes/ha en fonction de la variété et des conditions.',
+    calendar: [
+      ['J-15 à J-7', 'Préparer le sol et apporter le compost mûr.'],
+      ['J0', 'Semer avec les premières pluies utiles.'],
+      ['J+7 à J+10', 'Contrôler la levée.'],
+      ['J+15 à J+20', 'Premier sarclage.'],
+      ['J+25 à J+35', 'Deuxième sarclage si nécessaire.'],
+      ['J+35 à J+45', 'Surveiller la floraison.'],
+      ['J+45 à J+60', 'Protéger les gynophores et contrôler les ravageurs.'],
+      ['J+60 à J+85', 'Surveiller le remplissage des gousses.'],
+      ['J+80 à J+120', 'Vérifier la maturité et récolter.']
+    ]
+  },
+
+  'CULT-AUB-AFR-003': {
+    name: 'Aubergine africaine (Jaxatu)',
+    scientificName: 'Solanum aethiopicum',
+    family: 'Solanacées',
+    type: 'Légume-fruit',
+    varieties: ['Kalaha F1', 'Meketan F1', 'Ngalam'],
+    climate: 'Culture de climat chaud, adaptée aux conditions tropicales.',
+    soil: 'Sol sablo-limoneux à limoneux, profond, fertile et bien drainé.',
+    sowing: 'Semis en pépinière sur planches. Repiquer lorsque les plants ont environ 5 à 7 vraies feuilles.',
+    spacing: 'Environ 80 cm entre les lignes et 80 cm entre les plants, à ajuster selon la variété.',
+    fertility: 'Compost mûr avant repiquage. Apports organiques fractionnés selon la vigueur. Éviter les excès d’azote.',
+    irrigation: 'Arrosage régulier au goutte-à-goutte. Maintenir une humidité stable sans excès.',
+    maintenance: 'Désherbage, paillage, surveillance de la floraison et récoltes régulières.',
+    pests: 'Surveiller les pucerons, aleurodes, acariens, thrips, chenilles et nématodes. Pratiquer la rotation avec des cultures non solanacées.',
+    harvest: 'Récolter les fruits fermes régulièrement, avant leur vieillissement.',
+    cycle: 'Premières récoltes souvent 50 à 80 jours après repiquage, selon variété.',
+    yield: 'Objectif indicatif : 20 à 30 tonnes/ha, selon variété et conduite.',
+    calendar: [
+      ['J-7', 'Préparer la planche de pépinière.'],
+      ['J0', 'Semer en pépinière.'],
+      ['J+7 à J+14', 'Surveiller la levée.'],
+      ['J+20', 'Contrôler l’état sanitaire et l’arrosage.'],
+      ['J+30 à J+45', 'Repiquer les plants suffisamment développés.'],
+      ['Repiquage +7 jours', 'Contrôler la reprise.'],
+      ['Repiquage +15 jours', 'Désherber et pailler.'],
+      ['Repiquage +20 à 30 jours', 'Évaluer les besoins en fertilisation organique.'],
+      ['Repiquage +50 à 80 jours', 'Surveiller les premières récoltes.'],
+      ['Ensuite', 'Récolter régulièrement et surveiller les ravageurs.']
+    ]
+  },
+
+  'CULT-AUB-VIO-004': {
+    name: 'Aubergine violette',
+    scientificName: 'Solanum melongena',
+    family: 'Solanacées',
+    type: 'Légume-fruit',
+    varieties: ['Black Beauty', 'Long Purple', 'Types japonais', 'Hybrides F1 disponibles localement'],
+    climate: 'Culture de climat chaud, avec une bonne exposition au soleil.',
+    soil: 'Sol profond, fertile, sablo-limoneux à limoneux et bien drainé.',
+    sowing: 'Semis en pépinière sur planches. Repiquage à 5 à 7 vraies feuilles.',
+    spacing: 'Environ 80 cm entre les lignes et 60 cm entre les plants.',
+    fertility: 'Compost mûr avant plantation et apports organiques fractionnés. Éviter les excès d’azote.',
+    irrigation: 'Arrosage régulier au goutte-à-goutte. Éviter les alternances de sécheresse et d’excès d’eau.',
+    maintenance: 'Désherbage, paillage, tuteurage si nécessaire et récoltes fréquentes.',
+    pests: 'Surveiller les acariens, pucerons, aleurodes, thrips, chenilles, flétrissement bactérien et nématodes. Respecter la rotation.',
+    harvest: 'Récolter les fruits brillants et fermes, plusieurs fois par semaine.',
+    cycle: 'Premières récoltes souvent 45 à 60 jours après repiquage, selon variété.',
+    yield: 'Objectif indicatif : 25 à 40 tonnes/ha selon variété et conditions.',
+    calendar: [
+      ['J-7', 'Préparer la pépinière.'],
+      ['J0', 'Semer sur planche.'],
+      ['J+7 à J+14', 'Contrôler la levée.'],
+      ['J+20', 'Surveiller la croissance des plants.'],
+      ['J+30 à J+45', 'Repiquer les plants prêts.'],
+      ['Repiquage +7 jours', 'Contrôler la reprise.'],
+      ['Repiquage +15 jours', 'Désherber et pailler.'],
+      ['Repiquage +20 à 30 jours', 'Évaluer les besoins nutritifs.'],
+      ['Repiquage +45 à 60 jours', 'Surveiller les premières récoltes.'],
+      ['Ensuite', 'Récolter régulièrement et surveiller les ravageurs.']
+    ]
+  },
+
+  'CULT-AVO-005': {
+    name: 'Avocatier',
+    scientificName: 'Persea americana',
+    family: 'Lauracées',
+    type: 'Arbre fruitier',
+    varieties: ['Hass', 'Fuerte', 'Lula', 'Zutano'],
+    climate: 'Choisir une variété adaptée aux conditions locales. Protéger les jeunes arbres des vents desséchants.',
+    soil: 'Sol profond, aéré et très bien drainé. Sensible à l’engorgement et à la salinité.',
+    sowing: 'Privilégier les plants greffés provenant d’une pépinière fiable. Le semis de noyau sert surtout à produire des porte-greffes.',
+    spacing: 'Environ 8 m × 8 m, à adapter à la variété et au système de conduite.',
+    fertility: 'Apporter du compost bien mûr dans le trou de plantation et en entretien. Ne jamais mettre de fumier frais contre les racines.',
+    irrigation: 'Arrosages réguliers et modérés. Élargir progressivement la zone humidifiée avec la croissance de l’arbre.',
+    maintenance: 'Paillage sans contact avec le tronc, protection contre le vent, taille de formation et suppression des rejets du porte-greffe.',
+    pests: 'Surveiller les pourritures racinaires, notamment Phytophthora, l’anthracnose, les cochenilles et les acariens. Priorité au drainage et aux plants sains.',
+    harvest: 'Récolte variable selon variété, âge de l’arbre et conditions locales.',
+    cycle: 'Première production possible vers 3 à 5 ans avec un plant greffé.',
+    yield: 'Pas de rendement fixe à annoncer sans référence locale par variété et âge de l’arbre.',
+    calendar: [
+      ['Avant plantation', 'Préparer un emplacement profond et bien drainé.'],
+      ['J0', 'Planter le jeune arbre greffé.'],
+      ['J+7', 'Vérifier la reprise et l’humidité du sol.'],
+      ['J+15', 'Contrôler le paillage et l’arrosage.'],
+      ['Chaque mois', 'Surveiller la croissance et l’état sanitaire.'],
+      ['Tous les 2 à 3 mois', 'Évaluer les besoins en compost.'],
+      ['Avant floraison', 'Vérifier l’état hydrique et sanitaire.'],
+      ['Après récolte', 'Contrôler l’arbre et préparer l’entretien suivant.']
+    ]
+  }
+};
+
 function pageContent() {
   if (page === 'dashboard') {
 
