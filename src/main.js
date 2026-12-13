@@ -1054,7 +1054,13 @@ if (page === 'crops')
       ['CULT-ARA-002', 'Arachide', '🥜'],
       ['CULT-AUB-AFR-003', 'Aubergine africaine (Jaxatu)', '🟢'],
       ['CULT-AUB-VIO-004', 'Aubergine violette', '🍆'],
-      ['CULT-AVO-005', 'Avocatier', '🥑']
+      ['CULT-AVO-005', 'Avocatier', '🥑'],
+['CULT-BAN-006', 'Bananier', '🍌'],
+['CULT-BAS-007', 'Basilic', '🌿'],
+['CULT-BET-008', 'Betterave', '🫜'],
+['CULT-BIS-009', 'Bissap (oseille de Guinée)', '🌺'],
+['CULT-BRO-010', 'Brocoli', '🥦']
+      
     ];
 
     if (selectedCatalogCrop && catalogData[selectedCatalogCrop]) {
