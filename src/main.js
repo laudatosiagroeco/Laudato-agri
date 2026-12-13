@@ -894,6 +894,7 @@ if (page === 'crops')
     `;
   }
 
+  
   if (page === 'catalog') {
     const crops = [
       ['CULT-AIL-001', 'Ail', '🧄'],
@@ -902,6 +903,75 @@ if (page === 'crops')
       ['CULT-AUB-VIO-004', 'Aubergine violette', '🍆'],
       ['CULT-AVO-005', 'Avocatier', '🥑']
     ];
+
+    if (selectedCatalogCrop && catalogData[selectedCatalogCrop]) {
+      const c = catalogData[selectedCatalogCrop];
+
+      return `
+        <div class="panel">
+          <button class="primary" data-catalog-back>
+            ← Retour au catalogue
+          </button>
+
+          <h2>${esc(c.name)}</h2>
+          <p class="muted">${esc(c.scientificName)} · ${esc(c.family)}</p>
+          <p>${esc(c.type)}</p>
+        </div>
+
+        <div class="panel">
+          <h3>🌱 Variétés</h3>
+          <p>${c.varieties.map(v => esc(v)).join(' · ')}</p>
+        </div>
+
+        <div class="panel">
+          <h3>☀️ Conditions de culture</h3>
+          <p><b>Climat :</b> ${esc(c.climate)}</p>
+          <p><b>Sol :</b> ${esc(c.soil)}</p>
+        </div>
+
+        <div class="panel">
+          <h3>🌿 Installation de la culture</h3>
+          <p><b>Semis et plantation :</b> ${esc(c.sowing)}</p>
+          <p><b>Espacement :</b> ${esc(c.spacing)}</p>
+        </div>
+
+        <div class="panel">
+          <h3>♻️ Conduite biologique</h3>
+          <p><b>Fertilité :</b> ${esc(c.fertility)}</p>
+          <p><b>Irrigation :</b> ${esc(c.irrigation)}</p>
+          <p><b>Entretien :</b> ${esc(c.maintenance)}</p>
+        </div>
+
+        <div class="panel">
+          <h3>🐛 Protection biologique</h3>
+          <p>${esc(c.pests)}</p>
+        </div>
+
+        <div class="panel">
+          <h3>🧺 Récolte et rendement</h3>
+          <p><b>Cycle :</b> ${esc(c.cycle)}</p>
+          <p><b>Récolte :</b> ${esc(c.harvest)}</p>
+          <p><b>Rendement indicatif :</b> ${esc(c.yield)}</p>
+        </div>
+
+        <div class="panel">
+          <h3>📅 Calendrier des travaux</h3>
+          ${c.calendar.map(([date, work]) => `
+            <div class="task-line">
+              <span class="task-bullet"></span>
+              <div>
+                <b>${esc(date)}</b>
+                <p>${esc(work)}</p>
+              </div>
+            </div>
+          `).join('')}
+          <p class="muted">
+            Calendrier indicatif. Les dates seront calculées
+            à partir du semis ou de la plantation.
+          </p>
+        </div>
+      `;
+    }
 
     return `
       <div class="panel">
@@ -927,6 +997,7 @@ if (page === 'crops')
       </div>
     `;
   }
+
   
   return '';
 }
