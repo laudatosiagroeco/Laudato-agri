@@ -653,16 +653,6 @@ const catalogData = {
     ]
   },
   
-  
-    entretenir la culture.',
-      'J+60 à J+80 ','récolter éventuellement les jeunes feuilles.',
-      'J+90 à J+120 ','surveiller la floraison et le développement des calices.',
-      'J+120 à J+165' , 'récolter les calices selon leur maturité.',
-      'Après récolte ','sécher, trier et stocker au sec.'
-    ]
-  },
-
-  
   'CULT-BAN-006': {
     name: 'Bananier',
     scientificName: 'Musa spp.',
