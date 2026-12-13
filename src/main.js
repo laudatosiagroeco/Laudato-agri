@@ -827,7 +827,6 @@ crops: [
   ['notes', 'Observations agronomiques']
 ],
   
-    ],
     animals: [
       ['species', 'Espèce'],
       ['count', 'Effectif'],
