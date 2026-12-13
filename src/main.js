@@ -591,11 +591,31 @@ function pageContent() {
       ['name', 'area', 'unit', 'soil'],
       ['Nom de la parcelle', 'Superficie', 'Unité (ha, m²)', 'Type de sol']);
 
-  if (page === 'crops')
-    return listPage('Suivi des cultures', 'crops',
-      'Ajouter une culture',
-      ['name', 'variety', 'plot', 'sowing'],
-      ['Culture', 'Variété', 'Parcelle', 'Date de semis']);
+  
+if (page === 'crops')
+  return listPage('Suivi des cultures', 'crops',
+    'Ajouter une culture',
+    [
+      'name',
+      'variety',
+      'plot',
+      'sowing',
+      'transplanting',
+      'productionMode',
+      'expectedHarvest',
+      'notes'
+    ],
+    [
+      'Culture',
+      'Variété',
+      'Parcelle',
+      'Date de semis',
+      'Date de repiquage',
+      'Mode de production',
+      'Récolte prévue',
+      'Observations'
+    ]);
+
 
   if (page === 'animals')
     return listPage('Cheptel et élevage', 'animals',
