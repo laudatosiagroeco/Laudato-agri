@@ -475,6 +475,14 @@ function render() {
     )
   );
 
+  app.querySelectorAll('[data-crop-info]').forEach(b =>
+    b.addEventListener('click', () => {
+      const cropId = b.dataset.cropInfo;
+      alert('Fiche agronomique : ' + cropId +
+        '\nLa fiche détaillée sera intégrée dans la prochaine étape.');
+    })
+  );
+  
   app.querySelector('#exportBtn')
     ?.addEventListener('click', exportData);
 
