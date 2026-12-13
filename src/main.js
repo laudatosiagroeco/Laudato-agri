@@ -1399,7 +1399,7 @@ const crops = [
   ['CULT-COR-023', 'Corossolier', '🍈'],
   ['CULT-COU-024', 'Courge', '🎃'],
   ['CULT-COU-025', 'Courgette', '🥒'
-];
+],
 
     ];
 
