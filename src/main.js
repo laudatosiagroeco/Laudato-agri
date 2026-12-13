@@ -731,7 +731,7 @@ const catalogData = {
     yield: 'Objectif indicatif de 15 à 25 tonnes par hectare en bonnes conditions. À vérifier localement.',
     calendar: [
       'J-10 à J-7' , 'préparer le sol et incorporer le compost mûr.',
-      'J0' : 'effectuer le semis direct.',
+      'J0' , 'effectuer le semis direct.',
       'J+7 à J+12' , 'surveiller la levée.',
       'J+15 à J+20' , 'éclaircir les plants.',
       'J+20 à J+30 ','premier désherbage.',
