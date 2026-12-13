@@ -1372,18 +1372,35 @@ if (page === 'crops')
 
   
   if (page === 'catalog') {
-    const crops = [
-      ['CULT-AIL-001', 'Ail', '🧄'],
-      ['CULT-ARA-002', 'Arachide', '🥜'],
-      ['CULT-AUB-AFR-003', 'Aubergine africaine (Jaxatu)', '🟢'],
-      ['CULT-AUB-VIO-004', 'Aubergine violette', '🍆'],
-      ['CULT-AVO-005', 'Avocatier', '🥑'],
-['CULT-BAN-006', 'Bananier', '🍌'],
-['CULT-BAS-007', 'Basilic', '🌿'],
-['CULT-BET-008', 'Betterave', '🫜'],
-['CULT-BIS-009', 'Bissap (oseille de Guinée)', '🌺'],
-['CULT-BRO-010', 'Brocoli', '🥦']
-      
+    
+const crops = [
+  ['CULT-AIL-001', 'Ail', '🧄'],
+  ['CULT-ARA-002', 'Arachide', '🥜'],
+  ['CULT-AUB-AFR-003', 'Aubergine africaine (Jaxatu)', '🟢'],
+  ['CULT-AUB-VIO-004', 'Aubergine violette', '🍆'],
+  ['CULT-AVO-005', 'Avocatier', '🥑'],
+  ['CULT-BAN-006', 'Bananier', '🍌'],
+  ['CULT-BAS-007', 'Basilic', '🌿'],
+  ['CULT-BET-008', 'Betterave', '🫜'],
+  ['CULT-BIS-009', 'Bissap (oseille de Guinée)', '🌺'],
+  ['CULT-BRO-010', 'Brocoli', '🥦'],
+  ['CULT-CAR-011', 'Carotte', '🥕'],
+  ['CULT-CEL-012', 'Céleri', '🌿'],
+  ['CULT-CHO-CAB-013', 'Chou cabus (chou pommé)', '🥬'],
+  ['CULT-CHO-CHI-014', 'Chou chinois', '🥬'],
+  ['CULT-CHO-FLE-015', 'Chou-fleur', '🥦'],
+  ['CULT-CHO-RAV-016', 'Chou-rave', '🟢'],
+  ['CULT-CIT-017', 'Citronnelle', '🌾'],
+  ['CULT-CIT-018', 'Citronnier', '🍋'],
+  ['CULT-CLE-019', 'Clémentinier (clémentine)', '🍊'],
+  ['CULT-COC-020', 'Cocotier', '🥥'],
+  ['CULT-CON-021', 'Concombre', '🥒'],
+  ['CULT-COR-022', 'Coriandre', '🌿'],
+  ['CULT-COR-023', 'Corossolier', '🍈'],
+  ['CULT-COU-024', 'Courge', '🎃'],
+  ['CULT-COU-025', 'Courgette', '🥒'
+];
+
     ];
 
     if (selectedCatalogCrop && catalogData[selectedCatalogCrop]) {
