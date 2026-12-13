@@ -671,14 +671,14 @@ const catalogData = {
     cycle: 'La première récolte intervient généralement plusieurs mois après la plantation, selon la variété et les conditions de culture.',
     yield: 'Rendement très variable selon la variété, la densité, l’eau et la fertilité. Évaluer sur la parcelle.',
     calendar: [
-      'J-15 à J-7 : préparer les trous et incorporer le compost mûr.',
-      'J0 : planter les rejets ou vitroplants et arroser.',
-      'J+7 à J+15 : contrôler la reprise.',
-      'J+30 : désherber et vérifier l’humidité du sol.',
-      'Chaque mois : pailler, apporter du compost si nécessaire et surveiller les ravageurs.',
-      'À partir de J+3 mois : contrôler la croissance et sélectionner les rejets.',
-      'À la formation du régime : surveiller le développement des fruits.',
-      'À maturité : récolter les régimes.'
+      'J-15 à J-7' : 'préparer les trous et incorporer le compost mûr.',
+      'J0' : 'planter les rejets ou vitroplants et arroser.',
+      'J+7 à J+15' : 'contrôler la reprise.',
+      'J+30 ': 'désherber et vérifier l’humidité du sol.',
+      'Chaque mois' : 'pailler, apporter du compost si nécessaire et surveiller les ravageurs.',
+      'À partir de J+3 mois ': 'contrôler la croissance et sélectionner les rejets.',
+      'À la formation du régime' : 'surveiller le développement des fruits.',
+      'À maturité' : 'récolter les régimes.'
     ]
   },
 
@@ -700,15 +700,15 @@ const catalogData = {
     cycle: 'Première récolte possible environ 30 à 45 jours après le semis, selon les conditions.',
     yield: 'Dépend de la variété, du nombre de coupes et du débouché. Mesurer le rendement localement.',
     calendar: [
-      'J-7 : préparer la planche de pépinière avec du compost mûr.',
-      'J0 : semer en pépinière.',
-      'J+5 à J+10 : surveiller la levée.',
-      'J+15 à J+25 : entretenir les jeunes plants.',
-      'J+25 à J+35 : repiquer les plants suffisamment développés.',
-      'Après repiquage +7 jours : contrôler la reprise.',
-      'Après repiquage +15 à 20 jours : pincer les extrémités et désherber.',
-      'Après repiquage +30 à 45 jours : première récolte possible.',
-      'Ensuite : effectuer des coupes régulières.'
+      'J-7' : 'préparer la planche de pépinière avec du compost mûr.',
+      'J0 ': 'semer en pépinière.',
+      'J+5 à J+10' : 'surveiller la levée.',
+      'J+15 à J+25 ': 'entretenir les jeunes plants.',
+      'J+25 à J+35 ': 'repiquer les plants suffisamment développés.',
+      'Après repiquage +7 jours ':' contrôler la reprise.',
+      'Après repiquage +15 à 20 jours' : 'pincer les extrémités et désherber.',
+      'Après repiquage +30 à 45 jours' : 'première récolte possible.',
+      'Ensuite' : 'effectuer des coupes régulières.'
     ]
   },
 
@@ -730,14 +730,14 @@ const catalogData = {
     cycle: 'Environ 60 à 90 jours après le semis selon la variété et la saison.',
     yield: 'Objectif indicatif de 15 à 25 tonnes par hectare en bonnes conditions. À vérifier localement.',
     calendar: [
-      'J-10 à J-7 : préparer le sol et incorporer le compost mûr.',
-      'J0 : effectuer le semis direct.',
-      'J+7 à J+12 : surveiller la levée.',
-      'J+15 à J+20 : éclaircir les plants.',
-      'J+20 à J+30 : premier désherbage.',
-      'J+30 à J+45 : surveiller le début du grossissement des racines.',
-      'J+45 à J+60 : contrôler l’irrigation et l’état sanitaire.',
-      'J+60 à J+90 : récolter selon le calibre souhaité.'
+      'J-10 à J-7' : 'préparer le sol et incorporer le compost mûr.',
+      'J0' : 'effectuer le semis direct.',
+      'J+7 à J+12' : 'surveiller la levée.',
+      'J+15 à J+20' : 'éclaircir les plants.',
+      'J+20 à J+30 ': 'premier désherbage.',
+      'J+30 à J+45 ': 'surveiller le début du grossissement des racines.',
+      'J+45 à J+60' : 'contrôler l’irrigation et l’état sanitaire.',
+      'J+60 à J+90' :' récolter selon le calibre souhaité.'
     ]
   },
 
@@ -759,15 +759,15 @@ const catalogData = {
     cycle: 'La récolte des calices intervient généralement environ 90 à 165 jours après le semis selon la variété et les conditions.',
     yield: 'Production indicative de calices secs très variable, environ 250 à 1 000 kg/ha selon la variété et la conduite.',
     calendar: [
-      'J-7 : préparer la parcelle et incorporer le compost.',
-      'J0 : semer directement en poquets.',
-      'J+5 à J+10 : surveiller la levée.',
-      'J+15 à J+25 : éclaircir et désherber.',
-      'J+30 à J+45 : entretenir la culture.',
-      'J+60 à J+80 : récolter éventuellement les jeunes feuilles.',
-      'J+90 à J+120 : surveiller la floraison et le développement des calices.',
-      'J+120 à J+165 : récolter les calices selon leur maturité.',
-      'Après récolte : sécher, trier et stocker au sec.'
+      'J-7' : 'préparer la parcelle et incorporer le compost.',
+      'J0 ': 'semer directement en poquets.',
+      'J+5 à J+10 ': 'surveiller la levée.',
+      'J+15 à J+25 ': 'éclaircir et désherber.',
+      'J+30 à J+45 ': 'entretenir la culture.',
+      'J+60 à J+80 ': 'récolter éventuellement les jeunes feuilles.',
+      'J+90 à J+120 ': 'surveiller la floraison et le développement des calices.',
+      'J+120 à J+165' : 'récolter les calices selon leur maturité.',
+      'Après récolte ': 'sécher, trier et stocker au sec.'
     ]
   },
 
@@ -789,15 +789,15 @@ const catalogData = {
     cycle: 'Environ 50 à 80 jours après repiquage selon la variété et les températures.',
     yield: 'Objectif indicatif de 8 à 15 tonnes par hectare de pommes commercialisables en bonnes conditions. La chaleur peut fortement réduire le rendement.',
     calendar: [
-      'J-7 : préparer la planche de pépinière.',
-      'J0 : semer en pépinière.',
-      'J+5 à J+10 : surveiller la levée.',
-      'J+20 à J+30 : entretenir les jeunes plants.',
-      'J+25 à J+35 : repiquer les plants au stade adapté.',
-      'Après repiquage +7 jours : vérifier la reprise.',
-      'Après repiquage +15 à 25 jours : désherber et apporter du compost si nécessaire.',
-      'Après repiquage +30 à 45 jours : surveiller la formation de la pomme.',
-      'Après repiquage +50 à 80 jours : récolter selon la variété.'
+      'J-7' : 'préparer la planche de pépinière.',
+      'J0 ': 'semer en pépinière.',
+      'J+5 à J+10' :' surveiller la levée.',
+      'J+20 à J+30 ': 'entretenir les jeunes plants.',
+      'J+25 à J+35 ': 'repiquer les plants au stade adapté.',
+      'Après repiquage +7 jours' : 'vérifier la reprise.',
+      'Après repiquage +15 à 25 jours ': 'désherber et apporter du compost si nécessaire.',
+      'Après repiquage +30 à 45 jours ': 'surveiller la formation de la pomme.',
+      'Après repiquage +50 à 80 jours ': 'récolter selon la variété.'
     ]
   },
 
