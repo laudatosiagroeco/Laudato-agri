@@ -651,7 +651,7 @@ const catalogData = {
       ['Avant floraison', 'Vérifier l’état hydrique et sanitaire.'],
       ['Après récolte', 'Contrôler l’arbre et préparer l’entretien suivant.']
     ]
-  }
+  },
   
   'CULT-BAN-006': {
     name: 'Bananier',
