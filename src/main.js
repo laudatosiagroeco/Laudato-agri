@@ -483,7 +483,11 @@ function render() {
       render();
     })
   );
-
+app.querySelector('[data-catalog-back]')
+  ?.addEventListener('click', () => {
+    selectedCatalogCrop = null;
+    render();
+  });
   
   app.querySelector('#exportBtn')
     ?.addEventListener('click', exportData);
