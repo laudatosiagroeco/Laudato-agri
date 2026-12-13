@@ -815,11 +815,18 @@ function openForm(kind) {
       ['soil', 'Type de sol']
   
     ],
-    crops: [
-      ['name', 'Culture'],
-      ['variety', 'Variété'],
-      ['plot', 'Parcelle'],
-      ['sowing', 'Date de semis']
+    
+crops: [
+  ['name', 'Culture'],
+  ['variety', 'Variété'],
+  ['plot', 'Parcelle'],
+  ['sowing', 'Date de semis'],
+  ['transplanting', 'Date de repiquage'],
+  ['productionMode', 'Mode de production'],
+  ['expectedHarvest', 'Date prévue de récolte'],
+  ['notes', 'Observations agronomiques']
+],
+  
     ],
     animals: [
       ['species', 'Espèce'],
