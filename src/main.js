@@ -65,72 +65,7 @@ const cropWorkTemplates = {
   ]
 };
 
-function generateCropCalendar(crop) {
-  if (!crop?.id || !crop?.name) return;
 
-  if (db.cropCalendars.some(item => item.cropId === crop.id)) {
-    return;
-  }
-
-  const templates = cropWorkTemplates[crop.name];
-
-  if (!templates) return;
-
-  for (const model of templates) {
-    const baseDate = crop[model.base];
-
-    if (!baseDate) continue;
-
-    const [year, month, day] = baseDate.split('-').map(Number);
-
-    if (!year || !month || !day) continue;
-
-    const date = new Date(year, month - 1, day);
-    date.setDate(date.getDate() + model.day);
-
-    const formattedDate = [
-      date.getFullYear(),
-      String(date.getMonth() + 1).padStart(2, '0'),
-      String(date.getDate()).padStart(2, '0')
-    ].join('-');
-
-    const item = {
-      id: globalThis.crypto?.randomUUID?.() ||
-        `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-      cropId: crop.id,
-      cropName: crop.name,
-      title: model.work,
-      category: model.category,
-      date: formattedDate,
-      status: 'À faire'
-    };
-
-    db.cropCalendars.push(item);
-
-    scheduleTaskNotifications(item);
-  }
-}
- generateCropCalendar(crop) {
-  if (!crop?.id || !crop?.name) return;
-
-  if (db.cropCalendars.some(item => item.cropId === crop.id)) {
-    return;
-  }
-
-  const templates = cropWorkTemplates[crop.name];
-
-  if (!templates) return;
-
-  for (const model of templates) {
-    const baseDate = crop[model.base];
-
-    if (!baseDate) continue;
-
-    const [year, month, day] = baseDate.split('-').map(Number);
-
-    if (!year || !month || !day) continue;
-
-    const date = new Date(year, month - 1, day);
 
 function generateCropCalendar(crop) {
   if (!crop?.id || !crop?.name) return;
@@ -177,6 +112,7 @@ function generateCropCalendar(crop) {
     scheduleTaskNotifications(item);
   }
 }
+
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
