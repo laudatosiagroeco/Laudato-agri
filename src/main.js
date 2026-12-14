@@ -105,7 +105,6 @@ function generateCropCalendar(crop) {
     });
   }
 
-  save();
 }
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
