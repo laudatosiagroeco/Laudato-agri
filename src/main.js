@@ -4212,6 +4212,7 @@ window.addEventListener('offline', () => {
 
 async function start() {
   try {
+    await initializeNotifications();
     const user = await getCurrentUser();
 
     if (user) {
