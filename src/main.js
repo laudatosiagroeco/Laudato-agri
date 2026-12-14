@@ -26,6 +26,7 @@ const empty = {
   sales: [],
   expenses: [],
   tasks: []
+  cropCalendars: []
 };
 
 let db = clone(empty);
