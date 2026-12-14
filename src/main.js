@@ -49,7 +49,7 @@ const cropWorkTemplates = {
   ],
   'Oignon': [
     { day: 0, base: 'sowing', work: 'Semis en pépinière', category: 'Semis' },
-    { day: 30, base: 'sowing', work: 'Désherbage et surveillance de la pépinière', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Désherbage régulier et surveillance de la pépinière', category: 'Entretien' },
     { day: 45, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
     { day: 50, base: 'sowing', work: 'Repiquage selon le développement des plants', category: 'Plantation' },
     { day: 75, base: 'sowing', work: 'Surveillance des thrips et désherbage', category: 'Protection biologique' },
