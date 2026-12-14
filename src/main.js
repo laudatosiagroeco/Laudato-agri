@@ -1978,6 +1978,36 @@ const catalogData = {
       ['J240-J450', 'Récolter selon la variété et le débouché.']
     ]
   },
+  
+  'CULT-MAN-G-060': {
+    name: 'Manguier',
+    scientificName: 'Mangifera indica',
+    family: 'Anacardiacées',
+    type: 'Arbre fruitier tropical',
+    varieties: ['Kent', 'Keitt', 'Amélie', 'Bouko Diékhal', 'Variétés locales'],
+    climate: 'Climat tropical chaud. Une saison sèche favorise la floraison, tandis que l’eau est importante pendant le grossissement des fruits.',
+    soil: 'Sol profond, meuble et bien drainé. Éviter les terrains inondables.',
+    sowing: 'Multiplier par greffage pour conserver les caractéristiques variétales. Le semis de noyaux est possible mais donne des résultats variables.',
+    spacing: '8 à 10 m entre arbres selon la variété et la vigueur.',
+    fertility: 'Apporter du compost mûr autour de la zone racinaire, sans le coller au tronc. Pailler le sol.',
+    irrigation: 'Arroser régulièrement les jeunes plants. Adapter les apports pendant la floraison et le grossissement des fruits.',
+    maintenance: 'Former la charpente, supprimer les branches mortes et maintenir une bonne aération.',
+    pests: 'Surveiller mouches des fruits, cochenilles, anthracnose et oïdium. Ramasser les fruits atteints et favoriser les auxiliaires.',
+    harvest: 'Récolter lorsque les fruits atteignent leur maturité physiologique, selon la variété.',
+    cycle: 'Première production généralement après 3 à 5 ans pour un plant greffé.',
+    yield: 'Variable selon la variété, l’âge de l’arbre et la conduite.',
+    calendar: [
+      ['J0', 'Préparer le trou et incorporer du compost mûr.'],
+      ['J1', 'Planter le jeune manguier.'],
+      ['J7-J15', 'Contrôler la reprise.'],
+      ['J30', 'Installer un paillage organique.'],
+      ['Tous les mois', 'Surveiller l’humidité et l’état sanitaire.'],
+      ['Avant floraison', 'Éviter les apports excessifs d’azote.'],
+      ['Après nouaison', 'Surveiller le grossissement des fruits.'],
+      ['À maturité', 'Récolter progressivement les mangues.']
+    ]
+  },
+  
 
   'CULT-MAR-043': {
     name: 'Marjolaine',
