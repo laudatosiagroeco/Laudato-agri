@@ -1,5 +1,9 @@
 
 import './style.css';
+
+import { Capacitor } from '@capacitor/core';
+import { LocalNotifications } from '@capacitor/local-notifications';
+
 import {
   register,
   login,
