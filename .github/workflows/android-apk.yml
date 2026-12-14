@@ -1,29 +1,92 @@
+
 name: Build Android APK
+
 on:
   workflow_dispatch:
   push:
     tags:
       - "v*"
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+
       - run: npm install
+
       - run: npm run build
+
       - run: npx cap add android
+
       - run: npx cap sync android
-      - name: Build debug APK
-        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Prepare Android signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/laudato-agri-release.keystore
+
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("android/app/build.gradle")
+          content = path.read_text()
+
+          signing = """
+              signingConfigs {
+                  release {
+                      storeFile file("laudato-agri-release.keystore")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+
+          """
+
+          if "signingConfigs {" not in content:
+              content = content.replace("    buildTypes {", signing + "    buildTypes {", 1)
+
+          marker = "        release {"
+          if marker not in content:
+              raise SystemExit("Bloc release introuvable")
+
+          content = content.replace(
+              marker,
+              marker + "\n            signingConfig signingConfigs.release",
+              1
+          )
+
+          path.write_text(content)
+          PY
+
+      - name: Build signed APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
       - uses: actions/upload-artifact@v4
         with:
-          name: gestion-agricole-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: LAUDATO-AGRI-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
+          
