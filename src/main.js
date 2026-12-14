@@ -587,6 +587,45 @@ app.querySelectorAll('[data-calendar-done]').forEach(b =>
   })
 );
   
+app.querySelectorAll('[data-calendar-postpone]').forEach(b =>
+  b.addEventListener('click', () => {
+    const item = db.cropCalendars.find(
+      entry => entry.id === b.dataset.calendarPostpone
+    );
+
+    if (!item) return;
+
+    const newDate = prompt(
+      'Saisis la nouvelle date (AAAA-MM-JJ) :',
+      item.date
+    );
+
+    if (!newDate) return;
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(newDate)) {
+      alert('Format incorrect. Utilise AAAA-MM-JJ.');
+      return;
+    }
+
+    const checkDate = new Date(`${newDate}T12:00:00`);
+
+    if (
+      Number.isNaN(checkDate.getTime()) ||
+      checkDate.toISOString().slice(0, 10) !== newDate
+    ) {
+      alert('Cette date est invalide.');
+      return;
+    }
+
+    item.date = newDate;
+    item.status = 'À faire';
+
+    scheduleTaskNotifications(item);
+    save();
+  })
+);
+  
+  
 
 
   app.querySelectorAll('[data-crop-info]').forEach(b =>
