@@ -328,6 +328,7 @@ const nav = [
   ['dashboard', 'Accueil'],
   ['plots', 'Parcelles'],
   ['crops', 'Cultures'],
+  ['crop-calendar', 'Calendrier des cultures'],
   ['catalog', 'Catalogue agronomique'],
   ['animals', 'Élevage'],
   ['stocks', 'Stocks'],
