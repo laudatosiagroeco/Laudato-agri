@@ -4209,6 +4209,11 @@ crops: [
 
     
 db[kind].push(item);
+
+if (kind === 'crops') {
+  generateCropCalendar(item);
+}
+
 overlay.remove();
 save();
 
