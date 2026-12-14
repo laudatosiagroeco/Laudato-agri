@@ -58,7 +58,7 @@ function normalize(data) {
 
   for (const key of [
     'plots', 'crops', 'animals', 'stocks',
-    'sales', 'expenses', 'tasks'
+    'sales', 'expenses', 'tasks','cropCalendars'
   ]) {
     if (!Array.isArray(result[key])) result[key] = [];
   }
