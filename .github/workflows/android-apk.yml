@@ -40,7 +40,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/laudato-agri-release.keystore
-
+          keytool -list -keystore android/app/laudato-agri-release.keystore -storepass "$ANDROID_KEYSTORE_PASSWORD"
                     python3 - <<'PY'
           from pathlib import Path
 
