@@ -38,6 +38,32 @@ let cloudReady = false;
 let syncTimer = null;
 let syncing = false;
 let authMessage = '';
+const cropWorkTemplates = {
+  'Tomate': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière', category: 'Semis' },
+    { day: 21, base: 'sowing', work: 'Préparation de la parcelle et compost mûr', category: 'Fertilité' },
+    { day: 25, base: 'sowing', work: 'Repiquage', category: 'Plantation' },
+    { day: 35, base: 'transplanting', work: 'Surveillance des ravageurs et maladies', category: 'Protection biologique' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr ou fertilisant organique', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Début de récolte selon variété', category: 'Récolte' }
+  ],
+  'Oignon': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière', category: 'Semis' },
+    { day: 30, base: 'sowing', work: 'Désherbage et surveillance de la pépinière', category: 'Entretien' },
+    { day: 45, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 50, base: 'sowing', work: 'Repiquage selon le développement des plants', category: 'Plantation' },
+    { day: 75, base: 'sowing', work: 'Surveillance des thrips et désherbage', category: 'Protection biologique' },
+    { day: 110, base: 'sowing', work: 'Surveillance du grossissement des bulbes', category: 'Entretien' },
+    { day: 130, base: 'sowing', work: 'Récolte selon maturité', category: 'Récolte' }
+  ],
+  'Gombo': [
+    { day: 0, base: 'sowing', work: 'Semis direct et arrosage', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Vérification de la levée', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Désherbage et apport organique léger', category: 'Fertilité' },
+    { day: 30, base: 'sowing', work: 'Surveillance des pucerons et jassides', category: 'Protection biologique' },
+    { day: 50, base: 'sowing', work: 'Début de récolte selon variété', category: 'Récolte' }
+  ]
+};
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
