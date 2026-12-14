@@ -4093,6 +4093,7 @@ function listPage(sub, kind, action, fields, labels) {
   `;
 }
 
+
 async function scheduleTaskNotifications(task) {
   if (!Capacitor.isNativePlatform()) return;
   if (!task?.id || !task?.date || !task?.title) return;
@@ -4101,8 +4102,20 @@ async function scheduleTaskNotifications(task) {
     const permission = await LocalNotifications.checkPermissions();
     if (permission.display !== 'granted') return;
 
-    const taskDate = new Date(`${task.date}T07:00:00`);
+    const hash = [...String(task.id)].reduce(
+      (h, char) => (Math.imul(h, 31) + char.charCodeAt(0)) >>> 0,
+      7
+    );
 
+    const baseId = (hash % 1000000000) * 2;
+    const eveId = baseId + 1;
+    const morningId = baseId + 2;
+
+    await LocalNotifications.cancel({
+      notifications: [{ id: eveId }, { id: morningId }]
+    });
+
+    const taskDate = new Date(`${task.date}T07:00:00`);
     if (Number.isNaN(taskDate.getTime())) return;
 
     const eveDate = new Date(taskDate);
@@ -4116,7 +4129,7 @@ async function scheduleTaskNotifications(task) {
 
     if (eveDate > new Date()) {
       notifications.push({
-        id: Math.abs(Number(String(task.id).replace(/\D/g, '').slice(-8))) * 2 + 1 || 1,
+        id: eveId,
         title: 'Travail prévu demain',
         body: task.title,
         schedule: { at: eveDate }
@@ -4125,7 +4138,7 @@ async function scheduleTaskNotifications(task) {
 
     if (morningDate > new Date()) {
       notifications.push({
-        id: Math.abs(Number(String(task.id).replace(/\D/g, '').slice(-8))) * 2 + 2 || 2,
+        id: morningId,
         title: 'Travail prévu aujourd’hui',
         body: task.title,
         schedule: { at: morningDate }
@@ -4139,6 +4152,7 @@ async function scheduleTaskNotifications(task) {
     console.error('Programmation des rappels :', error);
   }
 }
+
 
 function openForm(kind) {
   const defs = {
