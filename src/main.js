@@ -3691,6 +3691,7 @@ if (page === 'crops')
       'Ajouter une dépense',
       ['label', 'category', 'amount', 'date'],
       ['Désignation', 'Catégorie', 'Montant', 'Date']);
+
 if (page === 'crop-calendar') {
   const items = [...(db.cropCalendars || [])]
     .sort((a, b) => a.date.localeCompare(b.date));
@@ -3713,6 +3714,7 @@ if (page === 'crop-calendar') {
                 <th>Travail</th>
                 <th>Date</th>
                 <th>Statut</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -3722,6 +3724,16 @@ if (page === 'crop-calendar') {
                   <td>${esc(item.title)}</td>
                   <td>${esc(item.date)}</td>
                   <td>${esc(item.status)}</td>
+                  <td>
+                    ${item.status !== 'Terminé' ? `
+                      <button data-calendar-done="${esc(item.id)}">
+                        Terminé
+                      </button>
+                      <button data-calendar-postpone="${esc(item.id)}">
+                        Reporter
+                      </button>
+                    ` : '✓ Réalisé'}
+                  </td>
                 </tr>
               `).join('')}
             </tbody>
@@ -3737,6 +3749,7 @@ if (page === 'crop-calendar') {
     </div>
   `;
 }
+  
   if (page === 'tasks')
     return listPage('Travaux à réaliser', 'tasks',
       'Ajouter une tâche',
