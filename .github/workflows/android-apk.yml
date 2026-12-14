@@ -41,7 +41,7 @@ jobs:
         run: |
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/laudato-agri-release.keystore
 
-          python3 - <<'PY'
+                    python3 - <<'PY'
           from pathlib import Path
 
           path = Path("android/app/build.gradle")
@@ -60,16 +60,26 @@ jobs:
           """
 
           if "signingConfigs {" not in content:
-              content = content.replace("    buildTypes {", signing + "    buildTypes {", 1)
+              content = content.replace(
+                  "    buildTypes {",
+                  signing + "    buildTypes {",
+                  1
+              )
 
-          marker = "        release {"
-          if marker not in content:
-              raise SystemExit("Bloc release introuvable")
+          build_types_start = content.find("    buildTypes {")
 
-          content = content.replace(
-              marker,
-              marker + "\n            signingConfig signingConfigs.release",
-              1
+          release_marker = "        release {"
+          release_index = content.find(release_marker, build_types_start)
+
+          if release_index == -1:
+              raise SystemExit("Bloc release introuvable dans buildTypes")
+
+          insert_position = release_index + len(release_marker)
+
+          content = (
+              content[:insert_position]
+              + "\n            signingConfig signingConfigs.release"
+              + content[insert_position:]
           )
 
           path.write_text(content)
