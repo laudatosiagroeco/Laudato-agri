@@ -573,6 +573,20 @@ function render() {
       removeItem(b.dataset.delete, b.dataset.id)
     )
   );
+  
+app.querySelectorAll('[data-calendar-done]').forEach(b =>
+  b.addEventListener('click', () => {
+    const item = db.cropCalendars.find(
+      entry => entry.id === b.dataset.calendarDone
+    );
+
+    if (!item) return;
+
+    item.status = 'Terminé';
+    save();
+  })
+);
+  
 
 
   app.querySelectorAll('[data-crop-info]').forEach(b =>
