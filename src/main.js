@@ -3979,6 +3979,53 @@ function listPage(sub, kind, action, fields, labels) {
   `;
 }
 
+async function scheduleTaskNotifications(task) {
+  if (!Capacitor.isNativePlatform()) return;
+  if (!task?.id || !task?.date || !task?.title) return;
+
+  try {
+    const permission = await LocalNotifications.checkPermissions();
+    if (permission.display !== 'granted') return;
+
+    const taskDate = new Date(`${task.date}T07:00:00`);
+
+    if (Number.isNaN(taskDate.getTime())) return;
+
+    const eveDate = new Date(taskDate);
+    eveDate.setDate(eveDate.getDate() - 1);
+    eveDate.setHours(18, 0, 0, 0);
+
+    const morningDate = new Date(taskDate);
+    morningDate.setHours(7, 0, 0, 0);
+
+    const notifications = [];
+
+    if (eveDate > new Date()) {
+      notifications.push({
+        id: Math.abs(Number(String(task.id).replace(/\D/g, '').slice(-8))) * 2 + 1 || 1,
+        title: 'Travail prévu demain',
+        body: task.title,
+        schedule: { at: eveDate }
+      });
+    }
+
+    if (morningDate > new Date()) {
+      notifications.push({
+        id: Math.abs(Number(String(task.id).replace(/\D/g, '').slice(-8))) * 2 + 2 || 2,
+        title: 'Travail prévu aujourd’hui',
+        body: task.title,
+        schedule: { at: morningDate }
+      });
+    }
+
+    if (notifications.length) {
+      await LocalNotifications.schedule({ notifications });
+    }
+  } catch (error) {
+    console.error('Programmation des rappels :', error);
+  }
+}
+
 function openForm(kind) {
   const defs = {
     plots: [
@@ -4091,9 +4138,15 @@ crops: [
       item[key] = String(formData.get(key) || '').trim();
     }
 
-    db[kind].push(item);
-    overlay.remove();
-    save();
+    
+db[kind].push(item);
+overlay.remove();
+save();
+
+if (kind === 'tasks') {
+  scheduleTaskNotifications(item);
+}
+
   });
 }
 
