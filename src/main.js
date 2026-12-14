@@ -3682,7 +3682,52 @@ if (page === 'crops')
       'Ajouter une dépense',
       ['label', 'category', 'amount', 'date'],
       ['Désignation', 'Catégorie', 'Montant', 'Date']);
+if (page === 'crop-calendar') {
+  const items = [...(db.cropCalendars || [])]
+    .sort((a, b) => a.date.localeCompare(b.date));
 
+  return `
+    <div class="list-head">
+      <div>
+        <p class="muted">Calendrier prévisionnel</p>
+        <span class="count">${items.length} opération(s) programmée(s)</span>
+      </div>
+    </div>
+
+    <div class="panel table-panel">
+      ${items.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Culture</th>
+                <th>Travail</th>
+                <th>Date</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${items.map(item => `
+                <tr>
+                  <td>${esc(item.cropName)}</td>
+                  <td>${esc(item.title)}</td>
+                  <td>${esc(item.date)}</td>
+                  <td>${esc(item.status)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : `
+        <div class="empty">
+          <div>🌱</div>
+          <b>Aucun calendrier généré</b>
+          <p>Ajoutez une culture avec une date de semis ou de repiquage.</p>
+        </div>
+      `}
+    </div>
+  `;
+}
   if (page === 'tasks')
     return listPage('Travaux à réaliser', 'tasks',
       'Ajouter une tâche',
