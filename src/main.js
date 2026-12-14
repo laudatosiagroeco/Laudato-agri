@@ -118,6 +118,23 @@ function scheduleSync() {
   syncTimer = setTimeout(syncNow, 1800);
 }
 
+async function initializeNotifications() {
+  if (!Capacitor.isNativePlatform()) return;
+
+  try {
+    let permission = await LocalNotifications.checkPermissions();
+
+    if (permission.display === 'prompt' ||
+        permission.display === 'prompt-with-rationale') {
+      permission = await LocalNotifications.requestPermissions();
+    }
+
+    console.log('Autorisation notifications :', permission.display);
+  } catch (error) {
+    console.error('Erreur notifications :', error);
+  }
+}
+
 async function syncNow() {
   if (!currentUser || !currentFarm || !cloudReady || !navigator.onLine) return;
 
