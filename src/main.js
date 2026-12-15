@@ -1215,6 +1215,7 @@ function generateCropCalendar(crop) {
 
   for (const model of templates) {
     const templateKey = [
+      crop.id,
       model.base,
       model.day,
       model.category || '',
