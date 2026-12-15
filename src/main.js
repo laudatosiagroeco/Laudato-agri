@@ -1197,28 +1197,54 @@ const cropWorkTemplates = {
   ],
   
   
-  
-  
-  
-  
 };
-
 
 
 function generateCropCalendar(crop) {
   if (!crop?.id || !crop?.name) return;
 
-  if (db.cropCalendars.some(item => item.cropId === crop.id)) {
-    return;
-  }
-
   const templates = cropWorkTemplates[crop.name];
 
-  if (!templates) return;
+  if (!templates || !Array.isArray(templates)) return;
+
+  const existingItems = db.cropCalendars.filter(
+    item => item.cropId === crop.id
+  );
+
+  const claimedLegacy = new Set();
 
   for (const model of templates) {
-    const baseDate = crop[model.base];
+    const templateKey = [
+      model.base,
+      model.day,
+      model.category || '',
+      model.work
+    ].join('::');
 
+    // Ne pas recréer une opération déjà identifiée.
+    const alreadyGenerated = existingItems.find(
+      item => item.templateKey === templateKey
+    );
+
+    if (alreadyGenerated) continue;
+
+    // Reconnaître les anciennes opérations sans identifiant de modèle.
+    const legacyItem = existingItems.find(
+      item =>
+        !item.templateKey &&
+        !claimedLegacy.has(item) &&
+        item.title === model.work &&
+        (item.category || '') === (model.category || '')
+    );
+
+    if (legacyItem) {
+      // Conserver sa date, son statut et ses éventuelles modifications.
+      legacyItem.templateKey = templateKey;
+      claimedLegacy.add(legacyItem);
+      continue;
+    }
+
+    const baseDate = crop[model.base];
     if (!baseDate) continue;
 
     const [year, month, day] = baseDate.split('-').map(Number);
@@ -1226,6 +1252,13 @@ function generateCropCalendar(crop) {
     if (!year || !month || !day) continue;
 
     const date = new Date(year, month - 1, day);
+
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) continue;
+
     date.setDate(date.getDate() + model.day);
 
     const formattedDate = [
@@ -1242,10 +1275,12 @@ function generateCropCalendar(crop) {
       title: model.work,
       category: model.category,
       date: formattedDate,
-      status: 'À faire'
+      status: 'À faire',
+      templateKey
     };
 
     db.cropCalendars.push(item);
+    existingItems.push(item);
 
     scheduleTaskNotifications(item);
   }
