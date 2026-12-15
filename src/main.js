@@ -5077,7 +5077,7 @@ function repairExistingCropCalendars() {
     generateCropCalendar(crop);
   });
 
-  save();
+  saveLocal();
 }
 
 
