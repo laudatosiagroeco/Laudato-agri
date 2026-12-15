@@ -75,7 +75,522 @@ const cropWorkTemplates = {
     { day: 45, base: 'transplanting', work: 'Surveillance de la floraison et de la nutrition', category: 'Entretien' },
     { day: 65, base: 'transplanting', work: 'Surveillance des premiers fruits et de leur maturité', category: 'Récolte' },
     { day: 75, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' }
-  ]
+  ],
+    'Aubergine violette': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Vérification de la levée et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des plants et désherbage de la pépinière', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 40, base: 'sowing', work: 'Repiquage des plants vigoureux', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Désherbage et paillage du sol', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Surveillance des pucerons, jassides et acariens', category: 'Protection biologique' },
+    { day: 40, base: 'transplanting', work: 'Apport complémentaire de fertilisant organique si nécessaire', category: 'Fertilité' },
+    { day: 55, base: 'transplanting', work: 'Surveillance de la floraison et de la formation des fruits', category: 'Entretien' },
+    { day: 70, base: 'transplanting', work: 'Surveillance des premiers fruits mûrs', category: 'Récolte' },
+    { day: 80, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' }
+  ],
+  
+  'Piment': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Vérification de la levée et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Désherbage léger et surveillance de la pépinière', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 40, base: 'sowing', work: 'Repiquage des plants vigoureux', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Désherbage et paillage du sol', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Surveillance des pucerons, thrips et jassides', category: 'Protection biologique' },
+    { day: 40, base: 'transplanting', work: 'Apport complémentaire de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 50, base: 'transplanting', work: 'Surveillance de la floraison et de la nouaison', category: 'Entretien' },
+    { day: 65, base: 'transplanting', work: 'Surveillance des premiers fruits et de leur maturité', category: 'Récolte' },
+    { day: 75, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 90, base: 'transplanting', work: 'Récoltes régulières et surveillance sanitaire', category: 'Récolte' }
+  ],
+  
+  'Poivron': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Vérification de la levée et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance sanitaire et désherbage léger', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 40, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Désherbage et paillage du sol', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Surveillance des pucerons, thrips et acariens', category: 'Protection biologique' },
+    { day: 40, base: 'transplanting', work: 'Apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 50, base: 'transplanting', work: 'Surveillance de la floraison et de la nouaison', category: 'Entretien' },
+    { day: 65, base: 'transplanting', work: 'Surveillance de la formation et du grossissement des fruits', category: 'Entretien' },
+    { day: 80, base: 'transplanting', work: 'Contrôle de la maturité des premiers fruits', category: 'Récolte' },
+    { day: 90, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 105, base: 'transplanting', work: 'Récoltes régulières et surveillance sanitaire', category: 'Récolte' }
+  ],
+  'Concombre': [
+    { day: 0, base: 'sowing', work: 'Semis direct en poquets ou en pépinière sur planche', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et contrôle de l’humidité du sol', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Éclaircissage des poquets et remplacement des manquants', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Désherbage et paillage léger', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des pucerons, aleurodes et chrysomèles', category: 'Protection biologique' },
+    { day: 25, base: 'sowing', work: 'Apport de compost mûr autour des plants si nécessaire', category: 'Fertilité' },
+    { day: 30, base: 'sowing', work: 'Surveillance de la floraison et de la présence des pollinisateurs', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Surveillance des premières formations de fruits', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 45, base: 'sowing', work: 'Récoltes régulières et surveillance sanitaire', category: 'Récolte' },
+    { day: 55, base: 'sowing', work: 'Suivi de la production et retrait des fruits abîmés', category: 'Récolte' }
+  ],
+  'Laitue': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et arrosage doux', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Surveillance de la pépinière et maintien de l’humidité', category: 'Entretien' },
+    { day: 18, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 25, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 5, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 10, base: 'transplanting', work: 'Désherbage léger et paillage adapté', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Surveillance des pucerons, chenilles et limaces', category: 'Protection biologique' },
+    { day: 20, base: 'transplanting', work: 'Arrosages réguliers et contrôle de l’humidité du sol', category: 'Irrigation' },
+    { day: 25, base: 'transplanting', work: 'Surveillance de la formation des pommes', category: 'Entretien' },
+    { day: 35, base: 'transplanting', work: 'Contrôle de la maturité des laitues', category: 'Récolte' },
+    { day: 40, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' }
+  ],
+  'Haricot vert': [
+    { day: 0, base: 'sowing', work: 'Semis direct en poquets', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et de l’humidité du sol', category: 'Entretien' },
+    { day: 10, base: 'sowing', work: 'Éclaircissage et remplacement des plants manquants si nécessaire', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Désherbage léger et paillage', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des pucerons, aleurodes et chenilles', category: 'Protection biologique' },
+    { day: 25, base: 'sowing', work: 'Surveillance de la floraison et de la nutrition', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Surveillance de la formation des premières gousses', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 45, base: 'sowing', work: 'Récoltes régulières des gousses tendres', category: 'Récolte' },
+    { day: 55, base: 'sowing', work: 'Suivi de la production et retrait des plants malades', category: 'Entretien' }
+  ],
+  
+  'Carotte': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes dans un sol fin et meuble', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Vérification de la levée et maintien de l’humidité', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Désherbage manuel très léger', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Éclaircissage pour respecter l’espacement des plants', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Apport de compost mûr si nécessaire, sans excès d’azote', category: 'Fertilité' },
+    { day: 40, base: 'sowing', work: 'Surveillance des ravageurs et maladies du feuillage', category: 'Protection biologique' },
+    { day: 50, base: 'sowing', work: 'Contrôle du développement des racines et de l’humidité', category: 'Entretien' },
+    { day: 65, base: 'sowing', work: 'Vérification de la taille des premières racines', category: 'Récolte' },
+    { day: 80, base: 'sowing', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 90, base: 'sowing', work: 'Récolte progressive et tri des racines', category: 'Récolte' }
+  ],
+  
+  'Chou cabus': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et arrosage doux', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Surveillance de la pépinière et désherbage léger', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 30, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Désherbage et paillage du sol', category: 'Entretien' },
+    { day: 25, base: 'transplanting', work: 'Surveillance des chenilles, pucerons et aleurodes', category: 'Protection biologique' },
+    { day: 35, base: 'transplanting', work: 'Apport complémentaire de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 45, base: 'transplanting', work: 'Surveillance de la formation de la pomme', category: 'Entretien' },
+    { day: 60, base: 'transplanting', work: 'Contrôle de la fermeté et du développement des pommes', category: 'Récolte' },
+    { day: 75, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 85, base: 'transplanting', work: 'Récolte et tri des pommes mûres', category: 'Récolte' }
+  ],
+  
+  'Chou chinois': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et arrosage doux', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Surveillance de la pépinière et maintien de l’humidité', category: 'Entretien' },
+    { day: 18, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 21, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 5, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 12, base: 'transplanting', work: 'Désherbage léger et paillage', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Surveillance des chenilles, altises et pucerons', category: 'Protection biologique' },
+    { day: 25, base: 'transplanting', work: 'Contrôle de l’humidité et arrosages réguliers', category: 'Irrigation' },
+    { day: 30, base: 'transplanting', work: 'Surveillance de la formation des pommes', category: 'Entretien' },
+    { day: 40, base: 'transplanting', work: 'Contrôle de la maturité des pommes', category: 'Récolte' },
+    { day: 50, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 60, base: 'transplanting', work: 'Récolte et tri des pommes mûres', category: 'Récolte' }
+  ],
+  
+  'Chou-fleur': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et arrosage doux', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Surveillance de la pépinière et désherbage léger', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 30, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Désherbage et paillage du sol', category: 'Entretien' },
+    { day: 25, base: 'transplanting', work: 'Surveillance des chenilles, pucerons et aleurodes', category: 'Protection biologique' },
+    { day: 35, base: 'transplanting', work: 'Apport complémentaire de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 45, base: 'transplanting', work: 'Surveillance de la formation de la pomme florale', category: 'Entretien' },
+    { day: 60, base: 'transplanting', work: 'Contrôle de la taille et de la compacité de la pomme', category: 'Récolte' },
+    { day: 75, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 85, base: 'transplanting', work: 'Récolte des pommes bien formées avant leur desserrage', category: 'Récolte' }
+  ],
+  
+  'Chou-rave': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et arrosage doux', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Surveillance de la pépinière et désherbage léger', category: 'Entretien' },
+    { day: 18, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 21, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 5, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 12, base: 'transplanting', work: 'Désherbage léger et paillage', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Surveillance des chenilles, pucerons et altises', category: 'Protection biologique' },
+    { day: 25, base: 'transplanting', work: 'Arrosages réguliers pour éviter le durcissement des tiges renflées', category: 'Irrigation' },
+    { day: 30, base: 'transplanting', work: 'Surveillance du grossissement de la tige renflée', category: 'Entretien' },
+    { day: 40, base: 'transplanting', work: 'Contrôle du calibre et de la tendreté des choux-raves', category: 'Récolte' },
+    { day: 45, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 55, base: 'transplanting', work: 'Récolte avant que les tiges renflées deviennent fibreuses', category: 'Récolte' }
+  ],
+  
+  'Brocoli': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et arrosage doux', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Surveillance de la pépinière et désherbage léger', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 30, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Désherbage et paillage du sol', category: 'Entretien' },
+    { day: 25, base: 'transplanting', work: 'Surveillance des chenilles, pucerons et aleurodes', category: 'Protection biologique' },
+    { day: 35, base: 'transplanting', work: 'Apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 45, base: 'transplanting', work: 'Surveillance de la formation de la tête principale', category: 'Entretien' },
+    { day: 60, base: 'transplanting', work: 'Contrôle de la compacité des bouquets floraux', category: 'Récolte' },
+    { day: 70, base: 'transplanting', work: 'Début prévisionnel de récolte avant l’ouverture des fleurs', category: 'Récolte' },
+    { day: 80, base: 'transplanting', work: 'Récolte des pousses secondaires si présentes', category: 'Récolte' }
+  ],
+  
+  'Céleri': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche, en surface ou très légèrement couvert', category: 'Semis' },
+    { day: 10, base: 'sowing', work: 'Vérification progressive de la levée et maintien de l’humidité', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Surveillance de la pépinière et arrosage régulier', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 50, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Désherbage manuel et paillage du sol', category: 'Entretien' },
+    { day: 25, base: 'transplanting', work: 'Surveillance des pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 30, base: 'transplanting', work: 'Arrosages réguliers et maintien de l’humidité du sol', category: 'Irrigation' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance du développement des pétioles et du feuillage', category: 'Entretien' },
+    { day: 75, base: 'transplanting', work: 'Contrôle du calibre et de la qualité des tiges', category: 'Récolte' },
+    { day: 90, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' }
+  ],
+  
+  'Courgette': [
+    { day: 0, base: 'sowing', work: 'Semis direct en poquets ou en pépinière sur planche', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et contrôle de l’humidité du sol', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Éclaircissage des poquets et remplacement des plants manquants', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Désherbage léger et paillage du sol', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des pucerons, aleurodes et oïdium', category: 'Protection biologique' },
+    { day: 25, base: 'sowing', work: 'Apport de compost mûr autour des plants si nécessaire', category: 'Fertilité' },
+    { day: 30, base: 'sowing', work: 'Surveillance de la floraison et des pollinisateurs', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Contrôle de la formation des premiers fruits', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 45, base: 'sowing', work: 'Récoltes régulières des fruits jeunes et tendres', category: 'Récolte' },
+    { day: 55, base: 'sowing', work: 'Suivi de la production et retrait des feuilles malades', category: 'Entretien' }
+  ],
+  
+  'Melon': [
+    { day: 0, base: 'sowing', work: 'Semis direct en poquets ou en pépinière sur planche', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et maintien de l’humidité', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Éclaircissage des poquets et remplacement des plants manquants', category: 'Entretien' },
+    { day: 18, base: 'sowing', work: 'Désherbage léger et paillage du sol', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Surveillance des pucerons, aleurodes et chrysomèles', category: 'Protection biologique' },
+    { day: 30, base: 'sowing', work: 'Surveillance du développement des tiges et de la floraison', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Surveillance de la pollinisation et de la nouaison', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 50, base: 'sowing', work: 'Contrôle du grossissement des fruits et de l’humidité du sol', category: 'Entretien' },
+    { day: 65, base: 'sowing', work: 'Surveillance de la maturité des premiers melons', category: 'Récolte' },
+    { day: 75, base: 'sowing', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 85, base: 'sowing', work: 'Récolte et tri des fruits mûrs', category: 'Récolte' }
+  ],
+  
+  'Pastèque': [
+    { day: 0, base: 'sowing', work: 'Semis direct en poquets', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et maintien de l’humidité', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Éclaircissage des poquets et remplacement des plants manquants', category: 'Entretien' },
+    { day: 18, base: 'sowing', work: 'Désherbage léger et paillage du sol', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Surveillance des pucerons, aleurodes et chrysomèles', category: 'Protection biologique' },
+    { day: 30, base: 'sowing', work: 'Surveillance du développement des tiges et de la floraison', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Surveillance de la pollinisation et de la nouaison', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 50, base: 'sowing', work: 'Contrôle du grossissement des fruits et de l’humidité du sol', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Surveillance des mouches des fruits et des maladies foliaires', category: 'Protection biologique' },
+    { day: 70, base: 'sowing', work: 'Contrôle des signes de maturité des premiers fruits', category: 'Récolte' },
+    { day: 80, base: 'sowing', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 90, base: 'sowing', work: 'Récolte et tri des fruits mûrs', category: 'Récolte' }
+  ],
+  
+  'Radis': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes dans un sol fin et meuble', category: 'Semis' },
+    { day: 4, base: 'sowing', work: 'Vérification de la levée et maintien de l’humidité', category: 'Entretien' },
+    { day: 10, base: 'sowing', work: 'Éclaircissage pour respecter l’espacement des plants', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Désherbage manuel léger', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des altises et autres ravageurs', category: 'Protection biologique' },
+    { day: 25, base: 'sowing', work: 'Contrôle du grossissement des racines et de l’humidité', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Vérification du calibre et de la tendreté des radis', category: 'Récolte' },
+    { day: 35, base: 'sowing', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 40, base: 'sowing', work: 'Récolte progressive avant que les racines deviennent creuses ou fibreuses', category: 'Récolte' }
+  ],
+  
+  'Navet (radis chinois)': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes dans un sol meuble et bien préparé', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et maintien de l’humidité', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Éclaircissage pour respecter l’espacement des plants', category: 'Entretien' },
+    { day: 18, base: 'sowing', work: 'Désherbage manuel léger', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Surveillance des altises, pucerons et chenilles', category: 'Protection biologique' },
+    { day: 30, base: 'sowing', work: 'Contrôle du développement du feuillage et des racines', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Maintien d’une humidité régulière pour favoriser le grossissement', category: 'Irrigation' },
+    { day: 50, base: 'sowing', work: 'Vérification du calibre et de la qualité des racines', category: 'Récolte' },
+    { day: 60, base: 'sowing', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 70, base: 'sowing', work: 'Récolte progressive avant le durcissement des racines', category: 'Récolte' }
+  ],
+  
+  'Poireau': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Vérification de la levée et arrosage doux', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance de la pépinière et désherbage léger', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 50, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Désherbage et paillage du sol', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Surveillance des thrips et maladies foliaires', category: 'Protection biologique' },
+    { day: 40, base: 'transplanting', work: 'Apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 55, base: 'transplanting', work: 'Buttage léger pour favoriser le blanchiment du fût', category: 'Entretien' },
+    { day: 75, base: 'transplanting', work: 'Contrôle du calibre et du développement des fûts', category: 'Entretien' },
+    { day: 100, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' },
+    { day: 120, base: 'transplanting', work: 'Récolte progressive des poireaux', category: 'Récolte' }
+  ],
+  
+  'Niébé': [
+    { day: 0, base: 'sowing', work: 'Semis direct en poquets', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée et de l’humidité du sol', category: 'Entretien' },
+    { day: 10, base: 'sowing', work: 'Éclaircissage et remplacement des plants manquants', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Désherbage manuel léger', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des pucerons et des thrips', category: 'Protection biologique' },
+    { day: 30, base: 'sowing', work: 'Surveillance de la floraison et de la nutrition', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Surveillance de la formation des gousses', category: 'Entretien' },
+    { day: 50, base: 'sowing', work: 'Surveillance des foreurs et des punaises des gousses', category: 'Protection biologique' },
+    { day: 60, base: 'sowing', work: 'Début prévisionnel de récolte des gousses vertes selon la variété', category: 'Récolte' },
+    { day: 75, base: 'sowing', work: 'Récolte des gousses sèches ou vertes selon l’objectif', category: 'Récolte' },
+    { day: 85, base: 'sowing', work: 'Récolte finale et séchage des graines', category: 'Récolte' }
+  ],
+  
+  'Manioc': [
+    { day: 0, base: 'sowing', work: 'Préparation du terrain et plantation des boutures saines', category: 'Plantation' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la reprise des boutures', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Remplacement des boutures non reprises', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Premier désherbage manuel', category: 'Entretien' },
+    { day: 45, base: 'sowing', work: 'Surveillance des cochenilles et acariens', category: 'Protection biologique' },
+    { day: 60, base: 'sowing', work: 'Apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 90, base: 'sowing', work: 'Deuxième désherbage et contrôle du développement', category: 'Entretien' },
+    { day: 120, base: 'sowing', work: 'Surveillance des maladies et ravageurs du feuillage', category: 'Protection biologique' },
+    { day: 180, base: 'sowing', work: 'Contrôle du développement des racines tubéreuses', category: 'Entretien' },
+    { day: 240, base: 'sowing', work: 'Évaluation de la maturité et du calibre des racines', category: 'Récolte' },
+    { day: 300, base: 'sowing', work: 'Début prévisionnel de récolte selon la variété', category: 'Récolte' }
+  ],
+  
+  'Patate douce': [
+    { day: 0, base: 'sowing', work: 'Préparation du terrain et plantation des boutures saines', category: 'Plantation' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la reprise des boutures', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Remplacement des boutures non reprises', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Premier désherbage manuel', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Surveillance des chenilles et ravageurs du feuillage', category: 'Protection biologique' },
+    { day: 45, base: 'sowing', work: 'Contrôle du développement des tiges et de la couverture du sol', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Apport léger de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 75, base: 'sowing', work: 'Surveillance des charançons et des attaques au niveau du sol', category: 'Protection biologique' },
+    { day: 90, base: 'sowing', work: 'Contrôle du développement des racines tubéreuses', category: 'Entretien' },
+    { day: 110, base: 'sowing', work: 'Évaluation du calibre des premières racines', category: 'Récolte' },
+    { day: 120, base: 'sowing', work: 'Début prévisionnel de récolte selon la variété', category: 'Récolte' },
+    { day: 135, base: 'sowing', work: 'Récolte progressive et tri des tubercules', category: 'Récolte' }
+  ],
+  
+  'Pomme de terre': [
+    { day: 0, base: 'sowing', work: 'Préparation du sol et plantation des tubercules germés', category: 'Plantation' },
+    { day: 7, base: 'sowing', work: 'Vérification de la levée', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Remplacement des plants manquants si nécessaire', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Premier désherbage manuel', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Premier buttage autour des plants', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Surveillance des doryphores et maladies foliaires', category: 'Protection biologique' },
+    { day: 45, base: 'sowing', work: 'Deuxième buttage et apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 55, base: 'sowing', work: 'Surveillance du mildiou et maintien d’une bonne aération', category: 'Protection biologique' },
+    { day: 65, base: 'sowing', work: 'Contrôle du développement des tubercules', category: 'Entretien' },
+    { day: 80, base: 'sowing', work: 'Surveillance du jaunissement et de la maturité du feuillage', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Début prévisionnel de récolte selon la variété', category: 'Récolte' },
+    { day: 100, base: 'sowing', work: 'Récolte, tri et séchage à l’ombre des tubercules', category: 'Récolte' }
+  ],
+  
+  'Gingembre': [
+    { day: 0, base: 'sowing', work: 'Préparation du terrain et plantation des rhizomes sains', category: 'Plantation' },
+    { day: 10, base: 'sowing', work: 'Contrôle de la reprise et de l’humidité du sol', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Remplacement des rhizomes non repris', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Premier désherbage manuel', category: 'Entretien' },
+    { day: 45, base: 'sowing', work: 'Apport de compost mûr autour des plants', category: 'Fertilité' },
+    { day: 60, base: 'sowing', work: 'Paillage pour conserver l’humidité du sol', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Surveillance des maladies et du pourrissement des rhizomes', category: 'Protection biologique' },
+    { day: 120, base: 'sowing', work: 'Deuxième désherbage et contrôle du développement', category: 'Entretien' },
+    { day: 150, base: 'sowing', work: 'Apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 180, base: 'sowing', work: 'Contrôle du développement des rhizomes', category: 'Entretien' },
+    { day: 240, base: 'sowing', work: 'Évaluation de la maturité des rhizomes', category: 'Récolte' },
+    { day: 270, base: 'sowing', work: 'Début prévisionnel de récolte selon l’objectif de production', category: 'Récolte' }
+  ],
+  
+  'Curcuma': [
+    { day: 0, base: 'sowing', work: 'Préparation du terrain et plantation des rhizomes sains', category: 'Plantation' },
+    { day: 10, base: 'sowing', work: 'Contrôle de la reprise et de l’humidité du sol', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Remplacement des rhizomes non repris', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Premier désherbage manuel', category: 'Entretien' },
+    { day: 45, base: 'sowing', work: 'Apport de compost mûr autour des plants', category: 'Fertilité' },
+    { day: 60, base: 'sowing', work: 'Paillage pour conserver l’humidité du sol', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Surveillance des maladies et du pourrissement des rhizomes', category: 'Protection biologique' },
+    { day: 120, base: 'sowing', work: 'Désherbage et contrôle du développement du feuillage', category: 'Entretien' },
+    { day: 150, base: 'sowing', work: 'Apport complémentaire de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 180, base: 'sowing', work: 'Contrôle du développement des rhizomes', category: 'Entretien' },
+    { day: 240, base: 'sowing', work: 'Surveillance du jaunissement et du dessèchement naturel du feuillage', category: 'Entretien' },
+    { day: 270, base: 'sowing', work: 'Évaluation de la maturité des rhizomes', category: 'Récolte' },
+    { day: 300, base: 'sowing', work: 'Début prévisionnel de récolte selon la variété', category: 'Récolte' }
+  ],
+  
+  'Sésame': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes ou en poquets', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Éclaircissage des plants si nécessaire', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Premier désherbage manuel', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Surveillance des pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 40, base: 'sowing', work: 'Contrôle de la croissance et de la floraison', category: 'Entretien' },
+    { day: 50, base: 'sowing', work: 'Surveillance de la formation des capsules', category: 'Entretien' },
+    { day: 65, base: 'sowing', work: 'Contrôle du développement et de la maturité des capsules', category: 'Entretien' },
+    { day: 80, base: 'sowing', work: 'Surveillance du jaunissement des feuilles et des capsules', category: 'Récolte' },
+    { day: 90, base: 'sowing', work: 'Début prévisionnel de récolte selon la variété', category: 'Récolte' },
+    { day: 100, base: 'sowing', work: 'Récolte des plants et séchage des capsules', category: 'Récolte' }
+  ],
+  
+  'Soja': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes ou en poquets', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Éclaircissage si nécessaire et contrôle des manquants', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Premier désherbage manuel', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Surveillance des insectes ravageurs et maladies', category: 'Protection biologique' },
+    { day: 40, base: 'sowing', work: 'Surveillance du début de floraison', category: 'Entretien' },
+    { day: 50, base: 'sowing', work: 'Contrôle de la formation des gousses', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Surveillance du remplissage des gousses et de l’humidité du sol', category: 'Entretien' },
+    { day: 75, base: 'sowing', work: 'Contrôle du jaunissement et de la maturité des gousses', category: 'Récolte' },
+    { day: 90, base: 'sowing', work: 'Début prévisionnel de récolte selon la variété', category: 'Récolte' },
+    { day: 100, base: 'sowing', work: 'Récolte et séchage des plants', category: 'Récolte' }
+  ],
+  
+  'Sorgho': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes ou en poquets', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Éclaircissage et remplacement des plants manquants', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Premier désherbage manuel', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Surveillance des chenilles et autres ravageurs', category: 'Protection biologique' },
+    { day: 45, base: 'sowing', work: 'Deuxième désherbage et contrôle de la croissance', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Surveillance de la montaison et de l’apparition des panicules', category: 'Entretien' },
+    { day: 75, base: 'sowing', work: 'Contrôle de la floraison et de la formation des grains', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Surveillance du remplissage des grains', category: 'Entretien' },
+    { day: 110, base: 'sowing', work: 'Contrôle de la maturité des panicules', category: 'Récolte' },
+    { day: 120, base: 'sowing', work: 'Récolte et séchage des panicules', category: 'Récolte' }
+  ],
+  
+  'Mil': [
+    { day: 0, base: 'sowing', work: 'Semis direct en poquets', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Éclaircissage et remplacement des plants manquants', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Premier désherbage manuel', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Surveillance des ravageurs et des maladies', category: 'Protection biologique' },
+    { day: 40, base: 'sowing', work: 'Deuxième désherbage et entretien des poquets', category: 'Entretien' },
+    { day: 50, base: 'sowing', work: 'Surveillance de la montaison', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Contrôle de l’apparition des épis', category: 'Entretien' },
+    { day: 70, base: 'sowing', work: 'Surveillance de la floraison et de la formation des grains', category: 'Entretien' },
+    { day: 85, base: 'sowing', work: 'Contrôle du remplissage des grains', category: 'Entretien' },
+    { day: 95, base: 'sowing', work: 'Surveillance de la maturité des épis', category: 'Récolte' },
+    { day: 105, base: 'sowing', work: 'Récolte et séchage des épis', category: 'Récolte' }
+  ],
+  
+  'Pois': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes ou en poquets', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Vérification de la levée', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Éclaircissage si nécessaire', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Désherbage manuel et contrôle de la croissance', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Surveillance des pucerons et maladies', category: 'Protection biologique' },
+    { day: 40, base: 'sowing', work: 'Surveillance de la floraison', category: 'Entretien' },
+    { day: 50, base: 'sowing', work: 'Contrôle de la formation des gousses', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Surveillance du remplissage des gousses', category: 'Entretien' },
+    { day: 70, base: 'sowing', work: 'Première récolte des gousses tendres selon la variété', category: 'Récolte' },
+    { day: 85, base: 'sowing', work: 'Récolte des gousses ou des graines mûres selon l’objectif', category: 'Récolte' }
+  ],
+  
+  'Persil': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche ou en place', category: 'Semis' },
+    { day: 10, base: 'sowing', work: 'Contrôle de l’humidité et de la levée progressive', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance de la levée et maintien d’un arrosage régulier', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Désherbage manuel et éclaircissage si nécessaire', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Apport léger de compost mûr', category: 'Fertilité' },
+    { day: 50, base: 'sowing', work: 'Surveillance des pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 60, base: 'sowing', work: 'Contrôle du développement des feuilles', category: 'Entretien' },
+    { day: 70, base: 'sowing', work: 'Première coupe des feuilles bien développées', category: 'Récolte' },
+    { day: 85, base: 'sowing', work: 'Nouvelle coupe en préservant le cœur des plants', category: 'Récolte' },
+    { day: 100, base: 'sowing', work: 'Apport léger de compost après plusieurs coupes', category: 'Fertilité' },
+    { day: 120, base: 'sowing', work: 'Poursuite des récoltes régulières', category: 'Récolte' }
+  ],
+  
+  'Poireau': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 10, base: 'sowing', work: 'Contrôle de la levée et maintien de l’humidité', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Désherbage manuel de la pépinière', category: 'Entretien' },
+    { day: 45, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 60, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 75, base: 'sowing', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Désherbage et paillage léger', category: 'Entretien' },
+    { day: 110, base: 'sowing', work: 'Apport de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 130, base: 'sowing', work: 'Surveillance des thrips et maladies foliaires', category: 'Protection biologique' },
+    { day: 160, base: 'sowing', work: 'Contrôle du grossissement du fût', category: 'Entretien' },
+    { day: 180, base: 'sowing', work: 'Début prévisionnel de récolte selon la variété', category: 'Récolte' }
+  ],
+  
+  'Papaye': [
+    { day: 0, base: 'transplanting', work: 'Plantation des jeunes papayers dans des trous enrichis en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Remplacement des plants non repris', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour des plants', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport complémentaire de compost mûr', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des pucerons, acariens et symptômes viraux', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur des plants', category: 'Fertilité' },
+    { day: 150, base: 'transplanting', work: 'Surveillance de l’apparition des fleurs', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Contrôle de la nouaison et des premiers fruits', category: 'Entretien' },
+    { day: 240, base: 'transplanting', work: 'Surveillance du grossissement et de la maturité des fruits', category: 'Entretien' },
+    { day: 270, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' }
+  ],
+  
+  'Manguier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune manguier dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de la reprise et remplacement si nécessaire', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Contrôle de l’humidité et de la croissance', category: 'Entretien' },
+    { day: 60, base: 'transplanting', work: 'Apport de compost mûr sans toucher le tronc', category: 'Fertilité' },
+    { day: 90, base: 'transplanting', work: 'Surveillance des cochenilles, pucerons et maladies', category: 'Protection biologique' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Contrôle de la croissance et de la structure de la jeune couronne', category: 'Entretien' },
+    { day: 270, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du manguier', category: 'Fertilité' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et entretien du jeune arbre', category: 'Entretien' }
+  ],
+  
+  'Goyavier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune goyavier dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de la reprise et remplacement si nécessaire', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport léger de compost mûr', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des mouches des fruits et des cochenilles', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du plant', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Surveillance de la floraison et de la formation des fruits', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et entretien du goyavier', category: 'Entretien' }
+  ],
+  
+  
+  
+  
 };
 
 
