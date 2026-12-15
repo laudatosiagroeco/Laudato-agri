@@ -1425,9 +1425,9 @@ async function initializeAccount(user) {
       JSON.stringify(normalize(legacyData))
     );
   }
-
-  db = loadLocal(userKey);
-  render();
+db = loadLocal(userKey);
+repairExistingCropCalendars();
+render();
 
   setSyncStatus(
     navigator.onLine ? 'Connexion au cloud…' : 'Hors connexion'
