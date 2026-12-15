@@ -2841,34 +2841,6 @@ const catalogData = {
     ]
   },
 
-  'CULT-LAV-038': {
-    name: 'Lavande',
-    scientificName: 'Lavandula angustifolia',
-    family: 'Lamiacées',
-    type: 'Plante aromatique et médicinale',
-    varieties: ['Lavande vraie', 'Lavandin', 'Lavande dentée'],
-    climate: 'La lavande vraie préfère les climats tempérés et secs. En zone chaude, privilégier les espèces adaptées comme la lavande dentée et tester la culture localement.',
-    soil: 'Sol léger, calcaire ou neutre, très bien drainé. Redoute les sols lourds et humides.',
-    sowing: 'Multiplication par semis ou boutures. Les boutures permettent de conserver les caractéristiques de la plante mère.',
-    spacing: '40 à 60 cm entre plants et 80 à 100 cm entre lignes selon la variété.',
-    fertility: 'Apporter peu de compost mûr. Éviter les sols trop riches et les excès d’azote.',
-    irrigation: 'Arroser régulièrement pendant l’installation puis modérément. Éviter l’humidité stagnante.',
-    maintenance: 'Tailler légèrement après floraison sans couper dans le vieux bois. Désherber et maintenir une bonne aération.',
-    pests: 'Surveiller les pourritures racinaires, pucerons et cicadelles. Prévenir surtout les problèmes par un bon drainage.',
-    harvest: 'Récolter les tiges florales au début de l’ouverture des fleurs pour le séchage ou la distillation.',
-    cycle: 'Première récolte possible la deuxième année selon le mode de multiplication.',
-    yield: 'Très variable selon l’espèce, le climat et le débouché.',
-    calendar: [
-      ['J0', 'Préparer une zone très bien drainée.'],
-      ['J1', 'Installer les boutures ou jeunes plants.'],
-      ['J7-J15', 'Contrôler la reprise et arroser modérément.'],
-      ['J30', 'Désherber et pailler légèrement avec une matière sèche.'],
-      ['Tous les mois', 'Surveiller le drainage et l’état des plants.'],
-      ['Après floraison', 'Tailler légèrement les tiges florales.'],
-      ['Chaque année', 'Apporter une petite quantité de compost si nécessaire.']
-    ]
-  },
-
   'CULT-LAU-039': {
     name: 'Laurier',
     scientificName: 'Laurus nobilis',
