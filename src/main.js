@@ -1200,12 +1200,17 @@ const cropWorkTemplates = {
 };
 
 
+ 
 function generateCropCalendar(crop) {
   if (!crop?.id || !crop?.name) return;
 
   const templates = cropWorkTemplates[crop.name];
 
-  if (!templates || !Array.isArray(templates)) return;
+  if (!Array.isArray(templates)) return;
+
+  if (!Array.isArray(db.cropCalendars)) {
+    db.cropCalendars = [];
+  }
 
   const existingItems = db.cropCalendars.filter(
     item => item.cropId === crop.id
@@ -1214,6 +1219,13 @@ function generateCropCalendar(crop) {
   const claimedLegacy = new Set();
 
   for (const model of templates) {
+    const oldTemplateKey = [
+      model.base,
+      model.day,
+      model.category || '',
+      model.work
+    ].join('::');
+
     const templateKey = [
       crop.id,
       model.base,
@@ -1222,24 +1234,29 @@ function generateCropCalendar(crop) {
       model.work
     ].join('::');
 
-    // Ne pas recréer une opération déjà identifiée.
+    // Reconnaître les opérations déjà générées,
+    // avec l'ancien ou le nouveau format de clé.
     const alreadyGenerated = existingItems.find(
-      item => item.templateKey === templateKey
+      item =>
+        item.templateKey === templateKey ||
+        item.templateKey === oldTemplateKey
     );
 
-    if (alreadyGenerated) continue;
+    if (alreadyGenerated) {
+      alreadyGenerated.templateKey = templateKey;
+      continue;
+    }
 
-    // Reconnaître les anciennes opérations sans identifiant de modèle.
+    // Reconnaître les anciennes opérations sans clé.
     const legacyItem = existingItems.find(
-  item =>
-    !item.templateKey &&
-    !claimedLegacy.has(item) &&
-    item.title === model.work &&
-    (item.category || '') === (model.category || '')
-);
+      item =>
+        !item.templateKey &&
+        !claimedLegacy.has(item) &&
+        item.title === model.work &&
+        (item.category || '') === (model.category || '')
+    );
 
     if (legacyItem) {
-      // Conserver sa date, son statut et ses éventuelles modifications.
       legacyItem.templateKey = templateKey;
       claimedLegacy.add(legacyItem);
       continue;
@@ -1286,6 +1303,7 @@ function generateCropCalendar(crop) {
     scheduleTaskNotifications(item);
   }
 }
+
 
 
 function clone(value) {
