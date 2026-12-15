@@ -968,7 +968,7 @@ const cropWorkTemplates = {
     { day: 60, base: 'sowing', work: 'Contrôle de la ramification et maintien d’une humidité régulière', category: 'Entretien' },
     { day: 75, base: 'sowing', work: 'Surveillance de la floraison et de la formation des calices', category: 'Entretien' },
     { day: 90, base: 'sowing', work: 'Première récolte des feuilles ou des calices selon l’objectif de production', category: 'Récolte' },
-    { day: 105, base: 'sowing', work: 'Récolte progressive des calices rouges bien développés', category: 'Récolte' },
+    { day: 105, base: 'sowing', work: 'Récolte progressive des calices rouges ou blancs bien développés', category: 'Récolte' },
     { day: 120, base: 'sowing', work: 'Poursuite de la récolte et séchage des calices à l’ombre ventilée', category: 'Récolte' }
   ],
   
