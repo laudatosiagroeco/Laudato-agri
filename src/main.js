@@ -2841,35 +2841,6 @@ const catalogData = {
     ]
   },
 
-  'CULT-LAI-037': {
-    name: 'Laitue',
-    scientificName: 'Lactuca sativa',
-    family: 'Astéracées',
-    type: 'Culture maraîchère à feuilles',
-    varieties: ['Batavia', 'Laitue pommée', 'Laitue romaine', 'Laitue feuille de chêne'],
-    climate: 'Préfère les températures fraîches. Au Sénégal, privilégier les périodes moins chaudes et les variétés résistantes à la montée en graines.',
-    soil: 'Sol léger, fertile, riche en compost mûr et bien drainé.',
-    sowing: 'Semer en pépinière sur planches. Repiquer les jeunes plants lorsqu’ils possèdent 3 à 4 vraies feuilles.',
-    spacing: '25 à 30 cm entre plants et 30 à 35 cm entre lignes selon la variété.',
-    fertility: 'Incorporer du compost mûr avant plantation. Éviter les apports excessifs d’azote et utiliser des apports organiques bien décomposés.',
-    irrigation: 'Arroser régulièrement et légèrement. Éviter le stress hydrique qui accélère la montée en graines.',
-    maintenance: 'Repiquer en fin de journée, pailler légèrement, désherber et surveiller la formation de la pomme.',
-    pests: 'Surveiller pucerons, chenilles, limaces et pourritures. Maintenir une bonne aération et retirer les feuilles atteintes.',
-    harvest: 'Récolter lorsque la pomme est bien formée ou couper les feuilles selon le type de laitue.',
-    cycle: '35 à 60 jours après repiquage selon la variété et la saison.',
-    yield: '15 à 30 t/ha selon la variété, la densité et la conduite.',
-    calendar: [
-      ['J0', 'Préparer la planche de pépinière et semer.'],
-      ['J7-J12', 'Surveiller la levée.'],
-      ['J15-J20', 'Entretenir la pépinière et arroser régulièrement.'],
-      ['J20-J30', 'Repiquer les plants ayant 3 à 4 vraies feuilles.'],
-      ['J1 après repiquage', 'Arroser pour favoriser la reprise.'],
-      ['J7 après repiquage', 'Contrôler la reprise et remplacer les plants manquants.'],
-      ['J15 après repiquage', 'Désherber et vérifier la nutrition.'],
-      ['J35-J60 après repiquage', 'Récolter selon la variété.']
-    ]
-  },
-
   'CULT-LAV-038': {
     name: 'Lavande',
     scientificName: 'Lavandula angustifolia',
