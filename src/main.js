@@ -5069,6 +5069,17 @@ window.addEventListener('offline', () => {
   setSyncStatus('Hors connexion');
 });
 
+function repairExistingCropCalendars() {
+  if (!Array.isArray(db.crops)) return;
+
+  db.crops.forEach(crop => {
+    generateCropCalendar(crop);
+  });
+
+  save();
+}
+
+
 async function start() {
   try {
     await initializeNotifications();
