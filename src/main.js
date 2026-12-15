@@ -176,7 +176,7 @@ const cropWorkTemplates = {
     { day: 90, base: 'sowing', work: 'Récolte progressive et tri des racines', category: 'Récolte' }
   ],
   
-  'Chou cabus': [
+  'Chou cabus (chou pommé)': [
     { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
     { day: 5, base: 'sowing', work: 'Vérification de la levée et arrosage doux', category: 'Entretien' },
     { day: 15, base: 'sowing', work: 'Surveillance de la pépinière et désherbage léger', category: 'Entretien' },
@@ -958,7 +958,7 @@ const cropWorkTemplates = {
     { day: 80, base: 'sowing', work: 'Récolte progressive des racines ayant atteint le calibre souhaité', category: 'Récolte' }
   ],
   
-  'Bissap': [
+  'Bissap (oseille de Guinée)': [
     { day: 0, base: 'sowing', work: 'Semis direct en poquets dans un sol meuble enrichi en compost mûr', category: 'Semis' },
     { day: 7, base: 'sowing', work: 'Contrôle de la levée et remplacement des manquants', category: 'Entretien' },
     { day: 15, base: 'sowing', work: 'Éclaircissage pour conserver les plants les plus vigoureux', category: 'Entretien' },
