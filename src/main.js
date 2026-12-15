@@ -62,6 +62,19 @@ const cropWorkTemplates = {
     { day: 20, base: 'sowing', work: 'Désherbage et apport organique léger', category: 'Fertilité' },
     { day: 30, base: 'sowing', work: 'Surveillance des pucerons et jassides', category: 'Protection biologique' },
     { day: 50, base: 'sowing', work: 'Début de récolte selon variété', category: 'Récolte' }
+  ],
+    'Aubergine africaine (Jaxatu)': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Vérification de la levée', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance et arrosage de la pépinière', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr', category: 'Fertilité' },
+    { day: 35, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Plantation' },
+    { day: 15, base: 'transplanting', work: 'Contrôle de la reprise et remplacement des plants manquants', category: 'Entretien' },
+    { day: 25, base: 'transplanting', work: 'Désherbage et apport organique si nécessaire', category: 'Fertilité' },
+    { day: 35, base: 'transplanting', work: 'Surveillance des jassides et pucerons', category: 'Protection biologique' },
+    { day: 45, base: 'transplanting', work: 'Surveillance de la floraison et de la nutrition', category: 'Entretien' },
+    { day: 65, base: 'transplanting', work: 'Surveillance des premiers fruits et de leur maturité', category: 'Récolte' },
+    { day: 75, base: 'transplanting', work: 'Début prévisionnel des récoltes selon la variété', category: 'Récolte' }
   ]
 };
 
