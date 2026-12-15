@@ -1448,7 +1448,8 @@ render();
 
     if (cloudRecord?.data) {
       db = mergeData(db, cloudRecord.data);
-      saveLocal();
+repairExistingCropCalendars();
+saveLocal();
     } else {
       await saveCloudData(currentFarm.id, db);
     }
