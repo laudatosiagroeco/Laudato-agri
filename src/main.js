@@ -1230,15 +1230,12 @@ function generateCropCalendar(crop) {
     if (alreadyGenerated) continue;
 
     // Reconnaître les anciennes opérations sans identifiant de modèle.
-    const baseDate = crop[model.base];
-
-const legacyItem = existingItems.find(
+    const legacyItem = existingItems.find(
   item =>
     !item.templateKey &&
     !claimedLegacy.has(item) &&
     item.title === model.work &&
-    (item.category || '') === (model.category || '') &&
-    item.generatedFrom === baseDate
+    (item.category || '') === (model.category || '')
 );
 
     if (legacyItem) {
