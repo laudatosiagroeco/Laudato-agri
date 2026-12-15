@@ -588,6 +588,616 @@ const cropWorkTemplates = {
     { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et entretien du goyavier', category: 'Entretien' }
   ],
   
+  'Citronnier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune citronnier dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de la reprise et remplacement si nécessaire', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en couronne, sans toucher le tronc', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des pucerons, cochenilles et mineuses des agrumes', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du citronnier', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Surveillance de la floraison et de la nouaison', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et contrôle sanitaire', category: 'Entretien' }
+  ],
+  
+  'Oranger': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune oranger dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de la reprise et remplacement si nécessaire', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en couronne, sans toucher le tronc', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des pucerons, cochenilles et mineuses des agrumes', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur de l’oranger', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Surveillance de la floraison et de la nouaison', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et contrôle sanitaire', category: 'Entretien' }
+  ],
+  
+  'Mandarine': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune mandarinier dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de la reprise et remplacement si nécessaire', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en couronne, sans toucher le tronc', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des pucerons, cochenilles et mineuses des agrumes', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du mandarinier', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Surveillance de la floraison et de la nouaison', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et contrôle sanitaire', category: 'Entretien' }
+  ],
+  
+  'Pamplemousse': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune pamplemoussier dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de la reprise et remplacement si nécessaire', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en couronne, sans toucher le tronc', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des pucerons, cochenilles et mineuses des agrumes', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du pamplemoussier', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Surveillance de la floraison et de la nouaison', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et contrôle sanitaire', category: 'Entretien' }
+  ],
+  
+  'Clémentinier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune clémentinier dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de la reprise et remplacement si nécessaire', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en couronne, sans toucher le tronc', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des pucerons, cochenilles et mineuses des agrumes', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du clémentinier', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Surveillance de la floraison et de la nouaison', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et contrôle sanitaire', category: 'Entretien' }
+  ],
+  
+  'Avocatier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune avocatier dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Protection du jeune plant contre le soleil intense et le vent', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage sans toucher le tronc', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport léger de compost mûr en périphérie du plant', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des maladies racinaires et de l’excès d’humidité', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Renouvellement du paillage et désherbage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du plant', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Contrôle de la ramification et suppression des parties mortes', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et contrôle sanitaire', category: 'Entretien' }
+  ],
+  
+  'Corossolier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune corossolier dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Protection du jeune plant contre le vent et le soleil intense', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en périphérie du plant', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des cochenilles, pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du plant', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Surveillance de la floraison et de la formation des fruits', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et contrôle sanitaire', category: 'Entretien' }
+  ],
+  
+  'Cocotier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune cocotier dans une fosse enrichie en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Protection du jeune cocotier contre le vent fort', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr autour du plant', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Contrôle de l’humidité du sol et de l’état des jeunes feuilles', category: 'Entretien' },
+    { day: 90, base: 'transplanting', work: 'Renouvellement du paillage et désherbage', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Surveillance des ravageurs et symptômes de carences', category: 'Protection biologique' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon le développement du cocotier', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Contrôle de la croissance et maintien du paillage', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et entretien de la cuvette d’arrosage', category: 'Entretien' }
+  ],
+  
+  'Bananier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du rejet sain dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de la reprise du rejet', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du bananier', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr autour du pied', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des charançons et des symptômes de maladies', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et maintien de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Suppression des mauvaises herbes et renouvellement du paillage', category: 'Entretien' },
+    { day: 150, base: 'transplanting', work: 'Apport complémentaire de compost mûr', category: 'Fertilité' },
+    { day: 180, base: 'transplanting', work: 'Sélection du rejet successeur et entretien du pied', category: 'Entretien' },
+    { day: 240, base: 'transplanting', work: 'Surveillance de l’apparition de l’inflorescence', category: 'Entretien' },
+    { day: 300, base: 'transplanting', work: 'Surveillance du développement du régime', category: 'Entretien' },
+    { day: 360, base: 'transplanting', work: 'Évaluation de la maturité et récolte selon le cycle', category: 'Récolte' }
+  ],
+  
+  'Fraisier': [
+    { day: 0, base: 'transplanting', work: 'Plantation des jeunes fraisiers en sol enrichi en compost mûr', category: 'Plantation' },
+    { day: 5, base: 'transplanting', work: 'Contrôle de la reprise et arrosage doux', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de l’enracinement et remplacement des plants manquants', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Paillage du sol pour limiter les mauvaises herbes et protéger les fruits', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Surveillance des pucerons, acariens et maladies foliaires', category: 'Protection biologique' },
+    { day: 40, base: 'transplanting', work: 'Apport léger de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 50, base: 'transplanting', work: 'Surveillance de la floraison et suppression des stolons excédentaires', category: 'Entretien' },
+    { day: 60, base: 'transplanting', work: 'Contrôle de la nouaison et de l’état sanitaire des fruits', category: 'Entretien' },
+    { day: 70, base: 'transplanting', work: 'Début prévisionnel de récolte selon la variété', category: 'Récolte' },
+    { day: 85, base: 'transplanting', work: 'Récolte régulière des fruits mûrs', category: 'Récolte' },
+    { day: 100, base: 'transplanting', work: 'Nettoyage des feuilles abîmées et entretien des plants', category: 'Entretien' }
+  ],
+  
+  'Framboisier': [
+    { day: 0, base: 'transplanting', work: 'Plantation des jeunes framboisiers dans un sol enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de l’enracinement et remplacement des plants manquants', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Paillage et désherbage manuel autour des plants', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en périphérie des plants', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Installation de supports si nécessaire et surveillance des maladies', category: 'Entretien' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Surveillance des pucerons, acariens et maladies foliaires', category: 'Protection biologique' },
+    { day: 180, base: 'transplanting', work: 'Taille des tiges mortes ou faibles selon le type de framboisier', category: 'Entretien' },
+    { day: 240, base: 'transplanting', work: 'Surveillance de la floraison et de la formation des fruits', category: 'Entretien' },
+    { day: 300, base: 'transplanting', work: 'Récolte des fruits mûrs si la variété et le cycle le permettent', category: 'Récolte' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel et taille adaptée à la variété', category: 'Entretien' }
+  ],
+  
+  'Figuier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune figuier dans un trou enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de la reprise et remplacement si nécessaire', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en périphérie du plant', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des cochenilles et autres ravageurs', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du figuier', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Contrôle de la ramification et suppression du bois mort', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et surveillance de la fructification', category: 'Entretien' }
+  ],
+  
+  'Raisin (vigne)': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune plant de vigne dans un sol bien drainé', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage modéré', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de l’enracinement et remplacement si nécessaire', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Installation du support ou du palissage', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Désherbage manuel et paillage léger', category: 'Entretien' },
+    { day: 60, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du plant', category: 'Fertilité' },
+    { day: 90, base: 'transplanting', work: 'Surveillance de l’oïdium, du mildiou et des ravageurs', category: 'Protection biologique' },
+    { day: 120, base: 'transplanting', work: 'Guidage des rameaux et entretien du palissage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Contrôle de la croissance et de la formation des grappes', category: 'Entretien' },
+    { day: 240, base: 'transplanting', work: 'Surveillance de la maturation des raisins selon la variété', category: 'Récolte' },
+    { day: 300, base: 'transplanting', work: 'Taille et entretien adaptés au cycle végétatif', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et planification de la taille', category: 'Entretien' }
+  ],
+  
+  'Passiflore': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune plant de passiflore dans un sol enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Installation du support de palissage', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en périphérie du plant', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Guidage des premières tiges sur le support', category: 'Entretien' },
+    { day: 90, base: 'transplanting', work: 'Surveillance des pucerons, acariens et maladies foliaires', category: 'Protection biologique' },
+    { day: 120, base: 'transplanting', work: 'Taille légère et entretien du palissage', category: 'Entretien' },
+    { day: 150, base: 'transplanting', work: 'Surveillance de la floraison et de la pollinisation', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Contrôle de la nouaison et du développement des fruits', category: 'Entretien' },
+    { day: 240, base: 'transplanting', work: 'Surveillance de la maturité des fruits', category: 'Récolte' },
+    { day: 270, base: 'transplanting', work: 'Début prévisionnel de récolte selon la variété', category: 'Récolte' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel, taille et renouvellement du paillage', category: 'Entretien' }
+  ],
+  
+  'Vanillier': [
+    { day: 0, base: 'transplanting', work: 'Plantation de la bouture de vanillier au pied d’un support vivant adapté', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 20, base: 'transplanting', work: 'Vérification de l’enracinement et de l’attachement de la bouture', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Installation du paillage organique et contrôle de l’ombrage', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport léger de compost mûr autour de la zone racinaire', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Guidage des tiges sur le support', category: 'Entretien' },
+    { day: 90, base: 'transplanting', work: 'Surveillance des pourritures et des maladies liées à l’excès d’humidité', category: 'Protection biologique' },
+    { day: 120, base: 'transplanting', work: 'Contrôle de l’ombrage, de l’humidité et du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur de la liane', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Contrôle du développement des tiges et des racines aériennes', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et entretien du support', category: 'Entretien' }
+  ],
+  
+  'Laurier': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune laurier dans un sol bien drainé enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage modéré', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Protection du jeune plant contre le soleil intense', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport léger de compost mûr', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des cochenilles et des pucerons', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur du plant', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Taille légère de formation si nécessaire', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et récolte légère des feuilles si le plant est bien établi', category: 'Récolte' }
+  ],
+  
+  'Lentille': [
+    { day: 0, base: 'sowing', work: 'Semis direct en sol meuble et bien drainé', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Vérification de la levée et de l’humidité du sol', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Désherbage manuel autour des jeunes plants', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Surveillance des pucerons et des maladies foliaires', category: 'Protection biologique' },
+    { day: 35, base: 'sowing', work: 'Contrôle de la croissance et du développement végétatif', category: 'Entretien' },
+    { day: 45, base: 'sowing', work: 'Surveillance de la floraison et de la formation des gousses', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Contrôle du remplissage des graines et de l’état sanitaire', category: 'Entretien' },
+    { day: 75, base: 'sowing', work: 'Surveillance du jaunissement et de la maturité des gousses', category: 'Récolte' },
+    { day: 90, base: 'sowing', work: 'Récolte lorsque la majorité des gousses est mûre et sèche', category: 'Récolte' }
+  ],
+  
+  'Moringa': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune moringa dans un sol bien drainé enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de la reprise et remplacement des plants morts', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage autour du plant', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr en couronne', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Pincement de la tige principale pour favoriser la ramification', category: 'Entretien' },
+    { day: 90, base: 'transplanting', work: 'Surveillance des chenilles, termites et pucerons', category: 'Protection biologique' },
+    { day: 120, base: 'transplanting', work: 'Première coupe légère des feuilles si les plants sont bien établis', category: 'Récolte' },
+    { day: 150, base: 'transplanting', work: 'Apport de compost après la coupe', category: 'Fertilité' },
+    { day: 180, base: 'transplanting', work: 'Taille de formation et entretien des ramifications', category: 'Entretien' },
+    { day: 240, base: 'transplanting', work: 'Récolte progressive des feuilles et jeunes pousses', category: 'Récolte' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel, taille et renouvellement du paillage', category: 'Entretien' }
+  ],
+  
+  'Noni': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune noni dans un sol bien drainé enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de l’enracinement et remplacement des plants morts', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et installation du paillage', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr autour du plant', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 90, base: 'transplanting', work: 'Surveillance des cochenilles, pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 120, base: 'transplanting', work: 'Désherbage manuel et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost selon la vigueur du plant', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Surveillance de la floraison et de la formation des fruits', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan de croissance et contrôle de la fructification', category: 'Entretien' },
+    { day: 540, base: 'transplanting', work: 'Récolte des fruits mûrs selon le stade de maturité', category: 'Récolte' }
+  ],
+  
+  'Pomme-cannelle': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune arbre dans un sol bien drainé enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage modéré', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de l’enracinement et protection contre le soleil intense', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et installation du paillage', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr autour du jeune arbre', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des cochenilles et des attaques d’insectes', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Contrôle de la croissance et de l’humidité du sol', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Désherbage et renouvellement du paillage', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Apport de compost mûr selon la vigueur de l’arbre', category: 'Fertilité' },
+    { day: 270, base: 'transplanting', work: 'Taille légère de formation si nécessaire', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel de croissance et surveillance de la floraison', category: 'Entretien' },
+    { day: 540, base: 'transplanting', work: 'Surveillance de la nouaison et du développement des fruits', category: 'Entretien' },
+    { day: 720, base: 'transplanting', work: 'Récolte des premiers fruits mûrs si l’arbre est suffisamment développé', category: 'Récolte' }
+  ],
+  
+  'Oignon vert': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière en planches ou directement en lignes', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Désherbage manuel et surveillance des jeunes plants', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Apport léger de compost mûr autour des plants', category: 'Fertilité' },
+    { day: 30, base: 'sowing', work: 'Éclaircissage ou repiquage si nécessaire', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Surveillance des thrips et des maladies foliaires', category: 'Protection biologique' },
+    { day: 50, base: 'sowing', work: 'Contrôle du développement des feuilles et arrosage régulier', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Première récolte des feuilles selon le calibre recherché', category: 'Récolte' },
+    { day: 75, base: 'sowing', work: 'Récolte progressive des plants arrivés au calibre souhaité', category: 'Récolte' }
+  ],
+  
+  'Origan': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière en planches, avec un substrat fin et léger', category: 'Semis' },
+    { day: 10, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des jeunes plants et désherbage manuel', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Repiquage des plants suffisamment développés', category: 'Plantation' },
+    { day: 40, base: 'sowing', work: 'Contrôle de la reprise après repiquage', category: 'Entretien' },
+    { day: 50, base: 'sowing', work: 'Apport léger de compost mûr', category: 'Fertilité' },
+    { day: 60, base: 'sowing', work: 'Surveillance des pucerons et des maladies foliaires', category: 'Protection biologique' },
+    { day: 75, base: 'sowing', work: 'Pincement léger des extrémités pour favoriser la ramification', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Première coupe des tiges lorsque les plants sont bien développés', category: 'Récolte' },
+    { day: 110, base: 'sowing', work: 'Apport de compost après la coupe et arrosage modéré', category: 'Fertilité' },
+    { day: 130, base: 'sowing', work: 'Nouvelle récolte des pousses selon la repousse', category: 'Récolte' }
+  ],
+  
+  'Ail': [
+    { day: 0, base: 'transplanting', work: 'Plantation des caïeux sains, pointe vers le haut, dans un sol meuble et bien drainé', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la levée et de l’humidité du sol', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Désherbage manuel autour des jeunes plants', category: 'Entretien' },
+    { day: 25, base: 'transplanting', work: 'Surveillance des thrips et des maladies foliaires', category: 'Protection biologique' },
+    { day: 35, base: 'transplanting', work: 'Apport léger de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 50, base: 'transplanting', work: 'Contrôle du développement des feuilles et de l’irrigation', category: 'Entretien' },
+    { day: 65, base: 'transplanting', work: 'Désherbage manuel et surveillance des ravageurs', category: 'Protection biologique' },
+    { day: 80, base: 'transplanting', work: 'Surveillance du début de grossissement des bulbes', category: 'Entretien' },
+    { day: 95, base: 'transplanting', work: 'Réduction progressive des arrosages selon la maturité', category: 'Irrigation' },
+    { day: 110, base: 'transplanting', work: 'Contrôle du jaunissement et de la maturité des feuilles', category: 'Récolte' },
+    { day: 120, base: 'transplanting', work: 'Arrachage des bulbes mûrs et séchage à l’ombre ventilée', category: 'Récolte' }
+  ],
+  
+  'Basilic': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière en planches, dans un sol fin et enrichi en compost mûr', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Surveillance des jeunes plants et désherbage manuel', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Contrôle du développement des plants et de leur vigueur', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Repiquage des plants suffisamment développés', category: 'Plantation' },
+    { day: 40, base: 'sowing', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 50, base: 'sowing', work: 'Apport léger de compost mûr', category: 'Fertilité' },
+    { day: 60, base: 'sowing', work: 'Pincement des extrémités pour favoriser la ramification', category: 'Entretien' },
+    { day: 70, base: 'sowing', work: 'Surveillance des pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 80, base: 'sowing', work: 'Première récolte des feuilles et jeunes pousses', category: 'Récolte' },
+    { day: 100, base: 'sowing', work: 'Nouvelle récolte et apport léger de compost après coupe', category: 'Récolte' },
+    { day: 120, base: 'sowing', work: 'Renouvellement de la récolte selon la repousse', category: 'Récolte' }
+  ],
+  
+  'Arachide': [
+    { day: 0, base: 'sowing', work: 'Semis direct de graines saines dans un sol meuble et bien drainé', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la levée et remplacement des manquants', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Premier désherbage manuel sans blesser les jeunes plants', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Surveillance des pucerons et des maladies foliaires', category: 'Protection biologique' },
+    { day: 35, base: 'sowing', work: 'Buttage léger et désherbage avant la floraison', category: 'Entretien' },
+    { day: 45, base: 'sowing', work: 'Surveillance de la floraison et du début de formation des gynophores', category: 'Entretien' },
+    { day: 55, base: 'sowing', work: 'Maintien d’un sol meuble et légèrement humide pour faciliter l’enfouissement des gynophores', category: 'Entretien' },
+    { day: 65, base: 'sowing', work: 'Surveillance des maladies foliaires et des ravageurs', category: 'Protection biologique' },
+    { day: 75, base: 'sowing', work: 'Contrôle du développement des gousses dans le sol', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Réduction progressive de l’irrigation selon la maturité', category: 'Irrigation' },
+    { day: 100, base: 'sowing', work: 'Vérification de la maturité des gousses', category: 'Récolte' },
+    { day: 110, base: 'sowing', work: 'Arrachage des plants mûrs et séchage des gousses', category: 'Récolte' }
+  ],
+  'Betterave': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes dans un sol meuble, profond et enrichi en compost mûr', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Éclaircissage pour conserver un espacement adapté entre les plants', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Désherbage manuel sans perturber les racines', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Apport léger de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 40, base: 'sowing', work: 'Surveillance des chenilles, pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 50, base: 'sowing', work: 'Contrôle du grossissement des racines et de l’humidité du sol', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Désherbage manuel et surveillance de la qualité des racines', category: 'Entretien' },
+    { day: 70, base: 'sowing', work: 'Évaluation du calibre et de la maturité des betteraves', category: 'Récolte' },
+    { day: 80, base: 'sowing', work: 'Récolte progressive des racines ayant atteint le calibre souhaité', category: 'Récolte' }
+  ],
+  
+  'Bissap': [
+    { day: 0, base: 'sowing', work: 'Semis direct en poquets dans un sol meuble enrichi en compost mûr', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la levée et remplacement des manquants', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Éclaircissage pour conserver les plants les plus vigoureux', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Premier désherbage manuel autour des plants', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Apport de compost mûr selon la vigueur des plants', category: 'Fertilité' },
+    { day: 45, base: 'sowing', work: 'Surveillance des pucerons, chenilles et maladies foliaires', category: 'Protection biologique' },
+    { day: 60, base: 'sowing', work: 'Contrôle de la ramification et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 75, base: 'sowing', work: 'Surveillance de la floraison et de la formation des calices', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Première récolte des feuilles ou des calices selon l’objectif de production', category: 'Récolte' },
+    { day: 105, base: 'sowing', work: 'Récolte progressive des calices rouges bien développés', category: 'Récolte' },
+    { day: 120, base: 'sowing', work: 'Poursuite de la récolte et séchage des calices à l’ombre ventilée', category: 'Récolte' }
+  ],
+  
+  'Coriandre': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes dans un sol meuble et enrichi en compost mûr', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Éclaircissage si nécessaire et désherbage manuel', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Apport léger de compost mûr selon la vigueur des plants', category: 'Fertilité' },
+    { day: 30, base: 'sowing', work: 'Surveillance des pucerons et des maladies foliaires', category: 'Protection biologique' },
+    { day: 35, base: 'sowing', work: 'Première récolte des feuilles lorsque les plants sont bien développés', category: 'Récolte' },
+    { day: 45, base: 'sowing', work: 'Récolte progressive des feuilles et contrôle de la montée en fleurs', category: 'Récolte' },
+    { day: 55, base: 'sowing', work: 'Surveillance de la floraison et de la formation des graines', category: 'Entretien' },
+    { day: 70, base: 'sowing', work: 'Récolte des graines mûres et séchage à l’ombre ventilée', category: 'Récolte' }
+  ],
+  
+  'Citronnelle': [
+    { day: 0, base: 'transplanting', work: 'Plantation des éclats de touffe dans un sol meuble enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Remplacement des éclats qui n’ont pas repris', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et installation du paillage', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport de compost mûr autour des touffes', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des feuilles et élimination des parties sèches', category: 'Entretien' },
+    { day: 75, base: 'transplanting', work: 'Contrôle de l’humidité du sol et du développement des touffes', category: 'Entretien' },
+    { day: 90, base: 'transplanting', work: 'Première coupe légère des feuilles si les touffes sont bien établies', category: 'Récolte' },
+    { day: 120, base: 'transplanting', work: 'Apport de compost après la coupe', category: 'Fertilité' },
+    { day: 150, base: 'transplanting', work: 'Récolte progressive des feuilles selon la repousse', category: 'Récolte' },
+    { day: 180, base: 'transplanting', work: 'Division des touffes trop denses si nécessaire', category: 'Multiplication' },
+    { day: 240, base: 'transplanting', work: 'Récolte et entretien des touffes', category: 'Récolte' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel, apport de compost et renouvellement du paillage', category: 'Entretien' }
+  ],
+  
+  'Cumin': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes dans un sol léger, meuble et bien drainé', category: 'Semis' },
+    { day: 10, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité modérée', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Désherbage manuel autour des jeunes plants', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Éclaircissage si nécessaire pour favoriser le développement des plants', category: 'Entretien' },
+    { day: 40, base: 'sowing', work: 'Surveillance des pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 50, base: 'sowing', work: 'Contrôle de la floraison et limitation des excès d’irrigation', category: 'Entretien' },
+    { day: 65, base: 'sowing', work: 'Surveillance du remplissage et de la maturation des graines', category: 'Entretien' },
+    { day: 80, base: 'sowing', work: 'Réduction des arrosages à l’approche de la maturité', category: 'Irrigation' },
+    { day: 90, base: 'sowing', work: 'Récolte lorsque les ombelles brunissent et que les graines mûrissent', category: 'Récolte' },
+    { day: 95, base: 'sowing', work: 'Séchage des ombelles à l’ombre ventilée puis battage des graines', category: 'Récolte' }
+  ],
+  
+  'Courge': [
+    { day: 0, base: 'sowing', work: 'Semis direct en poquets dans un sol meuble enrichi en compost mûr', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la levée et remplacement des manquants', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Éclaircissage pour conserver les plants les plus vigoureux', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Désherbage manuel et installation du paillage', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Apport de compost mûr autour des plants', category: 'Fertilité' },
+    { day: 45, base: 'sowing', work: 'Surveillance des pucerons, aleurodes et attaques de chenilles', category: 'Protection biologique' },
+    { day: 55, base: 'sowing', work: 'Surveillance de la floraison et de la pollinisation', category: 'Entretien' },
+    { day: 65, base: 'sowing', work: 'Contrôle de la nouaison et du développement des fruits', category: 'Entretien' },
+    { day: 80, base: 'sowing', work: 'Surveillance des maladies foliaires et des fruits', category: 'Protection biologique' },
+    { day: 95, base: 'sowing', work: 'Évaluation de la maturité des fruits', category: 'Récolte' },
+    { day: 105, base: 'sowing', work: 'Récolte des courges arrivées à maturité', category: 'Récolte' }
+  ],
+  
+  'Lavande': [
+    { day: 0, base: 'transplanting', work: 'Plantation du jeune plant dans un sol léger, calcaire et très bien drainé', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage modéré', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de l’enracinement et protection contre les fortes chaleurs', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et contrôle du drainage', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport léger de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des pucerons et maladies liées à l’humidité', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Pincement léger des jeunes pousses pour favoriser la ramification', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Contrôle de la forme du plant et suppression des parties sèches', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Taille légère après floraison si nécessaire', category: 'Entretien' },
+    { day: 240, base: 'transplanting', work: 'Surveillance de la floraison et récolte des épis selon l’usage', category: 'Récolte' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel et taille d’entretien', category: 'Entretien' }
+  ],
+  
+  'Marjolaine': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière en planches dans un substrat fin et bien drainé', category: 'Semis' },
+    { day: 10, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des jeunes plants et désherbage manuel', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Repiquage des plants suffisamment développés', category: 'Plantation' },
+    { day: 40, base: 'sowing', work: 'Contrôle de la reprise après repiquage', category: 'Entretien' },
+    { day: 50, base: 'sowing', work: 'Apport léger de compost mûr', category: 'Fertilité' },
+    { day: 60, base: 'sowing', work: 'Surveillance des pucerons et des maladies foliaires', category: 'Protection biologique' },
+    { day: 75, base: 'sowing', work: 'Pincement léger pour favoriser la ramification', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Première récolte des tiges feuillées avant la floraison complète', category: 'Récolte' },
+    { day: 110, base: 'sowing', work: 'Séchage des feuilles à l’ombre dans un endroit ventilé', category: 'Récolte' },
+    { day: 130, base: 'sowing', work: 'Nouvelle coupe selon la repousse et l’état des plants', category: 'Récolte' }
+  ],
+  
+  'Mélisse': [
+    { day: 0, base: 'transplanting', work: 'Plantation des jeunes plants dans un sol meuble enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de l’enracinement et remplacement des plants morts', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et installation du paillage', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport léger de compost mûr', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Pincement des extrémités pour favoriser la ramification', category: 'Entretien' },
+    { day: 75, base: 'transplanting', work: 'Surveillance des pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Première récolte des feuilles avant la floraison', category: 'Récolte' },
+    { day: 110, base: 'transplanting', work: 'Apport de compost après la coupe', category: 'Fertilité' },
+    { day: 130, base: 'transplanting', work: 'Nouvelle récolte des feuilles selon la repousse', category: 'Récolte' },
+    { day: 180, base: 'transplanting', work: 'Division des touffes devenues trop denses si nécessaire', category: 'Multiplication' },
+    { day: 240, base: 'transplanting', work: 'Récolte et entretien des touffes', category: 'Récolte' }
+  ],
+  
+  'Menthe': [
+    { day: 0, base: 'transplanting', work: 'Plantation des boutures enracinées ou éclats de touffes dans un sol enrichi en compost mûr', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Remplacement des boutures qui n’ont pas repris', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et renouvellement du paillage', category: 'Entretien' },
+    { day: 40, base: 'transplanting', work: 'Apport léger de compost mûr', category: 'Fertilité' },
+    { day: 50, base: 'transplanting', work: 'Pincement des extrémités pour favoriser la ramification', category: 'Entretien' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 75, base: 'transplanting', work: 'Première récolte des feuilles et jeunes tiges', category: 'Récolte' },
+    { day: 90, base: 'transplanting', work: 'Apport de compost après la coupe', category: 'Fertilité' },
+    { day: 110, base: 'transplanting', work: 'Nouvelle récolte selon la repousse', category: 'Récolte' },
+    { day: 150, base: 'transplanting', work: 'Division des touffes trop denses si nécessaire', category: 'Multiplication' },
+    { day: 180, base: 'transplanting', work: 'Entretien des touffes et récolte progressive', category: 'Récolte' }
+  ],
+  
+  'Épinard': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes dans un sol meuble enrichi en compost mûr', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Éclaircissage et désherbage manuel', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Apport léger de compost mûr selon la vigueur des plants', category: 'Fertilité' },
+    { day: 30, base: 'sowing', work: 'Surveillance des pucerons et des maladies foliaires', category: 'Protection biologique' },
+    { day: 35, base: 'sowing', work: 'Première récolte des feuilles extérieures si les plants sont suffisamment développés', category: 'Récolte' },
+    { day: 45, base: 'sowing', work: 'Récolte progressive des feuilles et contrôle de la montée en fleurs', category: 'Récolte' },
+    { day: 55, base: 'sowing', work: 'Nouvelle récolte selon la repousse et l’état des plants', category: 'Récolte' }
+  ],
+  
+  'Estragon': [
+    { day: 0, base: 'transplanting', work: 'Plantation des jeunes plants dans un sol léger et bien drainé', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage modéré', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de l’enracinement et remplacement des plants morts', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage léger', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport léger de compost mûr', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 75, base: 'transplanting', work: 'Pincement des extrémités pour favoriser la ramification', category: 'Entretien' },
+    { day: 90, base: 'transplanting', work: 'Première récolte légère des feuilles et jeunes tiges', category: 'Récolte' },
+    { day: 120, base: 'transplanting', work: 'Apport de compost après la coupe', category: 'Fertilité' },
+    { day: 150, base: 'transplanting', work: 'Nouvelle récolte selon la repousse', category: 'Récolte' },
+    { day: 180, base: 'transplanting', work: 'Division des touffes si nécessaire', category: 'Multiplication' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel et entretien des touffes', category: 'Entretien' }
+  ],
+  
+  'Sarriette': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche dans un substrat léger et fin', category: 'Semis' },
+    { day: 7, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité légère', category: 'Entretien' },
+    { day: 15, base: 'sowing', work: 'Surveillance des jeunes plants et arrosage modéré', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Préparation de la parcelle avec incorporation de compost mûr', category: 'Préparation du sol' },
+    { day: 35, base: 'sowing', work: 'Repiquage des plants suffisamment développés', category: 'Repiquage' },
+    { day: 45, base: 'sowing', work: 'Contrôle de la reprise et désherbage manuel', category: 'Entretien' },
+    { day: 60, base: 'sowing', work: 'Pincement léger des extrémités pour favoriser la ramification', category: 'Entretien' },
+    { day: 75, base: 'sowing', work: 'Surveillance des ravageurs et maladies foliaires', category: 'Protection biologique' },
+    { day: 90, base: 'sowing', work: 'Première récolte légère des tiges et feuilles', category: 'Récolte' },
+    { day: 105, base: 'sowing', work: 'Séchage à l’ombre dans un endroit aéré ou utilisation fraîche', category: 'Post-récolte' },
+    { day: 120, base: 'sowing', work: 'Nouvelle récolte selon la repousse', category: 'Récolte' }
+  ],
+  
+  'Sauge': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche dans un sol léger et bien drainé', category: 'Semis' },
+    { day: 10, base: 'sowing', work: 'Contrôle de la levée et arrosage léger', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des jeunes plants et désherbage délicat', category: 'Entretien' },
+    { day: 30, base: 'sowing', work: 'Préparation de la parcelle avec incorporation de compost mûr', category: 'Préparation du sol' },
+    { day: 45, base: 'sowing', work: 'Repiquage des plants bien développés', category: 'Repiquage' },
+    { day: 55, base: 'sowing', work: 'Contrôle de la reprise et arrosage modéré', category: 'Entretien' },
+    { day: 70, base: 'sowing', work: 'Désherbage manuel et paillage léger', category: 'Entretien' },
+    { day: 85, base: 'sowing', work: 'Surveillance des pucerons et maladies foliaires', category: 'Protection biologique' },
+    { day: 100, base: 'sowing', work: 'Pincement léger pour favoriser la ramification', category: 'Entretien' },
+    { day: 120, base: 'sowing', work: 'Première récolte légère des feuilles', category: 'Récolte' },
+    { day: 150, base: 'sowing', work: 'Nouvelle récolte selon la repousse', category: 'Récolte' },
+    { day: 180, base: 'sowing', work: 'Taille légère et apport modéré de compost mûr', category: 'Entretien' }
+  ],
+  
+  'Thym': [
+    { day: 0, base: 'sowing', work: 'Semis en pépinière sur planche avec un substrat fin et léger', category: 'Semis' },
+    { day: 10, base: 'sowing', work: 'Contrôle de la levée et arrosage léger', category: 'Entretien' },
+    { day: 20, base: 'sowing', work: 'Surveillance des jeunes plants et maintien d’une humidité modérée', category: 'Entretien' },
+    { day: 35, base: 'sowing', work: 'Préparation de la parcelle avec compost mûr et sol bien drainé', category: 'Préparation du sol' },
+    { day: 45, base: 'sowing', work: 'Repiquage des plants suffisamment développés', category: 'Repiquage' },
+    { day: 55, base: 'sowing', work: 'Contrôle de la reprise et arrosage modéré', category: 'Entretien' },
+    { day: 70, base: 'sowing', work: 'Désherbage manuel et paillage léger', category: 'Entretien' },
+    { day: 90, base: 'sowing', work: 'Surveillance des pucerons et maladies liées à l’humidité', category: 'Protection biologique' },
+    { day: 110, base: 'sowing', work: 'Pincement léger des extrémités pour favoriser la ramification', category: 'Entretien' },
+    { day: 130, base: 'sowing', work: 'Première récolte légère des tiges et feuilles', category: 'Récolte' },
+    { day: 160, base: 'sowing', work: 'Récolte progressive et séchage à l’ombre dans un endroit aéré', category: 'Récolte' },
+    { day: 190, base: 'sowing', work: 'Taille légère et apport modéré de compost mûr', category: 'Entretien' }
+  ],
+  
+  'Romarin': [
+    { day: 0, base: 'transplanting', work: 'Plantation des jeunes plants ou boutures enracinées dans un sol bien drainé', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage modéré', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de l’enracinement et remplacement des plants morts', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage léger', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport léger de compost mûr si nécessaire', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Surveillance des ravageurs et maladies', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Pincement léger des extrémités pour favoriser la ramification', category: 'Entretien' },
+    { day: 120, base: 'transplanting', work: 'Première récolte légère des jeunes tiges', category: 'Récolte' },
+    { day: 150, base: 'transplanting', work: 'Taille légère après récolte', category: 'Entretien' },
+    { day: 180, base: 'transplanting', work: 'Nouvelle récolte des rameaux selon la vigueur', category: 'Récolte' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel, taille d’entretien et apport de compost si nécessaire', category: 'Entretien' }
+  ],
+  
+  'Roquette': [
+    { day: 0, base: 'sowing', work: 'Semis direct en lignes dans un sol meuble enrichi en compost mûr', category: 'Semis' },
+    { day: 5, base: 'sowing', work: 'Contrôle de la levée et maintien d’une humidité régulière', category: 'Entretien' },
+    { day: 12, base: 'sowing', work: 'Éclaircissage des plants trop serrés', category: 'Entretien' },
+    { day: 18, base: 'sowing', work: 'Désherbage manuel et contrôle de l’humidité du sol', category: 'Entretien' },
+    { day: 25, base: 'sowing', work: 'Surveillance des altises et autres ravageurs des feuilles', category: 'Protection biologique' },
+    { day: 30, base: 'sowing', work: 'Première récolte des jeunes feuilles selon leur développement', category: 'Récolte' },
+    { day: 40, base: 'sowing', work: 'Récolte progressive des feuilles extérieures', category: 'Récolte' },
+    { day: 50, base: 'sowing', work: 'Nouvelle récolte et surveillance de la montée en fleurs', category: 'Récolte' },
+    { day: 60, base: 'sowing', work: 'Préparation d’un nouveau semis pour assurer une production continue', category: 'Semis' }
+  ],
+  
+  'Verveine': [
+    { day: 0, base: 'transplanting', work: 'Plantation des jeunes plants dans un sol meuble et bien drainé', category: 'Plantation' },
+    { day: 7, base: 'transplanting', work: 'Contrôle de la reprise et arrosage régulier sans excès', category: 'Entretien' },
+    { day: 15, base: 'transplanting', work: 'Vérification de l’enracinement et remplacement des plants morts', category: 'Entretien' },
+    { day: 30, base: 'transplanting', work: 'Désherbage manuel et paillage léger', category: 'Entretien' },
+    { day: 45, base: 'transplanting', work: 'Apport léger de compost mûr autour des plants', category: 'Fertilité' },
+    { day: 60, base: 'transplanting', work: 'Pincement des extrémités pour favoriser la ramification', category: 'Entretien' },
+    { day: 75, base: 'transplanting', work: 'Surveillance des pucerons et des maladies foliaires', category: 'Protection biologique' },
+    { day: 90, base: 'transplanting', work: 'Première récolte légère des feuilles et jeunes tiges', category: 'Récolte' },
+    { day: 120, base: 'transplanting', work: 'Taille légère après récolte et apport de compost si nécessaire', category: 'Entretien' },
+    { day: 150, base: 'transplanting', work: 'Nouvelle récolte des feuilles selon la repousse', category: 'Récolte' },
+    { day: 180, base: 'transplanting', work: 'Contrôle de la vigueur et renouvellement du paillage', category: 'Entretien' },
+    { day: 365, base: 'transplanting', work: 'Bilan annuel, taille d’entretien et multiplication par bouturage', category: 'Entretien' }
+  ],
+  
+  
+  
   
   
   
