@@ -1776,6 +1776,12 @@ function render() {
       removeItem(b.dataset.delete, b.dataset.id)
     )
   );
+  app.querySelectorAll('[data-crop-track]').forEach(b =>
+  b.addEventListener('click', () => {
+    selectedCropTrack = b.dataset.cropTrack;
+    render();
+  })
+);
   
 app.querySelectorAll('[data-calendar-done]').forEach(b =>
   b.addEventListener('click', () => {
