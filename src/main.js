@@ -34,6 +34,7 @@ let db = clone(empty);
 let page = 'dashboard';
 let currentUser = null;
 let selectedCatalogCrop = null;
+let selectedCropTrack = null;
 let currentFarm = null;
 let cloudReady = false;
 let syncTimer = null;
