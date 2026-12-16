@@ -5055,6 +5055,15 @@ crops: [
           </option>
         `).join('')}
     </select>
+  ` : kind === 'crops' && key === 'plot' ? `
+    <select name="plot" required>
+      <option value="">Choisir une parcelle</option>
+      ${(db.plots || []).map(plot => `
+        <option value="${esc(plot.name)}">
+          ${esc(plot.name)}
+        </option>
+      `).join('')}
+    </select>
   ` : key === 'status' ? `
     <select name="status" required>
       <option value="À faire">À faire</option>
