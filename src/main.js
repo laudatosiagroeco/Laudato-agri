@@ -5023,7 +5023,18 @@ crops: [
       ['date', 'Date prévue'],
       ['responsible', 'Responsable'],
       ['status', 'Statut']
-    ]
+    ],
+    cropLogs: [
+  ['cropId', 'Culture concernée'],
+  ['date', 'Date de l’intervention'],
+  ['type', 'Type d’intervention'],
+  ['description', 'Description'],
+  ['product', 'Produit ou intrant utilisé'],
+  ['quantity', 'Quantité utilisée'],
+  ['unit', 'Unité'],
+  ['notes', 'Observations']
+]
+    
   };
 
   if (!defs[kind]) return;
