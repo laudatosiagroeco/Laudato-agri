@@ -1653,6 +1653,22 @@ function renderAuth() {
     .addEventListener('click', () => submitAuth('register'));
 }
 
+
+const nav = [
+  ['dashboard', 'Accueil'],
+  ['plots', 'Parcelles'],
+  ['crops', 'Cultures'],
+  ['crop-calendar', 'Calendrier des cultures'],
+  ['catalog', 'Catalogue agronomique'],
+  ['animals', 'Élevage'],
+  ['stocks', 'Stocks'],
+  ['sales', 'Ventes'],
+  ['expenses', 'Dépenses'],
+  ['tasks', 'Travaux'],
+  ['reports', 'Rapports'],
+  ['settings', 'Paramètres']
+];
+
 function render() {
   if (!currentUser) {
     renderAuth();
