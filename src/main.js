@@ -1752,6 +1752,12 @@ function render() {
       render();
     })
   );
+  app.querySelectorAll('[data-task-filter]').forEach(b =>
+  b.addEventListener('click', () => {
+    window.taskFilter = b.dataset.taskFilter;
+    render();
+  })
+);
 
   app.querySelector('#menuBtn')?.addEventListener('click', () =>
     app.querySelector('.sidebar').classList.toggle('show')
