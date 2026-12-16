@@ -1513,9 +1513,11 @@ function total(arr, key) {
 
 function icon(name) {
   const paths = {
-    dashboard: '▦',
+    dashboard: '⌂',
     plots: '▤',
     crops: '♧',
+    'crop-calendar': '▦',
+    catalog: '▧',
     animals: '♙',
     stocks: '▣',
     sales: '↗',
@@ -1528,34 +1530,6 @@ function icon(name) {
   return paths[name] || '•';
 }
 
-const nav = [
-  ['dashboard', 'Accueil'],
-  ['plots', 'Parcelles'],
-  ['crops', 'Cultures'],
-  ['crop-calendar', 'Calendrier des cultures'],
-  ['catalog', 'Catalogue agronomique'],
-  ['animals', 'Élevage'],
-  ['stocks', 'Stocks'],
-  ['sales', 'Ventes'],
-  ['expenses', 'Dépenses'],
-  ['tasks', 'Travaux'],
-  ['reports', 'Rapports'],
-  ['settings', 'Paramètres']
-];
-
-const titles = {
-  dashboard: 'Tableau de bord',
-  plots: 'Parcelles',
-  crops: 'Cultures',
-  catalog: 'Catalogue agronomique',
-  animals: 'Élevage',
-  stocks: 'Stocks',
-  sales: 'Ventes',
-  expenses: 'Dépenses',
-  tasks: 'Travaux & tâches',
-  reports: 'Rapports',
-  settings: 'Paramètres'
-};
 
 function renderAuth() {
   const app = document.querySelector('#app');
