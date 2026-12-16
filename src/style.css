@@ -253,3 +253,62 @@ th {
   border-color: #dce4dc;
 }
 
+/* ========================================
+   MENU DE NAVIGATION — FINITION PREMIUM
+======================================== */
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #f4f5ef;
+  border-radius: 10px;
+  margin: 5px 10px;
+  padding: 13px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease;
+}
+
+.nav-item span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 27px;
+  height: 27px;
+  color: #d5b56a;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.nav-item:hover {
+  background: #ffffff18;
+  color: #ffffff;
+}
+
+.nav-item.active {
+  background: #ffffff;
+  color: #153d30;
+  border-left: 3px solid #d5b56a;
+  font-weight: 800;
+}
+
+.nav-item.active span {
+  color: #a18442;
+}
+
+/* Confort du menu sur téléphone */
+@media(max-width:900px) {
+  .nav-item {
+    padding: 14px 13px;
+    gap: 12px;
+  }
+
+  .nav-item span {
+    min-width: 30px;
+    height: 30px;
+    font-size: 22px;
+  }
+}
+
+
