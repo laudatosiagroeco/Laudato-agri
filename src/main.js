@@ -1782,6 +1782,12 @@ function render() {
     render();
   })
 );
+  app.querySelectorAll('[data-crop-track-back]').forEach(b =>
+  b.addEventListener('click', () => {
+    selectedCropTrack = null;
+    render();
+  })
+);
   
 app.querySelectorAll('[data-calendar-done]').forEach(b =>
   b.addEventListener('click', () => {
