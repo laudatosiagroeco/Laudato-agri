@@ -4421,13 +4421,8 @@ if (page === 'crop-calendar') {
     </div>
   `;
 }
-  
   if (page === 'tasks')
-    return listPage('Travaux à réaliser', 'tasks',
-      'Ajouter une tâche',
-      ['title', 'date', 'responsible', 'status'],
-      ['Tâche', 'Date prévue', 'Responsable', 'Statut']);
-
+    return tasksPage();
   if (page === 'reports') {
     return `
       <div class="stats">
