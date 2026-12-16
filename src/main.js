@@ -5162,6 +5162,17 @@ crops: [
         </option>
       `).join('')}
     </select>
+      ` : kind === 'cropLogs' && key === 'type' ? `
+    <select name="type" required>
+      <option value="">Choisir le type d'intervention</option>
+      <option value="Observation">Observation</option>
+      <option value="Fertilisation organique">Fertilisation organique</option>
+      <option value="Traitement phytosanitaire biologique">Traitement phytosanitaire biologique</option>
+      <option value="Irrigation">Irrigation</option>
+      <option value="Désherbage et entretien">Désherbage et entretien</option>
+      <option value="Repiquage">Repiquage</option>
+      <option value="Récolte">Récolte</option>
+    </select>
   ` : key === 'status' ? `
     <select name="status" required>
       <option value="À faire">À faire</option>
