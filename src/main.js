@@ -4221,6 +4221,26 @@ function pageContent() {
     const balance =
       total(db.sales, 'amount') -
       total(db.expenses, 'amount');
+    
+    const today = todayISO();
+
+const manualTasks = (db.tasks || []);
+const calendarTasks = (db.cropCalendars || []);
+
+const allTasks = [
+  ...manualTasks,
+  ...calendarTasks
+];
+
+const todayTasks = allTasks.filter(task =>
+  task.date === today
+);
+
+const overdueTasks = allTasks.filter(task =>
+  task.date &&
+  task.date < today &&
+  (task.status || 'À faire') !== 'Terminé'
+);
 
     return `
       <div class="welcome">
