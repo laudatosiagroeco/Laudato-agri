@@ -4374,7 +4374,58 @@ const overdueTasks = allTasks.filter(task =>
       ['name', 'area', 'unit', 'soil'],
       ['Nom de la parcelle', 'Superficie', 'Unité (ha, m²)', 'Type de sol']);
 
-  if (page === 'crops')
+  if (page === 'crops') {
+  const selectedCrop = (db.crops || []).find(
+    crop => String(crop.id) === String(selectedCropTrack)
+  );
+
+  if (selectedCrop) {
+    const logs = (db.cropLogs || [])
+      .filter(log => String(log.cropId) === String(selectedCrop.id))
+      .sort((a, b) => b.date.localeCompare(a.date));
+
+    return `
+      <div class="panel">
+        <button class="file-btn" data-crop-track-back>
+          ← Retour aux cultures
+        </button>
+
+        <h2>🌱 ${esc(selectedCrop.name)}</h2>
+        <p><b>Variété :</b> ${esc(selectedCrop.variety || '—')}</p>
+        <p><b>Parcelle :</b> ${esc(selectedCrop.plot || '—')}</p>
+
+        <button class="primary" data-add="cropLogs">
+          ＋ Ajouter une intervention
+        </button>
+      </div>
+
+      <div class="panel">
+        <h3>Historique des interventions</h3>
+        <p class="muted">${logs.length} intervention(s)</p>
+
+        ${logs.length ? logs.map(log => `
+          <div class="task-line">
+            <span class="task-bullet"></span>
+            <div>
+              <b>${esc(log.type || 'Intervention')}</b>
+              <small>${esc(log.date || 'Date non précisée')}</small>
+              <p>${esc(log.description || '—')}</p>
+              <p>${esc(log.product || '')}
+                ${esc(log.quantity || '')}
+                ${esc(log.unit || '')}
+              </p>
+              <small>${esc(log.notes || '')}</small>
+            </div>
+          </div>
+        `).join('') : `
+          <div class="empty-mini">
+            Aucune intervention enregistrée.
+          </div>
+        `}
+      </div>
+    `;
+  }
+
   return `
     <div class="list-head">
       <div>
@@ -4397,20 +4448,17 @@ const overdueTasks = allTasks.filter(task =>
             <h3>🌱 ${esc(crop.name)}</h3>
             <p><b>Variété :</b> ${esc(crop.variety || '—')}</p>
             <p><b>Parcelle :</b> ${esc(crop.plot || '—')}</p>
-            <p class="muted">${logs.length} intervention(s) enregistrée(s)</p>
+            <p class="muted">${logs.length} intervention(s)</p>
             <button class="primary"
               data-crop-track="${esc(crop.id)}">
               Voir le suivi agronomique →
             </button>
           </div>
         `;
-      }).join('') || `
-        <div class="empty">
-          <b>Aucune culture enregistrée</b>
-        </div>
-      `}
+      }).join('')}
     </div>
   `;
+  }
 
   if (page === 'animals')
     return listPage('Cheptel et élevage', 'animals',
