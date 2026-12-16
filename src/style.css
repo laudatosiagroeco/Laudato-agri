@@ -221,3 +221,35 @@ th {
 }
 
 @media(max-width:480px){.welcome{padding:20px}.welcome h2{font-size:18px}.sun{font-size:37px}.stat-card{padding:13px}.stat-card strong{font-size:19px}.list-head{align-items:flex-start;gap:10px}.list-head .primary{max-width:155px;line-height:1.3}.button-row{align-items:stretch;flex-direction:column}}
+
+/* Amélioration de la lisibilité des indicateurs */
+
+.stat-top {
+  color: #354b3e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stat-top i {
+  background: #e9f0e8;
+  color: #153d30;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stat-card strong {
+  color: #153d30;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.stat-card small {
+  color: #58695e;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stat-card {
+  border-color: #dce4dc;
+}
+
