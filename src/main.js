@@ -4367,31 +4367,43 @@ const overdueTasks = allTasks.filter(task =>
       ['name', 'area', 'unit', 'soil'],
       ['Nom de la parcelle', 'Superficie', 'Unité (ha, m²)', 'Type de sol']);
 
-  
-if (page === 'crops')
-  return listPage('Suivi des cultures', 'crops',
-    'Ajouter une culture',
-    [
-      'name',
-      'variety',
-      'plot',
-      'sowing',
-      'transplanting',
-      'productionMode',
-      'expectedHarvest',
-      'notes'
-    ],
-    [
-      'Culture',
-      'Variété',
-      'Parcelle',
-      'Date de semis',
-      'Date de repiquage',
-      'Mode de production',
-      'Récolte prévue',
-      'Observations'
-    ]);
+  if (page === 'crops')
+  return `
+    <div class="list-head">
+      <div>
+        <p class="muted">Suivi des cultures</p>
+        <span class="count">${db.crops.length} culture(s) enregistrée(s)</span>
+      </div>
+      <button class="primary" data-add="crops">
+        ＋ Ajouter une culture
+      </button>
+    </div>
 
+    <div class="grid-two">
+      ${(db.crops || []).map(crop => {
+        const logs = (db.cropLogs || []).filter(
+          log => log.cropId === crop.id
+        );
+
+        return `
+          <div class="panel">
+            <h3>🌱 ${esc(crop.name)}</h3>
+            <p><b>Variété :</b> ${esc(crop.variety || '—')}</p>
+            <p><b>Parcelle :</b> ${esc(crop.plot || '—')}</p>
+            <p class="muted">${logs.length} intervention(s) enregistrée(s)</p>
+            <button class="primary"
+              data-crop-track="${esc(crop.id)}">
+              Voir le suivi agronomique →
+            </button>
+          </div>
+        `;
+      }).join('') || `
+        <div class="empty">
+          <b>Aucune culture enregistrée</b>
+        </div>
+      `}
+    </div>
+  `;
 
   if (page === 'animals')
     return listPage('Cheptel et élevage', 'animals',
