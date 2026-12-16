@@ -5076,6 +5076,17 @@ crops: [
         </option>
       `).join('')}
     </select>
+      ` : kind === 'cropLogs' && key === 'cropId' ? `
+    <select name="cropId" required>
+      <option value="">Choisir une culture</option>
+      ${(db.crops || []).map(crop => `
+        <option value="${esc(crop.id)}">
+          ${esc(crop.name)}
+          ${crop.variety ? ' — ' + esc(crop.variety) : ''}
+          ${crop.plot ? ' · ' + esc(crop.plot) : ''}
+        </option>
+      `).join('')}
+    </select>
   ` : key === 'status' ? `
     <select name="status" required>
       <option value="À faire">À faire</option>
