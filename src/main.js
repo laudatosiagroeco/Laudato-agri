@@ -4292,16 +4292,40 @@ const overdueTasks = allTasks.filter(task =>
           </div>
         </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <h3>À faire</h3>
-              <p>Vos prochaines tâches</p>
-            </div>
-            <button class="text-btn" data-page="tasks">
-              Voir tout →
-            </button>
-          </div>
+      <div class="panel">
+  <div class="panel-head">
+    <div>
+      <h3>Travaux du jour</h3>
+      <p>${todayTasks.length} travail(aux) prévu(s) aujourd'hui</p>
+    </div>
+    <button class="text-btn" data-page="tasks">
+      Voir tout →
+    </button>
+  </div>
+
+  ${overdueTasks.length ? `
+    <p class="muted">
+      ⚠️ ${overdueTasks.length} travail(aux) en retard
+    </p>
+  ` : ''}
+
+  ${todayTasks.length ? todayTasks.map(t => `
+    <div class="task-line">
+      <span class="task-bullet"></span>
+      <div>
+        <b>${esc(t.title || 'Travail agricole')}</b>
+        <small>
+          ${esc(t.cropName || t.responsible || 'Exploitation')}
+          · ${esc(t.status || 'À faire')}
+        </small>
+      </div>
+    </div>
+  `).join('') : `
+    <div class="empty-mini">
+      Aucun travail prévu aujourd'hui.
+    </div>
+  `}
+</div>
 
           ${db.tasks.slice(0, 4).map(t => `
             <div class="task-line">
