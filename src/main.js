@@ -1356,13 +1356,13 @@ function mergeData(localData, cloudData) {
   const merged = { ...cloud, ...local };
   merged.farm = { ...cloud.farm, ...local.farm };
 
-  for (const key of [
-    'plots', 'crops', 'animals', 'stocks',
-    'sales', 'expenses', 'tasks',for (const key of [
+  
+for (const key of [
   'plots', 'crops', 'animals', 'stocks',
-  'sales', 'expenses', 'tasks','cropLogs'
-  ]) {
-    const byId = new Map();
+  'sales', 'expenses', 'tasks', 'cropLogs'
+]) {
+  const byId = new Map();
+
 
     for (const item of cloud[key]) {
       if (item?.id) byId.set(item.id, item);
