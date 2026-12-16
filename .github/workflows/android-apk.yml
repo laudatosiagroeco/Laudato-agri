@@ -26,7 +26,7 @@ jobs:
 
       - run: npm install
 
-            - name: Vérifier la syntaxe JavaScript
+      - name: Vérifier la syntaxe JavaScript
         run: node --check src/main.js
 
       - run: npm run build
