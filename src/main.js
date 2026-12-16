@@ -4919,13 +4919,21 @@ crops: [
       <form id="itemForm">
         ${fields.map(([key, label]) => `
           <label>
-            ${esc(label)}
-            <input name="${key}"
-              type="${  ['date', 'sowing', 'transplanting', 'expectedHarvest'].includes(key) ? 'date' :
-                ['area', 'count', 'quantity', 'amount'].includes(key) ? 'number' : 'text'}"
-              ${['area', 'count', 'quantity', 'amount'].includes(key) ? 'step="any"' : ''}
-              required="${['name', 'species', 'product', 'label', 'title'].includes(key)}">
-          </label>
+  ${esc(label)}
+  ${key === 'status' ? `
+    <select name="status" required>
+      <option value="À faire">À faire</option>
+      <option value="En cours">En cours</option>
+      <option value="Terminé">Terminé</option>
+    </select>
+  ` : `
+    <input name="${key}"
+      type="${['date', 'sowing', 'transplanting', 'expectedHarvest'].includes(key) ? 'date' :
+        ['area', 'count', 'quantity', 'amount'].includes(key) ? 'number' : 'text'}"
+      ${['area', 'count', 'quantity', 'amount'].includes(key) ? 'step="any"' : ''}
+      required="${['name', 'species', 'product', 'label', 'title'].includes(key)}">
+  `}
+</label>
         `).join('')}
 
         <div class="button-row">
