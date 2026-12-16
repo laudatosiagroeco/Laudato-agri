@@ -5043,9 +5043,19 @@ crops: [
 
       <form id="itemForm">
         ${fields.map(([key, label]) => `
-          <label>
+         <label>
   ${esc(label)}
-  ${key === 'status' ? `
+  ${kind === 'crops' && key === 'name' ? `
+    <select name="name" required>
+      <option value="">Choisir une culture</option>
+      ${Object.values(catalogData)
+        .map(crop => `
+          <option value="${esc(crop.name)}">
+            ${esc(crop.name)}
+          </option>
+        `).join('')}
+    </select>
+  ` : key === 'status' ? `
     <select name="status" required>
       <option value="À faire">À faire</option>
       <option value="En cours">En cours</option>
