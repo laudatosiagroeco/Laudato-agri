@@ -1669,6 +1669,22 @@ const nav = [
   ['settings', 'Paramètres']
 ];
 
+const titles = {
+  dashboard: 'Tableau de bord',
+  plots: 'Parcelles',
+  crops: 'Cultures',
+  'crop-calendar': 'Calendrier des cultures',
+  catalog: 'Catalogue agronomique',
+  animals: 'Élevage',
+  stocks: 'Stocks',
+  sales: 'Ventes',
+  expenses: 'Dépenses',
+  tasks: 'Travaux & tâches',
+  reports: 'Rapports',
+  settings: 'Paramètres'
+};
+
+
 function render() {
   if (!currentUser) {
     renderAuth();
