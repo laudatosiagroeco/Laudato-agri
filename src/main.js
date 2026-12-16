@@ -4780,6 +4780,78 @@ function listPage(sub, kind, action, fields, labels) {
     </div>
   `;
 }
+function tasksPage() {
+  const today = todayISO();
+  const rows = db.tasks || [];
+
+  const filters = [
+    ['all', 'Tous'],
+    ['today', "Aujourd'hui"],
+    ['upcoming', 'À venir'],
+    ['overdue', 'En retard'],
+    ['done', 'Terminés']
+  ];
+
+  const filter = window.taskFilter || 'all';
+
+  const filtered = rows.filter(task => {
+    const status = task.status || 'À faire';
+
+    if (filter === 'done') return status === 'Terminé';
+    if (filter === 'today') return task.date === today && status !== 'Terminé';
+    if (filter === 'upcoming') return task.date > today && status !== 'Terminé';
+    if (filter === 'overdue') return task.date < today && status !== 'Terminé';
+
+    return true;
+  });
+
+  return `
+    <div class="list-head">
+      <div>
+        <p class="muted">Organisation et suivi des travaux agricoles</p>
+        <span class="count">${filtered.length} travail(aux)</span>
+      </div>
+      <button class="primary" data-add="tasks">
+        ＋ Ajouter un travail
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="filters">
+        ${filters.map(([value, label]) => `
+          <button class="text-btn"
+            data-task-filter="${value}"
+            style="${filter === value ? 'font-weight:bold;text-decoration:underline' : ''}">
+            ${label}
+          </button>
+        `).join('')}
+      </div>
+
+      ${filtered.length ? filtered.map(task => {
+        const status = task.status || 'À faire';
+        return `
+          <div class="task-line">
+            <span class="task-bullet"></span>
+            <div>
+              <b>${esc(task.title)}</b>
+              <small>
+                ${esc(task.date || 'Sans date')}
+                · ${esc(task.responsible || 'Sans responsable')}
+                · ${esc(status)}
+              </small>
+            </div>
+            <button class="delete"
+              data-delete="tasks"
+              data-id="${task.id}"
+              title="Supprimer">×</button>
+          </div>
+        `;
+      }).join('') : `
+        <div class="empty-mini">Aucun travail dans cette catégorie.</div>
+      `}
+    </div>
+  `;
+}
 
 
 async function scheduleTaskNotifications(task) {
