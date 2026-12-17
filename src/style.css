@@ -418,4 +418,181 @@ tr:hover td {
   }
 }
 
+/* LAUDATO AGRI — FICHES CULTURES PREMIUM */
+
+.crop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 17px;
+}
+
+.crop-card {
+  background: #fff;
+  border: 1px solid #e5e2d8;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(21,61,48,.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.crop-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.crop-icon,
+.crop-icon-large {
+  display: grid;
+  place-items: center;
+  background: #f1f5ed;
+  border-radius: 13px;
+  width: 44px;
+  height: 44px;
+  font-size: 23px;
+}
+
+.crop-log-count {
+  color: #927a43;
+  background: #f8f5eb;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.crop-card h3 {
+  color: #153d30;
+  font-size: 17px;
+  margin: 18px 0;
+}
+
+.crop-card-info {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.crop-card-info div,
+.crop-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.crop-card-info span,
+.crop-info span {
+  color: #829087;
+  font-size: 11px;
+}
+
+.crop-card-info strong,
+.crop-info strong {
+  color: #34483b;
+  font-size: 13px;
+}
+
+.crop-track-button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.crop-detail-head {
+  background: #fff;
+  border: 1px solid #e5e2d8;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 18px rgba(21,61,48,.06);
+}
+
+.crop-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.crop-icon-large {
+  width: 58px;
+  height: 58px;
+  font-size: 30px;
+}
+
+.crop-detail-title h2 {
+  color: #153d30;
+  margin: 5px 0;
+}
+
+.crop-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.crop-info {
+  background: #f8f8f3;
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.crop-history {
+  margin-top: 18px;
+}
+
+.crop-log-card {
+  display: flex;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid #eeeae0;
+}
+
+.crop-log-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 75px;
+  color: #927a43;
+}
+
+.crop-log-content b {
+  color: #153d30;
+  font-size: 13px;
+}
+
+.crop-log-content p {
+  color: #43594a;
+  font-size: 12px;
+  margin: 7px 0;
+}
+
+.crop-log-product {
+  color: #927a43;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 7px 0;
+}
+
+@media(max-width:480px) {
+  .crop-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .crop-detail-head {
+    padding: 17px;
+  }
+
+  .crop-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .crop-log-card {
+    gap: 9px;
+  }
+}
+
+
 
