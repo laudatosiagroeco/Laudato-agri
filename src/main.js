@@ -1363,7 +1363,7 @@ function mergeData(localData, cloudData) {
   
 for (const key of [
   'plots', 'crops', 'animals', 'stocks',
-  'sales', 'expenses', 'tasks', 'cropLogs'
+  'sales', 'clients','expenses', 'tasks', 'cropLogs'
 ]) {
   const byId = new Map();
 
