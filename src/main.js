@@ -1663,6 +1663,7 @@ const nav = [
   ['animals', 'Élevage'],
   ['stocks', 'Stocks'],
   ['sales', 'Ventes'],
+  ['clients', 'Clients'],
   ['expenses', 'Dépenses'],
   ['tasks', 'Travaux'],
   ['reports', 'Rapports'],
