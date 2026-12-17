@@ -669,6 +669,113 @@ tr:hover td {
   }
 }
 
+/* LAUDATO AGRI — VENTES PREMIUM */
+
+.sales-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #153d30;
+  color: #fff;
+  border-radius: 17px;
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: 0 5px 18px rgba(21,61,48,.12);
+}
+
+.sales-summary span {
+  color: #d8dfd9;
+  font-size: 12px;
+}
+
+.sales-summary strong {
+  color: #e2c77f;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.sales-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 17px;
+}
+
+.sales-card {
+  background: #fff;
+  border: 1px solid #e5e2d8;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(21,61,48,.06);
+}
+
+.sales-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sales-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #f4f1e8;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.sales-card h3 {
+  color: #153d30;
+  font-size: 16px;
+  margin: 18px 0 10px;
+}
+
+.sales-amount {
+  color: #153d30;
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 17px;
+}
+
+.sales-amount small {
+  color: #927a43;
+  font-size: 12px;
+}
+
+.sales-info {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid #eeeae0;
+  padding-top: 13px;
+}
+
+.sales-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sales-info span {
+  color: #829087;
+  font-size: 11px;
+}
+
+.sales-info strong {
+  color: #43594a;
+  font-size: 13px;
+}
+
+@media(max-width:480px) {
+  .sales-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sales-summary strong {
+    font-size: 23px;
+  }
+}
+
+
 
 
 
