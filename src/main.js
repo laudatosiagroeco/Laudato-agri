@@ -4432,52 +4432,86 @@ if (page === 'plots') {
   `;
 }
   
-  if (page === 'crops') {
-  const selectedCrop = (db.crops || []).find(
+  
+
+if (page === 'crops') {
+  const crops = db.crops || [];
+
+  const selectedCrop = crops.find(
     crop => String(crop.id) === String(selectedCropTrack)
   );
 
   if (selectedCrop) {
     const logs = (db.cropLogs || [])
       .filter(log => String(log.cropId) === String(selectedCrop.id))
-      .sort((a, b) => b.date.localeCompare(a.date));
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
     return `
-      <div class="panel">
+      <div class="crop-detail-head">
         <button class="file-btn" data-crop-track-back>
           ← Retour aux cultures
         </button>
 
-        <h2>🌱 ${esc(selectedCrop.name)}</h2>
-        <p><b>Variété :</b> ${esc(selectedCrop.variety || '—')}</p>
-        <p><b>Parcelle :</b> ${esc(selectedCrop.plot || '—')}</p>
+        <div class="crop-detail-title">
+          <span class="crop-icon-large">🌱</span>
+          <div>
+            <p class="muted">FICHE AGRONOMIQUE</p>
+            <h2>${esc(selectedCrop.name)}</h2>
+            <span class="count">${logs.length} intervention(s) enregistrée(s)</span>
+          </div>
+        </div>
+
+        <div class="crop-info-grid">
+          <div class="crop-info">
+            <span>Variété</span>
+            <strong>${esc(selectedCrop.variety || 'Non renseignée')}</strong>
+          </div>
+          <div class="crop-info">
+            <span>Parcelle</span>
+            <strong>${esc(selectedCrop.plot || 'Non renseignée')}</strong>
+          </div>
+        </div>
 
         <button class="primary" data-add="cropLogs">
           ＋ Ajouter une intervention
         </button>
       </div>
 
-      <div class="panel">
-        <h3>Historique des interventions</h3>
-        <p class="muted">${logs.length} intervention(s)</p>
+      <div class="panel crop-history">
+        <div class="panel-head">
+          <h3>Historique des interventions</h3>
+          <span class="count">${logs.length} intervention(s)</span>
+        </div>
 
         ${logs.length ? logs.map(log => `
-          <div class="task-line">
-            <span class="task-bullet"></span>
-            <div>
-              <b>${esc(log.type || 'Intervention')}</b>
+          <div class="crop-log-card">
+            <div class="crop-log-date">
+              <span>📅</span>
               <small>${esc(log.date || 'Date non précisée')}</small>
-              <p>${esc(log.description || '—')}</p>
-              <p>${esc(log.product || '')}
-                ${esc(log.quantity || '')}
-                ${esc(log.unit || '')}
-              </p>
-              <small>${esc(log.notes || '')}</small>
+            </div>
+
+            <div class="crop-log-content">
+              <b>${esc(log.type || 'Intervention')}</b>
+              <p>${esc(log.description || 'Aucune description')}</p>
+
+              ${log.product || log.quantity ? `
+                <div class="crop-log-product">
+                  ${esc(log.product || '')}
+                  ${esc(log.quantity || '')}
+                  ${esc(log.unit || '')}
+                </div>
+              ` : ''}
+
+              ${log.notes ? `
+                <small class="muted">${esc(log.notes)}</small>
+              ` : ''}
             </div>
           </div>
         `).join('') : `
-          <div class="empty-mini">
-            Aucune intervention enregistrée.
+          <div class="empty">
+            <div>📋</div>
+            <b>Aucune intervention enregistrée</b>
+            <p>Ajoutez votre première intervention pour suivre cette culture.</p>
           </div>
         `}
       </div>
@@ -4487,37 +4521,64 @@ if (page === 'plots') {
   return `
     <div class="list-head">
       <div>
-        <p class="muted">Suivi des cultures</p>
-        <span class="count">${db.crops.length} culture(s) enregistrée(s)</span>
+        <p class="muted">SUIVI DE PRODUCTION</p>
+        <h2 style="color:#153d30;margin:5px 0">Mes cultures</h2>
+        <span class="count">${crops.length} culture(s) enregistrée(s)</span>
       </div>
+
       <button class="primary" data-add="crops">
         ＋ Ajouter une culture
       </button>
     </div>
 
-    <div class="grid-two">
-      ${(db.crops || []).map(crop => {
+    <div class="crop-grid">
+      ${crops.length ? crops.map(crop => {
         const logs = (db.cropLogs || []).filter(
-          log => log.cropId === crop.id
+          log => String(log.cropId) === String(crop.id)
         );
 
         return `
-          <div class="panel">
-            <h3>🌱 ${esc(crop.name)}</h3>
-            <p><b>Variété :</b> ${esc(crop.variety || '—')}</p>
-            <p><b>Parcelle :</b> ${esc(crop.plot || '—')}</p>
-            <p class="muted">${logs.length} intervention(s)</p>
-            <button class="primary"
+          <article class="crop-card">
+            <div class="crop-card-head">
+              <span class="crop-icon">🌱</span>
+              <span class="crop-log-count">
+                ${logs.length} intervention(s)
+              </span>
+            </div>
+
+            <h3>${esc(crop.name || 'Culture sans nom')}</h3>
+
+            <div class="crop-card-info">
+              <div>
+                <span>Variété</span>
+                <strong>${esc(crop.variety || 'Non renseignée')}</strong>
+              </div>
+              <div>
+                <span>Parcelle</span>
+                <strong>${esc(crop.plot || 'Non renseignée')}</strong>
+              </div>
+            </div>
+
+            <button class="primary crop-track-button"
               data-crop-track="${esc(crop.id)}">
               Voir le suivi agronomique →
             </button>
-          </div>
+          </article>
         `;
-      }).join('')}
+      }).join('') : `
+        <div class="empty">
+          <div>🌱</div>
+          <b>Aucune culture enregistrée</b>
+          <p>Commencez par ajouter votre première culture.</p>
+          <button class="primary" data-add="crops">
+            ＋ Ajouter une culture
+          </button>
+        </div>
+      `}
     </div>
   `;
-  }
-
+}
+  
   if (page === 'animals')
     return listPage('Cheptel et élevage', 'animals',
       'Ajouter un lot',
