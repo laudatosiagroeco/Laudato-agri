@@ -5474,7 +5474,16 @@ crops: [
       item[key] = String(formData.get(key) || '').trim();
     }
 
-    
+   if (kind === 'clients') {
+  const phoneExists = (db.clients || []).some(
+    client => client.phone === item.phone
+  );
+
+  if (phoneExists) {
+    alert('Ce numéro de téléphone existe déjà dans les clients.');
+    return;
+  }
+   } 
 db[kind].push(item);
 
 if (kind === 'crops') {
