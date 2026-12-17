@@ -5417,6 +5417,16 @@ crops: [
       <option value="Repiquage">Repiquage</option>
       <option value="Récolte">Récolte</option>
     </select>
+    ` : kind === 'clients' && key === 'type' ? `
+    <select name="type" required>
+      <option value="">Choisir le type de client</option>
+      <option value="Particulier">Particulier</option>
+      <option value="Commerçant">Commerçant</option>
+      <option value="Restaurant">Restaurant</option>
+      <option value="Grossiste">Grossiste</option>
+      <option value="Coopérative">Coopérative</option>
+      <option value="Autre">Autre</option>
+    </select>
   ` : key === 'status' ? `
     <select name="status" required>
       <option value="À faire">À faire</option>
