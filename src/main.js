@@ -4716,6 +4716,76 @@ if (page === 'sales') {
 }
   
   
+if (page === 'clients') {
+  const clients = db.clients || [];
+
+  return `
+    <div class="list-head">
+      <div>
+        <p class="muted">GESTION COMMERCIALE</p>
+        <h2 style="color:#153d30;margin:5px 0">Mes clients</h2>
+        <span class="count">${clients.length} client(s) enregistré(s)</span>
+      </div>
+
+      <button class="primary" data-add="clients">
+        ＋ Nouveau client
+      </button>
+    </div>
+
+    <div class="sales-grid">
+      ${clients.length ? clients.map(client => `
+        <article class="sales-card">
+          <div class="sales-card-head">
+            <span class="sales-icon">👤</span>
+            <button class="delete"
+              data-delete="clients"
+              data-id="${client.id}"
+              title="Supprimer">×</button>
+          </div>
+
+          <h3>${esc(client.name || 'Client sans nom')}</h3>
+
+          <div class="sales-info">
+            <div>
+              <span>Entreprise</span>
+              <strong>${esc(client.company || 'Non renseignée')}</strong>
+            </div>
+            <div>
+              <span>Téléphone</span>
+              <strong>${esc(client.phone || 'Non renseigné')}</strong>
+            </div>
+            <div>
+              <span>WhatsApp</span>
+              <strong>${esc(client.whatsapp || 'Non renseigné')}</strong>
+            </div>
+            <div>
+              <span>Localité</span>
+              <strong>${esc(client.address || 'Non renseignée')}</strong>
+            </div>
+            <div>
+              <span>Type de client</span>
+              <strong>${esc(client.type || 'Non renseigné')}</strong>
+            </div>
+          </div>
+
+          ${client.notes ? `
+            <p class="muted">${esc(client.notes)}</p>
+          ` : ''}
+        </article>
+      `).join('') : `
+        <div class="empty">
+          <div>👥</div>
+          <b>Aucun client enregistré</b>
+          <p>Ajoutez vos premiers clients.</p>
+          <button class="primary" data-add="clients">
+            ＋ Nouveau client
+          </button>
+        </div>
+      `}
+    </div>
+  `;
+}
+  
   
 
   if (page === 'expenses')
