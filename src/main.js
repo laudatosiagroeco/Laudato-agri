@@ -1320,19 +1320,22 @@ function readStore(key) {
   }
 }
 
+
 function normalize(data) {
   const result = { ...clone(empty), ...(data || {}) };
   result.farm = { ...clone(empty.farm), ...(data?.farm || {}) };
 
   for (const key of [
     'plots', 'crops', 'animals', 'stocks',
-    'sales', 'expenses', 'tasks','cropCalendars','cropLogs'
+    'sales', 'clients', 'expenses', 'tasks',
+    'cropCalendars', 'cropLogs'
   ]) {
     if (!Array.isArray(result[key])) result[key] = [];
   }
 
   return result;
 }
+
 
 function loadLocal(key) {
   return normalize(readStore(key) || empty);
