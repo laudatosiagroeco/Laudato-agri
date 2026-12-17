@@ -5321,6 +5321,16 @@ crops: [
       ['amount', 'Montant'],
       ['date', 'Date']
     ],
+    clients: [
+  ['name', 'Nom du client'],
+  ['company', 'Entreprise ou organisation'],
+  ['phone', 'Téléphone'],
+  ['whatsapp', 'Numéro WhatsApp'],
+  ['address', 'Adresse ou localité'],
+  ['type', 'Type de client'],
+  ['source', 'Origine du contact'],
+  ['notes', 'Besoins et observations']
+],
     expenses: [
       ['label', 'Désignation'],
       ['category', 'Catégorie'],
