@@ -303,6 +303,113 @@ th {
     padding: 14px 13px;
     gap: 12px;
   }
+   
+/* ========================================
+   LAUDATO AGRI — CARTES ET FICHES PREMIUM
+======================================== */
+
+/* Panneaux */
+.panel {
+  background: #ffffff;
+  border: 1px solid #e5e2d8;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px rgba(21, 61, 48, 0.06);
+}
+
+/* En-têtes des panneaux */
+.panel-head h3 {
+  color: #153d30;
+  font-weight: 800;
+}
+
+/* Listes */
+.task-line {
+  border-bottom-color: #eeeae0;
+}
+
+.task-line b {
+  color: #263c30;
+  font-size: 12px;
+}
+
+/* Tableaux */
+.table-panel {
+  border: 1px solid #e5e2d8;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+table {
+  font-size: 12px;
+}
+
+th {
+  background: #f4f1e8;
+  color: #927a43;
+  font-weight: 800;
+  padding: 15px;
+}
+
+td {
+  color: #34483b;
+  padding: 14px 15px;
+}
+
+tr:hover td {
+  background: #faf9f4;
+}
+
+/* Boutons d'action */
+.primary {
+  font-weight: 800;
+  padding: 12px 17px;
+  box-shadow: 0 3px 9px rgba(21, 61, 48, 0.10);
+}
+
+/* Formulaires */
+.settings-panel,
+.modal {
+  background: #ffffff;
+  border: 1px solid #e5e2d8;
+  border-radius: 17px;
+}
+
+.settings-panel label,
+.modal label {
+  color: #43594a;
+  font-weight: 700;
+}
+
+.settings-panel input,
+.modal input {
+  background: #fcfcf9;
+  min-height: 43px;
+}
+
+/* Messages vides */
+.empty {
+  color: #758278;
+}
+
+.empty b {
+  color: #153d30;
+}
+
+/* Téléphones */
+@media(max-width:480px) {
+  .table-panel {
+    border-radius: 12px;
+  }
+
+  th, td {
+    padding: 12px 10px;
+  }
+
+  .primary {
+    min-height: 42px;
+  }
+}
+   
 
   .nav-item span {
     min-width: 30px;
