@@ -5438,7 +5438,7 @@ crops: [
       type="${['date', 'sowing', 'transplanting', 'expectedHarvest'].includes(key) ? 'date' :
         ['area', 'count', 'quantity', 'amount'].includes(key) ? 'number' : 'text'}"
       ${['area', 'count', 'quantity', 'amount'].includes(key) ? 'step="any"' : ''}
-      required="${['name', 'species', 'product', 'label', 'title'].includes(key)}">
+      required="${['name', 'species', 'product', 'label', 'title','phone', 'type'].includes(key)}">
   `}
 </label>
         `).join('')}
