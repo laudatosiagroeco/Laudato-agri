@@ -594,5 +594,81 @@ tr:hover td {
   }
 }
 
+/* LAUDATO AGRI — INVENTAIRE PREMIUM */
+
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 17px;
+}
+
+.stock-card {
+  background: #fff;
+  border: 1px solid #e5e2d8;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(21,61,48,.06);
+}
+
+.stock-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stock-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #f4f1e8;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.stock-card h3 {
+  color: #153d30;
+  font-size: 16px;
+  margin: 18px 0 12px;
+}
+
+.stock-quantity {
+  color: #153d30;
+  font-size: 29px;
+  font-weight: 800;
+  margin-bottom: 17px;
+}
+
+.stock-quantity small {
+  color: #927a43;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stock-category {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-top: 1px solid #eeeae0;
+  padding-top: 13px;
+}
+
+.stock-category span {
+  color: #829087;
+  font-size: 11px;
+}
+
+.stock-category strong {
+  color: #43594a;
+  font-size: 13px;
+}
+
+@media(max-width:480px) {
+  .stock-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
 
