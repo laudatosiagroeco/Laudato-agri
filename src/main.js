@@ -4379,12 +4379,59 @@ const overdueTasks = allTasks.filter(task =>
     `;
   }
 
-  if (page === 'plots')
-    return listPage('Parcelles enregistrées', 'plots',
-      'Ajouter une parcelle',
-      ['name', 'area', 'unit', 'soil'],
-      ['Nom de la parcelle', 'Superficie', 'Unité (ha, m²)', 'Type de sol']);
+  
+if (page === 'plots') {
+  const plots = db.plots || [];
 
+  return `
+    <div class="list-head">
+      <div>
+        <p class="muted">GESTION FONCIÈRE</p>
+        <h2 style="color:#153d30;margin:5px 0">Mes parcelles</h2>
+        <span class="count">${plots.length} parcelle(s) enregistrée(s)</span>
+      </div>
+      <button class="primary" data-add="plots">
+        ＋ Ajouter une parcelle
+      </button>
+    </div>
+
+    <div class="plot-grid">
+      ${plots.length ? plots.map(plot => `
+        <article class="plot-card">
+          <div class="plot-card-head">
+            <span class="plot-icon">🌱</span>
+            <button class="delete"
+              data-delete="plots"
+              data-id="${plot.id}"
+              title="Supprimer">×</button>
+          </div>
+
+          <h3>${esc(plot.name || 'Parcelle sans nom')}</h3>
+
+          <div class="plot-area">
+            ${esc(plot.area ?? '—')}
+            <small>${esc(plot.unit || '')}</small>
+          </div>
+
+          <div class="plot-soil">
+            <span>Type de sol</span>
+            <strong>${esc(plot.soil || 'Non renseigné')}</strong>
+          </div>
+        </article>
+      `).join('') : `
+        <div class="empty">
+          <div>🌱</div>
+          <b>Aucune parcelle enregistrée</b>
+          <p>Commencez par ajouter votre première parcelle.</p>
+          <button class="primary" data-add="plots">
+            ＋ Ajouter une parcelle
+          </button>
+        </div>
+      `}
+    </div>
+  `;
+}
+  
   if (page === 'crops') {
   const selectedCrop = (db.crops || []).find(
     crop => String(crop.id) === String(selectedCropTrack)
