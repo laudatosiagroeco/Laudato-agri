@@ -23,6 +23,7 @@ const empty = {
   animals: [],
   stocks: [],
   sales: [],
+  clients: [],
   expenses: [],
     tasks: [],
   cropCalendars: [],
