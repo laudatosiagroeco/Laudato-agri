@@ -4585,12 +4585,61 @@ if (page === 'crops') {
       ['species', 'count', 'category', 'note'],
       ['Espèce', 'Effectif', 'Catégorie / lot', 'Notes']);
 
-  if (page === 'stocks')
-    return listPage('Inventaire des stocks', 'stocks',
-      'Ajouter un article',
-      ['name', 'quantity', 'unit', 'category'],
-      ['Article', 'Quantité', 'Unité', 'Catégorie']);
+  
+  if (page === 'stocks') {
+  const stocks = db.stocks || [];
 
+  return `
+    <div class="list-head">
+      <div>
+        <p class="muted">GESTION DES APPROVISIONNEMENTS</p>
+        <h2 style="color:#153d30;margin:5px 0">Mon inventaire</h2>
+        <span class="count">${stocks.length} article(s) enregistré(s)</span>
+      </div>
+
+      <button class="primary" data-add="stocks">
+        ＋ Ajouter un article
+      </button>
+    </div>
+
+    <div class="stock-grid">
+      ${stocks.length ? stocks.map(item => `
+        <article class="stock-card">
+          <div class="stock-card-head">
+            <span class="stock-icon">📦</span>
+            <button class="delete"
+              data-delete="stocks"
+              data-id="${item.id}"
+              title="Supprimer">×</button>
+          </div>
+
+          <h3>${esc(item.name || 'Article sans nom')}</h3>
+
+          <div class="stock-quantity">
+            ${esc(item.quantity ?? '0')}
+            <small>${esc(item.unit || '')}</small>
+          </div>
+
+          <div class="stock-category">
+            <span>Catégorie</span>
+            <strong>${esc(item.category || 'Non renseignée')}</strong>
+          </div>
+        </article>
+      `).join('') : `
+        <div class="empty">
+          <div>📦</div>
+          <b>Aucun article en stock</b>
+          <p>Ajoutez vos premiers articles à l'inventaire.</p>
+          <button class="primary" data-add="stocks">
+            ＋ Ajouter un article
+          </button>
+        </div>
+      `}
+    </div>
+  `;
+}
+  
+  
   if (page === 'sales')
     return listPage('Ventes enregistrées', 'sales',
       'Ajouter une vente',
