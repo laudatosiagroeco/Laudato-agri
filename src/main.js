@@ -4639,12 +4639,77 @@ if (page === 'crops') {
   `;
 }
   
+if (page === 'sales') {
+  const sales = db.sales || [];
+
+  const totalSales = sales.reduce(
+    (sum, sale) => sum + (Number(sale.amount) || 0),
+    0
+  );
+
+  return `
+    <div class="list-head">
+      <div>
+        <p class="muted">GESTION COMMERCIALE</p>
+        <h2 style="color:#153d30;margin:5px 0">Mes ventes</h2>
+        <span class="count">${sales.length} vente(s) enregistrée(s)</span>
+      </div>
+
+      <button class="primary" data-add="sales">
+        ＋ Nouvelle vente
+      </button>
+    </div>
+
+    <div class="sales-summary">
+      <span>Chiffre d'affaires enregistré</span>
+      <strong>${totalSales.toLocaleString('fr-FR')} FCFA</strong>
+    </div>
+
+    <div class="sales-grid">
+      ${sales.length ? sales.map(sale => `
+        <article class="sales-card">
+          <div class="sales-card-head">
+            <span class="sales-icon">🧾</span>
+            <button class="delete"
+              data-delete="sales"
+              data-id="${sale.id}"
+              title="Supprimer">×</button>
+          </div>
+
+          <h3>${esc(sale.product || 'Produit non précisé')}</h3>
+
+          <div class="sales-amount">
+            ${esc(Number(sale.amount || 0).toLocaleString('fr-FR'))}
+            <small>FCFA</small>
+          </div>
+
+          <div class="sales-info">
+            <div>
+              <span>Client</span>
+              <strong>${esc(sale.customer || 'Client non précisé')}</strong>
+            </div>
+            <div>
+              <span>Date de vente</span>
+              <strong>${esc(sale.date || 'Date non précisée')}</strong>
+            </div>
+          </div>
+        </article>
+      `).join('') : `
+        <div class="empty">
+          <div>🧾</div>
+          <b>Aucune vente enregistrée</b>
+          <p>Vos transactions apparaîtront ici.</p>
+          <button class="primary" data-add="sales">
+            ＋ Nouvelle vente
+          </button>
+        </div>
+      `}
+    </div>
+  `;
+}
   
-  if (page === 'sales')
-    return listPage('Ventes enregistrées', 'sales',
-      'Ajouter une vente',
-      ['product', 'customer', 'amount', 'date'],
-      ['Produit vendu', 'Client', 'Montant', 'Date']);
+  
+  
 
   if (page === 'expenses')
     return listPage('Dépenses enregistrées', 'expenses',
