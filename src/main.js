@@ -1521,6 +1521,7 @@ function icon(name) {
     animals: '♙',
     stocks: '▣',
     sales: '↗',
+    clients: '♙',
     expenses: '↘',
     tasks: '☑',
     reports: '▥',
