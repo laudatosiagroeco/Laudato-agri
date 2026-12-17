@@ -1680,6 +1680,7 @@ const titles = {
   animals: 'Élevage',
   stocks: 'Stocks',
   sales: 'Ventes',
+  clients: 'Gestion des clients',
   expenses: 'Dépenses',
   tasks: 'Travaux & tâches',
   reports: 'Rapports',
