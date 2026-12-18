@@ -5720,12 +5720,11 @@ if (id && !existingItem) return;
     </select>
   ` : kind === 'clientActivities' && key === 'type' ? `
     <select name="type" required>
-      <option value="">Choisir le type de contact</option>
-      <option value="Appel">Appel téléphonique</option>
-      <option value="WhatsApp">WhatsApp</option>
-      <option value="Visite">Visite</option>
-      <option value="E-mail">E-mail</option>
-      <option value="Autre">Autre</option>
+      <option value="Appel" ${existingItem?.type === 'Appel' ? 'selected' : ''}>Appel téléphonique</option>
+<option value="WhatsApp" ${existingItem?.type === 'WhatsApp' ? 'selected' : ''}>WhatsApp</option>
+<option value="Visite" ${existingItem?.type === 'Visite' ? 'selected' : ''}>Visite</option>
+<option value="E-mail" ${existingItem?.type === 'E-mail' ? 'selected' : ''}>E-mail</option>
+<option value="Autre" ${existingItem?.type === 'Autre' ? 'selected' : ''}>Autre</option>
     </select>
   ` : kind === 'clients' && key === 'type' ? `
     <select name="type" required>
