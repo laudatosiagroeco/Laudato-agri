@@ -4914,6 +4914,20 @@ if (page === 'clients') {
       ${clientActivities.map(activity => `
         <div style="padding:10px 0;border-bottom:1px solid #ddd">
           <strong>${esc(activity.type || 'Autre')}</strong>
+         <div style="display:flex;gap:8px;margin-top:8px">
+  <button class="file-btn"
+    data-edit="clientActivities"
+    data-id="${activity.id}">
+    Modifier
+  </button>
+
+  <button class="delete"
+    data-delete="clientActivities"
+    data-id="${activity.id}"
+    title="Supprimer">
+    ×
+  </button>
+</div>
           <div class="muted">
             Date : ${esc(activity.date || 'Non renseignée')}
           </div>
