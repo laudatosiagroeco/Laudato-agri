@@ -4777,6 +4777,18 @@ if (page === 'clients') {
               <strong>${esc(client.type || 'Non renseigné')}</strong>
             </div>
           </div>
+          
+          ${client.whatsapp ? `
+            <a
+              href="https://wa.me/${String(client.whatsapp).replace(/[^0-9]/g, '')}"
+              target="_blank"
+              rel="noopener"
+              class="primary"
+              style="display:inline-block;text-decoration:none;margin-top:12px">
+              Contacter sur WhatsApp
+            </a>
+          ` : ''}
+          
 
           ${client.notes ? `
             <p class="muted">${esc(client.notes)}</p>
