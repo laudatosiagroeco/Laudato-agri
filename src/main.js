@@ -4820,6 +4820,31 @@ if (page === 'clients') {
               </div>
             </div>
           </div>
+          <div class="sales-summary" style="margin-top:14px">
+  <span>Historique des échanges</span>
+
+  ${clientActivities.length ? `
+    <div style="margin-top:10px">
+      ${clientActivities.map(activity => `
+        <div style="padding:10px 0;border-bottom:1px solid #ddd">
+          <strong>${esc(activity.type || 'Autre')}</strong>
+          <div class="muted">
+            Date : ${esc(activity.date || 'Non renseignée')}
+          </div>
+          <p>${esc(activity.notes || 'Aucun compte rendu')}</p>
+          ${activity.followUp ? `
+            <div>
+              <strong>Prochaine relance :</strong>
+              ${esc(activity.followUp)}
+            </div>
+          ` : ''}
+        </div>
+      `).join('')}
+    </div>
+  ` : `
+    <p class="muted">Aucun échange enregistré pour ce client.</p>
+  `}
+</div>
           <button class="primary"
   data-add="clientActivities"
   style="margin-top:12px">
