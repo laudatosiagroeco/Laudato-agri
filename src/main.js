@@ -4322,6 +4322,62 @@ const upcomingFollowUps = clientFollowUps.filter(
           'Effectif déclaré', '♙')}
         ${stat('Stock', db.stocks.length, 'Articles suivis', '▣')}
       </div>
+      <div class="panel" style="margin-bottom:20px">
+  <div class="panel-head">
+    <div>
+      <h3>📞 Relances commerciales</h3>
+      <p>Suivi des clients à recontacter</p>
+    </div>
+    <button class="text-btn" data-page="clients">
+      Voir les clients →
+    </button>
+  </div>
+
+  ${overdueFollowUps.length ? `
+    <h4 style="color:#c0392b">⚠️ En retard (${overdueFollowUps.length})</h4>
+    ${overdueFollowUps.map(a => `
+      <div class="task-line">
+        <span class="task-bullet"></span>
+        <div>
+          <b>${esc(a.clientName)}</b>
+          <small>Relance prévue le ${esc(a.followUp)} · ${esc(a.type)}</small>
+        </div>
+      </div>
+    `).join('')}
+  ` : ''}
+
+  ${todayFollowUps.length ? `
+    <h4>📅 À relancer aujourd'hui (${todayFollowUps.length})</h4>
+    ${todayFollowUps.map(a => `
+      <div class="task-line">
+        <span class="task-bullet"></span>
+        <div>
+          <b>${esc(a.clientName)}</b>
+          <small>${esc(a.type)} · ${esc(a.notes || 'Sans compte rendu')}</small>
+        </div>
+      </div>
+    `).join('')}
+  ` : ''}
+
+  ${upcomingFollowUps.length ? `
+    <h4>Prochaines relances (${upcomingFollowUps.length})</h4>
+    ${upcomingFollowUps.slice(0, 5).map(a => `
+      <div class="task-line">
+        <span class="task-bullet"></span>
+        <div>
+          <b>${esc(a.clientName)}</b>
+          <small>Le ${esc(a.followUp)} · ${esc(a.type)}</small>
+        </div>
+      </div>
+    `).join('')}
+  ` : ''}
+
+  ${clientFollowUps.length === 0 ? `
+    <div class="empty-mini">
+      Aucune relance commerciale programmée.
+    </div>
+  ` : ''}
+</div>
 
       <div class="grid-two">
 
