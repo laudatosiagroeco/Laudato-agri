@@ -4734,15 +4734,20 @@ if (page === 'clients') {
 
     <div class="sales-grid">
       ${clients.length ? clients.map(client => `
-        <article class="sales-card">
-          <div class="sales-card-head">
-            <span class="sales-icon">👤</span>
-            <button class="delete"
-              data-delete="clients"
-              data-id="${client.id}"
-              title="Supprimer">×</button>
-          </div>
-
+        <div class="sales-card-head">
+  <span class="sales-icon">👤</span>
+  <div>
+    <button class="file-btn"
+      data-edit="clients"
+      data-id="${client.id}">
+      Modifier
+    </button>
+    <button class="delete"
+      data-delete="clients"
+      data-id="${client.id}"
+      title="Supprimer">×</button>
+  </div>
+</div>
           <h3>${esc(client.name || 'Client sans nom')}</h3>
 
           <div class="sales-info">
