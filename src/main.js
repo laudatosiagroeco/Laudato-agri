@@ -4811,8 +4811,9 @@ if (page === 'clients') {
           ${client.notes ? `
             <p class="muted">${esc(client.notes)}</p>
           ` : ''}
-        </article>
-      `).join('') : `
+                </article>
+      `;
+  }).join('') : `
         <div class="empty">
           <div>👥</div>
           <b>Aucun client enregistré</b>
