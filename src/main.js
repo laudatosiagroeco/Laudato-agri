@@ -4738,7 +4738,24 @@ if (page === 'clients') {
     </div>
 
     <div class="sales-grid">
-      ${clients.length ? clients.map(client => `
+      ${clients.length ? clients.map(client => {
+  const clientSales = (db.sales || []).filter(
+    sale => (sale.customer || '').trim().toLowerCase() ===
+      (client.name || '').trim().toLowerCase()
+  );
+
+  const totalSpent = clientSales.reduce(
+    (sum, sale) => sum + (Number(sale.amount) || 0),
+    0
+  );
+
+  const lastPurchase = clientSales
+    .map(sale => sale.date)
+    .filter(Boolean)
+    .sort()
+    .reverse()[0] || 'Aucun achat';
+
+  return `
         <article class="sales-card">
         <div class="sales-card-head">
   <span class="sales-icon">👤</span>
