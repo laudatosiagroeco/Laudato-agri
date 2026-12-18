@@ -5362,7 +5362,7 @@ async function scheduleTaskNotifications(task) {
 }
 
 
-function openForm(kind) {
+function openForm(kind, id = null) {
   const defs = {
     plots: [
       ['name', 'Nom de la parcelle'],
