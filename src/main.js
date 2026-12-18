@@ -1781,8 +1781,10 @@ function render() {
   );
 
   app.querySelectorAll('[data-add]').forEach(b =>
-    b.addEventListener('click', () => openForm(b.dataset.add))
-  );
+  b.addEventListener('click', () =>
+    openForm(b.dataset.add, null, b.dataset.clientId || null)
+  )
+);
 
   app.querySelectorAll('[data-delete]').forEach(b =>
     b.addEventListener('click', () =>
