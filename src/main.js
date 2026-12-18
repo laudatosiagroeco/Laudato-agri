@@ -4739,6 +4739,7 @@ if (page === 'clients') {
 
     <div class="sales-grid">
       ${clients.length ? clients.map(client => `
+        <article class="sales-card">
         <div class="sales-card-head">
   <span class="sales-icon">👤</span>
   <div>
