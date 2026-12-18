@@ -5437,6 +5437,11 @@ crops: [
   };
 
   if (!defs[kind]) return;
+  const existingItem = id
+  ? (db[kind] || []).find(item => String(item.id) === String(id))
+  : null;
+
+if (id && !existingItem) return;
 
   const fields = defs[kind];
   const overlay = document.createElement('div');
