@@ -4952,6 +4952,7 @@ if (page === 'clients') {
 </div>
           <button class="primary"
   data-add="clientActivities"
+  data-client-id="${client.id}"
   style="margin-top:12px">
   ＋ Ajouter un échange
 </button>
