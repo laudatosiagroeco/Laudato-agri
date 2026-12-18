@@ -5557,7 +5557,17 @@ if (id && !existingItem) return;
       <option value="Repiquage">Repiquage</option>
       <option value="Récolte">Récolte</option>
     </select>
-    ` : kind === 'clients' && key === 'type' ? `
+    ` : kind === 'clientActivities' && key === 'clientId' ? `
+    <select name="clientId" required>
+      <option value="">Choisir un client</option>
+      ${(db.clients || []).map(client => `
+        <option value="${client.id}"
+          ${String(existingItem?.clientId || '') === String(client.id) ? 'selected' : ''}>
+          ${esc(client.name)}
+        </option>
+      `).join('')}
+    </select>
+  ` : kind === 'clients' && key === 'type' ? `
     <select name="type" required>
             <option value="">Choisir le type de client</option>
       <option value="Particulier" ${existingItem?.type === 'Particulier' ? 'selected' : ''}>Particulier</option>
