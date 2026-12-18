@@ -5459,6 +5459,13 @@ crops: [
   ['source', 'Origine du contact'],
   ['notes', 'Besoins et observations']
 ],
+    clientActivities: [
+  ['clientId', 'Client'],
+  ['type', 'Type de contact'],
+  ['date', 'Date de l’échange'],
+  ['notes', 'Compte rendu'],
+  ['followUp', 'Date de prochaine relance']
+],
     expenses: [
       ['label', 'Désignation'],
       ['category', 'Catégorie'],
