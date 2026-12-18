@@ -4275,7 +4275,33 @@ const overdueTasks = allTasks.filter(task =>
   task.date < today &&
   (task.status || 'À faire') !== 'Terminé'
 );
+const clientFollowUps = (db.clientActivities || [])
+  .filter(activity => activity.followUp)
+  .map(activity => {
+    const client = (db.clients || []).find(
+      c => String(c.id) === String(activity.clientId)
+    );
 
+    return {
+      ...activity,
+      clientName: client?.name || 'Client inconnu'
+    };
+  })
+  .sort((a, b) =>
+    a.followUp.localeCompare(b.followUp)
+  );
+
+const overdueFollowUps = clientFollowUps.filter(
+  activity => activity.followUp < today
+);
+
+const todayFollowUps = clientFollowUps.filter(
+  activity => activity.followUp === today
+);
+
+const upcomingFollowUps = clientFollowUps.filter(
+  activity => activity.followUp > today
+);
     return `
       <div class="welcome">
         <div>
