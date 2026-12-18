@@ -24,6 +24,7 @@ const empty = {
   stocks: [],
   sales: [],
   clients: [],
+  clientActivities: [],
   expenses: [],
     tasks: [],
   cropCalendars: [],
