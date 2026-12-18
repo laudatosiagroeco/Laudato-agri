@@ -5504,13 +5504,13 @@ if (id && !existingItem) return;
     </select>
     ` : kind === 'clients' && key === 'type' ? `
     <select name="type" required>
-      <option value="">Choisir le type de client</option>
-      <option value="Particulier">Particulier</option>
-      <option value="Commerçant">Commerçant</option>
-      <option value="Restaurant">Restaurant</option>
-      <option value="Grossiste">Grossiste</option>
-      <option value="Coopérative">Coopérative</option>
-      <option value="Autre">Autre</option>
+            <option value="">Choisir le type de client</option>
+      <option value="Particulier" ${existingItem?.type === 'Particulier' ? 'selected' : ''}>Particulier</option>
+      <option value="Commerçant" ${existingItem?.type === 'Commerçant' ? 'selected' : ''}>Commerçant</option>
+      <option value="Restaurant" ${existingItem?.type === 'Restaurant' ? 'selected' : ''}>Restaurant</option>
+      <option value="Grossiste" ${existingItem?.type === 'Grossiste' ? 'selected' : ''}>Grossiste</option>
+      <option value="Coopérative" ${existingItem?.type === 'Coopérative' ? 'selected' : ''}>Coopérative</option>
+      <option value="Autre" ${existingItem?.type === 'Autre' ? 'selected' : ''}>Autre</option>
     </select>
   ` : key === 'status' ? `
     <select name="status" required>
