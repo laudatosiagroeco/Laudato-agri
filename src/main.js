@@ -4744,6 +4744,13 @@ if (page === 'clients') {
     sale => (sale.customer || '').trim().toLowerCase() ===
       (client.name || '').trim().toLowerCase()
   );
+  const clientActivities = (db.clientActivities || [])
+  .filter(activity =>
+    String(activity.clientId) === String(client.id)
+  )
+  .sort((a, b) =>
+    (b.date || '').localeCompare(a.date || '')
+  );
 
   const totalSpent = clientSales.reduce(
     (sum, sale) => sum + (Number(sale.amount) || 0),
