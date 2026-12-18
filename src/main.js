@@ -5597,7 +5597,29 @@ if (existingItem) {
 } else {
   db[kind].push(item);
 }
-    
+
+    if (kind === 'sales' && item.customer) {
+  const customerName = item.customer.trim().toLowerCase();
+
+  const clientExists = (db.clients || []).some(
+    client => client.name.trim().toLowerCase() === customerName
+  );
+
+  if (!clientExists) {
+    db.clients.push({
+      id: globalThis.crypto?.randomUUID?.() ||
+        `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      name: item.customer,
+      company: '',
+      phone: '',
+      whatsapp: '',
+      address: '',
+      type: 'Autre',
+      source: 'Vente',
+      notes: 'Client ajouté automatiquement depuis une vente.'
+    });
+  }
+    }
 
 if (kind === 'crops') {
   generateCropCalendar(item);
