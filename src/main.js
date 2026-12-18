@@ -5716,7 +5716,7 @@ if (id && !existingItem) return;
       <option value="">Choisir un client</option>
       ${(db.clients || []).map(client => `
         <option value="${client.id}"
-          ${String(existingItem?.clientId || '') === String(client.id) ? 'selected' : ''}>
+          ${String(existingItem?.clientId || clientId || '') === String(client.id) ? 'selected' : ''}>
           ${esc(client.name)}
         </option>
       `).join('')}
