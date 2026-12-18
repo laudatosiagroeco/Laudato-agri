@@ -5583,7 +5583,8 @@ crops: [
   ['type', 'Type de contact'],
   ['date', 'Date de l’échange'],
   ['notes', 'Compte rendu'],
-  ['followUp', 'Date de prochaine relance']
+  ['followUp', 'Date de prochaine relance'],
+  ['status', 'Statut de la relance']
 ],
     expenses: [
       ['label', 'Désignation'],
