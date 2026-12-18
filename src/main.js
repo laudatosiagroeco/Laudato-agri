@@ -5549,7 +5549,7 @@ if (id && !existingItem) return;
 
   overlay.querySelector('#itemForm').addEventListener('submit', event => {
     event.preventDefault();
-
+const formData = new FormData(event.target);
     
 const item = {
   id: existingItem?.id ||
