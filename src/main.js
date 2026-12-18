@@ -5653,7 +5653,15 @@ if (id && !existingItem) return;
   overlay.innerHTML = `
     <div class="panel settings-panel"
       style="width:100%;max-width:480px;max-height:90vh;overflow:auto">
-      <h3>${existingItem ? 'Modifier le client' : 'Nouvel enregistrement'}</h3>
+      <h3>${
+  existingItem
+    ? kind === 'clients' ? 'Modifier le client'
+      : kind === 'clientActivities' ? 'Modifier un échange'
+      : 'Modifier un enregistrement'
+    : kind === 'clientActivities' ? 'Nouvel échange client'
+    : kind === 'clients' ? 'Nouveau client'
+    : 'Nouvel enregistrement'
+}</h3>
 
       <form id="itemForm">
         ${fields.map(([key, label]) => `
