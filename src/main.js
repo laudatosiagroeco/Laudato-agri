@@ -5706,6 +5706,11 @@ if (id && !existingItem) return;
       <option value="Coopérative" ${existingItem?.type === 'Coopérative' ? 'selected' : ''}>Coopérative</option>
       <option value="Autre" ${existingItem?.type === 'Autre' ? 'selected' : ''}>Autre</option>
     </select>
+  ` : kind === 'clientActivities' && key === 'status' ? `
+    <select name="status" required>
+      <option value="À faire" ${existingItem?.status === 'À faire' ? 'selected' : ''}>À faire</option>
+      <option value="Effectuée" ${existingItem?.status === 'Effectuée' ? 'selected' : ''}>Effectuée</option>
+    </select>
   ` : key === 'status' ? `
     <select name="status" required>
       <option value="À faire">À faire</option>
