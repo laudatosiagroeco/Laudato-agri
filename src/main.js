@@ -5567,6 +5567,15 @@ if (id && !existingItem) return;
         </option>
       `).join('')}
     </select>
+  ` : kind === 'clientActivities' && key === 'type' ? `
+    <select name="type" required>
+      <option value="">Choisir le type de contact</option>
+      <option value="Appel">Appel téléphonique</option>
+      <option value="WhatsApp">WhatsApp</option>
+      <option value="Visite">Visite</option>
+      <option value="E-mail">E-mail</option>
+      <option value="Autre">Autre</option>
+    </select>
   ` : kind === 'clients' && key === 'type' ? `
     <select name="type" required>
             <option value="">Choisir le type de client</option>
