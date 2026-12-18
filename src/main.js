@@ -4813,6 +4813,11 @@ if (page === 'clients') {
               </div>
             </div>
           </div>
+          <button class="primary"
+  data-add="clientActivities"
+  style="margin-top:12px">
+  ＋ Ajouter un échange
+</button>
           ${client.whatsapp ? `
             <a
               href="https://wa.me/${String(client.whatsapp).replace(/[^0-9]/g, '')}"
