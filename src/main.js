@@ -1788,6 +1788,11 @@ function render() {
       removeItem(b.dataset.delete, b.dataset.id)
     )
   );
+  app.querySelectorAll('[data-edit]').forEach(b =>
+  b.addEventListener('click', () =>
+    openForm(b.dataset.edit, b.dataset.id)
+  )
+);
   app.querySelectorAll('[data-crop-track]').forEach(b =>
   b.addEventListener('click', () => {
     selectedCropTrack = b.dataset.cropTrack;
