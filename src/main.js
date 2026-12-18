@@ -5520,6 +5520,7 @@ if (id && !existingItem) return;
     </select>
   ` : `
     <input name="${key}"
+    value="${esc(existingItem?.[key] || '')}"
       type="${['date', 'sowing', 'transplanting', 'expectedHarvest'].includes(key) ? 'date' :
         ['area', 'count', 'quantity', 'amount'].includes(key) ? 'number' : 'text'}"
       ${['area', 'count', 'quantity', 'amount'].includes(key) ? 'step="any"' : ''}
