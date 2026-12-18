@@ -4275,8 +4275,12 @@ const overdueTasks = allTasks.filter(task =>
   task.date < today &&
   (task.status || 'À faire') !== 'Terminé'
 );
-const clientFollowUps = (db.clientActivities || [])
-  .filter(activity => activity.followUp)
+
+  const clientFollowUps = (db.clientActivities || [])
+  .filter(activity =>
+    activity.followUp &&
+    activity.status !== 'Effectuée'
+  )
   .map(activity => {
     const client = (db.clients || []).find(
       c => String(c.id) === String(activity.clientId)
