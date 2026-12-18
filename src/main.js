@@ -5555,7 +5555,7 @@ async function scheduleTaskNotifications(task) {
 }
 
 
-function openForm(kind, id = null) {
+function openForm(kind, id = null, clientId = null) {
   const defs = {
     plots: [
       ['name', 'Nom de la parcelle'],
