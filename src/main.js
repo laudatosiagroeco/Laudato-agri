@@ -5550,27 +5550,42 @@ if (id && !existingItem) return;
   overlay.querySelector('#itemForm').addEventListener('submit', event => {
     event.preventDefault();
 
-    const formData = new FormData(event.target);
-    const item = {
-      id: (globalThis.crypto?.randomUUID?.() ||
-        `${Date.now()}-${Math.random().toString(36).slice(2)}`)
-    };
+    
+const item = {
+  id: existingItem?.id ||
+    (globalThis.crypto?.randomUUID?.() ||
+      `${Date.now()}-${Math.random().toString(36).slice(2)}`)
+};
 
-    for (const [key] of fields) {
-      item[key] = String(formData.get(key) || '').trim();
-    }
+for (const [key] of fields) {
+  item[key] = String(formData.get(key) || '').trim();
+}
 
-   if (kind === 'clients') {
+if (kind === 'clients') {
   const phoneExists = (db.clients || []).some(
-    client => client.phone === item.phone
+    client =>
+      client.phone === item.phone &&
+      String(client.id) !== String(item.id)
   );
 
   if (phoneExists) {
     alert('Ce numéro de téléphone existe déjà dans les clients.');
     return;
   }
-   } 
-db[kind].push(item);
+}
+
+if (existingItem) {
+  const index = db[kind].findIndex(
+    entry => String(entry.id) === String(existingItem.id)
+  );
+
+  if (index !== -1) {
+    db[kind][index] = item;
+  }
+} else {
+  db[kind].push(item);
+}
+    
 
 if (kind === 'crops') {
   generateCropCalendar(item);
