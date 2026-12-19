@@ -4441,6 +4441,32 @@ const upcomingFollowUps = clientFollowUps.filter(
       Voir les ventes →
     </button>
   </div>
+  <div style="
+  margin-top:12px;
+  padding:12px;
+  border-radius:8px;
+  background:#f1f6f2;
+">
+  <strong>Évolution du chiffre d'affaires</strong>
+
+  <div style="margin-top:6px;font-weight:600;color:${
+    revenueDifference === null
+      ? '#666'
+      : revenueDifference >= 0
+        ? '#216b3a'
+        : '#c0392b'
+  }">
+    ${
+      revenueDifference === null
+        ? 'Pas de comparaison disponible'
+        : `${revenueDifference >= 0 ? '▲ +' : '▼ '}${revenueDifference.toFixed(1)} % par rapport à la période précédente`
+    }
+  </div>
+
+  <small class="muted">
+    Période précédente : ${money(previousRevenue)}
+  </small>
+</div>
 
   <div class="stats">
     ${stat('Chiffre d’affaires', money(monthRevenue), 'Ce mois-ci', '💰')}
