@@ -4934,8 +4934,39 @@ if (page === 'clients') {
             </div>
           </div>
           <div class="sales-summary" style="margin-top:14px">
+
   <span>Historique des échanges</span>
 
+${nextClientFollowUp ? `
+  <div style="
+    margin-top:10px;
+    padding:10px;
+    border-radius:8px;
+    background:${
+      clientFollowUpStatus === 'En retard' ? '#fde8e7' :
+      clientFollowUpStatus === "Aujourd'hui" ? '#fff3cd' :
+      '#e5f3e9'
+    };
+    color:${
+      clientFollowUpStatus === 'En retard' ? '#a12622' :
+      clientFollowUpStatus === "Aujourd'hui" ? '#856404' :
+      '#216b3a'
+    };
+  ">
+    <strong>
+      ${clientFollowUpStatus === 'En retard' ? '⚠ Relance en retard' :
+        clientFollowUpStatus === "Aujourd'hui" ? '● Relance aujourd’hui' :
+        '✓ Relance à venir'}
+    </strong>
+    <div style="margin-top:5px">
+      Date : ${esc(nextClientFollowUp.followUp)}
+    </div>
+  </div>
+` : `
+  <p class="muted" style="margin-top:10px">
+    Aucune relance en attente.
+  </p>
+`}
   ${clientActivities.length ? `
     <div style="margin-top:10px">
       ${clientActivities.map(activity => `
