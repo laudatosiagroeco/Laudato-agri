@@ -4485,11 +4485,10 @@ const upcomingFollowUps = clientFollowUps.filter(
   </small>
 </div>
 
-  <div class="stats">
-    ${stat('Chiffre d’affaires', money(monthRevenue), 'Ce mois-ci', '💰')}
-    ${stat('Ventes', monthCount, 'Ce mois-ci', '🧾')}
-    ${stat('Panier moyen', money(averageBasket), 'Par vente', '📈')}
-    ${stat('Nouveaux clients', newClientsThisMonth, 'Ce mois-ci', '👥')}
+  ${stat('Chiffre d’affaires', money(monthRevenue), periodLabels[salesPeriod], '💰')}
+${stat('Ventes', monthCount, periodLabels[salesPeriod], '🧾')}
+${stat('Panier moyen', money(averageBasket), 'Par vente', '📈')}
+${stat('Nouveaux clients', newClientsThisMonth, periodLabels[salesPeriod], '👥')}
   </div>
 </div>
       <div class="panel" style="margin-bottom:20px">
