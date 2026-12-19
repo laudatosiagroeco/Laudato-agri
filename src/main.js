@@ -4259,6 +4259,39 @@ function pageContent() {
       total(db.expenses, 'amount');
     
     const today = todayISO();
+    // STATISTIQUES COMMERCIALES
+
+const salesData = db.sales || [];
+const clientsData = db.clients || [];
+
+const currentDate = new Date();
+const currentYear = currentDate.getFullYear();
+const currentMonth = currentDate.getMonth();
+
+const monthSales = salesData.filter(sale => {
+  if (!sale.date) return false;
+  const date = new Date(sale.date + 'T00:00:00');
+  return date.getFullYear() === currentYear &&
+    date.getMonth() === currentMonth;
+});
+
+const monthRevenue = monthSales.reduce(
+  (sum, sale) => sum + (Number(sale.amount) || 0),
+  0
+);
+
+const monthCount = monthSales.length;
+
+const averageBasket = monthCount
+  ? monthRevenue / monthCount
+  : 0;
+
+const newClientsThisMonth = clientsData.filter(client =>
+  client.createdAt &&
+  client.createdAt.startsWith(
+    `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`
+  )
+).length;
 
 const manualTasks = (db.tasks || []);
 const calendarTasks = (db.cropCalendars || []);
