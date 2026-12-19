@@ -4891,6 +4891,23 @@ if (page === 'clients') {
     sale => (sale.customer || '').trim().toLowerCase() ===
       (client.name || '').trim().toLowerCase()
   );
+          const clientLoyalty = clientSales.length >= 5
+    ? 'Fidèle'
+    : clientSales.length >= 2
+      ? 'Régulier'
+      : 'Nouveau';
+
+  const loyaltyColor = clientLoyalty === 'Fidèle'
+    ? '#216b3a'
+    : clientLoyalty === 'Régulier'
+      ? '#856404'
+      : '#2874a6';
+
+  const loyaltyBackground = clientLoyalty === 'Fidèle'
+    ? '#e5f3e9'
+    : clientLoyalty === 'Régulier'
+      ? '#fff3cd'
+      : '#e8f1fa';
   const clientActivities = (db.clientActivities || [])
   .filter(activity =>
     String(activity.clientId) === String(client.id)
