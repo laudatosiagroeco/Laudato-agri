@@ -4309,6 +4309,42 @@ const monthCount = periodSales.length;
 const averageBasket = monthCount
   ? monthRevenue / monthCount
   : 0; 
+    // CHIFFRE D'AFFAIRES DES 12 DERNIERS MOIS
+
+const monthlyRevenueChart = [];
+
+for (let i = 11; i >= 0; i--) {
+  const monthDate = new Date(
+    currentYear,
+    currentMonth - i,
+    1
+  );
+
+  const year = monthDate.getFullYear();
+  const month = monthDate.getMonth();
+
+  const revenue = salesData
+    .filter(sale => {
+      if (!sale.date) return false;
+
+      const date = new Date(sale.date + 'T00:00:00');
+
+      return date.getFullYear() === year &&
+        date.getMonth() === month;
+    })
+    .reduce(
+      (sum, sale) => sum + (Number(sale.amount) || 0),
+      0
+    );
+
+  monthlyRevenueChart.push({
+    label: monthDate.toLocaleDateString('fr-FR', {
+      month: 'short',
+      year: '2-digit'
+    }),
+    revenue
+  });
+}
     // COMPARAISON AVEC LA PERIODE PRECEDENTE
 
 let previousStart;
