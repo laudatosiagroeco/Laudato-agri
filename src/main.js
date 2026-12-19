@@ -4916,25 +4916,48 @@ if (page === 'clients') {
               <strong>${esc(client.type || 'Non renseigné')}</strong>
             </div>
           </div>
-                    <div class="sales-summary" style="margin-top:14px">
-            <span>Historique commercial</span>
-            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
-              <div>
-                <small>Nombre de ventes</small>
-                <strong>${clientSales.length}</strong>
-              </div>
-              <div>
-                <small>Total des achats</small>
-                <strong>${totalSpent.toLocaleString('fr-FR')} FCFA</strong>
-              </div>
-              <div>
-                <small>Dernier achat</small>
-                <strong>${esc(lastPurchase)}</strong>
-              </div>
+     <div class="sales-summary" style="margin-top:14px">
+  <span>Historique commercial</span>
+
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
+    <div>
+      <small>Nombre de ventes</small>
+      <strong>${clientSales.length}</strong>
+    </div>
+    <div>
+      <small>Total des achats</small>
+      <strong>${totalSpent.toLocaleString('fr-FR')} FCFA</strong>
+    </div>
+    <div>
+      <small>Dernier achat</small>
+      <strong>${esc(lastPurchase)}</strong>
+    </div>
+  </div>
+
+  <div style="margin-top:14px">
+    <strong>Détail des achats</strong>
+
+    ${clientSales.length ? `
+      ${clientSales
+        .slice()
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .map(sale => `
+          <div style="padding:10px 0;border-bottom:1px solid #ddd">
+            <strong>${esc(sale.product || 'Produit non renseigné')}</strong>
+            <div class="muted" style="margin-top:4px">
+              Date : ${esc(sale.date || 'Non renseignée')}
+            </div>
+            <div style="margin-top:4px">
+              Montant :
+              <strong>${(Number(sale.amount) || 0).toLocaleString('fr-FR')} FCFA</strong>
             </div>
           </div>
-          <div class="sales-summary" style="margin-top:14px">
-
+        `).join('')}
+    ` : `
+      <p class="muted">Aucun achat enregistré.</p>
+    `}
+  </div>
+</div>               
   <span>Historique des échanges</span>
 
 ${nextClientFollowUp ? `
