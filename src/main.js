@@ -5961,7 +5961,11 @@ const item = {
 for (const [key] of fields) {
   item[key] = String(formData.get(key) || '').trim();
 }
-
+if (kind === 'clients') {
+  item.createdAt = existingItem
+    ? (existingItem.createdAt || '')
+    : new Date().toISOString().slice(0, 10);
+}
 if (kind === 'clients') {
   const phoneExists = (db.clients || []).some(
     client =>
