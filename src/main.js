@@ -4970,6 +4970,20 @@ if (page === 'clients') {
 </div>
           <h3>${esc(client.name || 'Client sans nom')}</h3>
 
+<div style="
+  display:inline-block;
+  margin-top:6px;
+  padding:5px 10px;
+  border-radius:20px;
+  background:${loyaltyBackground};
+  color:${loyaltyColor};
+  font-size:12px;
+  font-weight:600;
+">
+  ${clientLoyalty === 'Fidèle' ? '★' : clientLoyalty === 'Régulier' ? '●' : '○'}
+  Client ${clientLoyalty}
+</div>
+
           <div class="sales-info">
             <div>
               <span>Entreprise</span>
