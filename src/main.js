@@ -4400,7 +4400,7 @@ const upcomingFollowUps = clientFollowUps.filter(
   <div class="panel-head">
     <div>
       <h3>📊 Performances commerciales</h3>
-      <p>Résultats du mois en cours</p>
+      <p>Résultats : ${periodLabels[salesPeriod]}</p>
     </div>
     <button class="text-btn" data-page="sales">
       Voir les ventes →
