@@ -4839,6 +4839,31 @@ if (page === 'clients') {
   .sort((a, b) =>
     (b.date || '').localeCompare(a.date || '')
   );
+  const clientNow = new Date();
+  const clientToday = [
+    clientNow.getFullYear(),
+    String(clientNow.getMonth() + 1).padStart(2, '0'),
+    String(clientNow.getDate()).padStart(2, '0')
+  ].join('-');
+
+  const clientPendingFollowUps = clientActivities
+    .filter(activity =>
+      activity.followUp &&
+      activity.status !== 'Effectuée'
+    )
+    .sort((a, b) =>
+      a.followUp.localeCompare(b.followUp)
+    );
+
+  const nextClientFollowUp = clientPendingFollowUps[0] || null;
+
+  const clientFollowUpStatus = !nextClientFollowUp
+    ? null
+    : nextClientFollowUp.followUp < clientToday
+      ? 'En retard'
+      : nextClientFollowUp.followUp === clientToday
+        ? "Aujourd'hui"
+        : 'À venir';   
 
   const totalSpent = clientSales.reduce(
     (sum, sale) => sum + (Number(sale.amount) || 0),
