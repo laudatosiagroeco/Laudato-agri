@@ -4853,7 +4853,38 @@ if (page === 'clients') {
         ＋ Nouveau client
       </button>
     </div>
+    <div class="sales-summary" style="margin:15px 0">
+      <h3 style="color:#153d30;margin:0 0 12px">
+        🏆 Top 5 des meilleurs clients
+      </h3>
 
+      ${topClients.length ? `
+        ${topClients.map((client, index) => `
+          <div style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:10px;
+            padding:10px 0;
+            border-bottom:1px solid #ddd;
+          ">
+            <div>
+              <strong>${index + 1}. ${esc(client.name)}</strong>
+              <div class="muted">
+                ${client.salesCount} vente(s) · Dernier achat : ${esc(client.lastPurchase)}
+              </div>
+            </div>
+            <strong>
+              ${client.totalSpent.toLocaleString('fr-FR')} FCFA
+            </strong>
+          </div>
+        `).join('')}
+      ` : `
+        <p class="muted">
+          Aucun achat enregistré pour le moment.
+        </p>
+      `}
+    </div>
     <div class="sales-grid">
       ${clients.length ? clients.map(client => {
   const clientSales = (db.sales || []).filter(
