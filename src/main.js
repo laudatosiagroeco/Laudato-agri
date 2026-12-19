@@ -4299,12 +4299,12 @@ const periodSales = salesData.filter(sale => {
   return date.getFullYear() === currentYear;
 });
 
-const monthRevenue = monthSales.reduce(
+const monthRevenue = periodSales.reduce(
   (sum, sale) => sum + (Number(sale.amount) || 0),
   0
 );
 
-const monthCount = monthSales.length;
+const monthCount = periodSales.length;
 
 const averageBasket = monthCount
   ? monthRevenue / monthCount
