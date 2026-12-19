@@ -4812,6 +4812,34 @@ if (page === 'sales') {
   
 if (page === 'clients') {
   const clients = db.clients || [];
+    const topClients = clients.map(client => {
+    const sales = (db.sales || []).filter(
+      sale =>
+        (sale.customer || '').trim().toLowerCase() ===
+        (client.name || '').trim().toLowerCase()
+    );
+
+    const total = sales.reduce(
+      (sum, sale) => sum + (Number(sale.amount) || 0),
+      0
+    );
+
+    const lastPurchase = sales
+      .map(sale => sale.date)
+      .filter(Boolean)
+      .sort()
+      .reverse()[0] || 'Aucun achat';
+
+    return {
+      ...client,
+      salesCount: sales.length,
+      totalSpent: total,
+      lastPurchase
+    };
+  })
+  .filter(client => client.salesCount > 0)
+  .sort((a, b) => b.totalSpent - a.totalSpent)
+  .slice(0, 5);
 
   return `
     <div class="list-head">
