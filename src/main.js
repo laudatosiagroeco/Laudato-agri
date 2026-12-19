@@ -4273,7 +4273,13 @@ const clientsData = db.clients || [];
 const currentDate = new Date();
 const currentYear = currentDate.getFullYear();
 const currentMonth = currentDate.getMonth();
+const salesPeriod = window.salesPeriod || 'month';
 
+const periodLabels = {
+  month: 'Mensuel',
+  quarter: 'Trimestriel',
+  year: 'Annuel'
+};
 const monthSales = salesData.filter(sale => {
   if (!sale.date) return false;
   const date = new Date(sale.date + 'T00:00:00');
