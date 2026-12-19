@@ -4439,6 +4439,25 @@ const upcomingFollowUps = clientFollowUps.filter(
       Voir les ventes →
     </button>
   </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
+    <button class="text-btn"
+      data-sales-period="month"
+      style="${salesPeriod === 'month' ? 'font-weight:bold;color:#216b3a' : ''}">
+      Mensuel
+    </button>
+
+    <button class="text-btn"
+      data-sales-period="quarter"
+      style="${salesPeriod === 'quarter' ? 'font-weight:bold;color:#216b3a' : ''}">
+      Trimestriel
+    </button>
+
+    <button class="text-btn"
+      data-sales-period="year"
+      style="${salesPeriod === 'year' ? 'font-weight:bold;color:#216b3a' : ''}">
+      Annuel
+    </button>
+  </div>
   <div style="
   margin-top:12px;
   padding:12px;
