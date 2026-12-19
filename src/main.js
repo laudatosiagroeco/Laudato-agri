@@ -4525,6 +4525,66 @@ const upcomingFollowUps = clientFollowUps.filter(
 ${stat('Ventes', monthCount, periodLabels[salesPeriod], '🧾')}
 ${stat('Panier moyen', money(averageBasket), 'Par vente', '📈')}
 ${stat('Nouveaux clients', newClientsThisMonth, periodLabels[salesPeriod], '👥')}
+ <div style="margin-top:20px">
+  <h4>📈 Évolution sur 12 mois</h4>
+
+  <div style="
+    display:flex;
+    align-items:flex-end;
+    gap:6px;
+    height:160px;
+    padding:12px 4px 0;
+    border-bottom:1px solid #ddd;
+  ">
+    ${monthlyRevenueChart.map(item => {
+      const maxRevenue = Math.max(
+        ...monthlyRevenueChart.map(x => x.revenue),
+        1
+      );
+
+      const height = Math.max(
+        (item.revenue / maxRevenue) * 125,
+        3
+      );
+
+      return `
+        <div style="
+          flex:1;
+          min-width:0;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:flex-end;
+          height:100%;
+        ">
+          <small style="
+            font-size:9px;
+            color:#666;
+            margin-bottom:4px;
+          ">${item.revenue > 0 ? Math.round(item.revenue / 1000) + 'k' : ''}</small>
+
+          <div style="
+            width:100%;
+            height:${height}px;
+            background:#39845a;
+            border-radius:4px 4px 0 0;
+          "></div>
+
+          <small style="
+            font-size:9px;
+            color:#666;
+            margin-top:5px;
+            white-space:nowrap;
+          ">${item.label}</small>
+        </div>
+      `;
+    }).join('')}
+  </div>
+
+  <small class="muted">
+    Chiffre d'affaires mensuel en FCFA (en milliers sur le graphique).
+  </small>
+</div>
   </div>
 </div>
       <div class="panel" style="margin-bottom:20px">
