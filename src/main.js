@@ -4309,13 +4309,24 @@ const monthCount = monthSales.length;
 const averageBasket = monthCount
   ? monthRevenue / monthCount
   : 0;
+const newClientsThisMonth = clientsData.filter(client => {
+  if (!client.createdAt) return false;
 
-const newClientsThisMonth = clientsData.filter(client =>
-  client.createdAt &&
-  client.createdAt.startsWith(
-    `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`
-  )
-).length;
+  const date = new Date(client.createdAt + 'T00:00:00');
+
+  if (salesPeriod === 'month') {
+    return date.getFullYear() === currentYear &&
+      date.getMonth() === currentMonth;
+  }
+
+  if (salesPeriod === 'quarter') {
+    return date.getFullYear() === currentYear &&
+      Math.floor(date.getMonth() / 3) ===
+      Math.floor(currentMonth / 3);
+  }
+
+  return date.getFullYear() === currentYear;
+}).length;
 
 const manualTasks = (db.tasks || []);
 const calendarTasks = (db.cropCalendars || []);
