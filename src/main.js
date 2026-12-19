@@ -4308,9 +4308,7 @@ const monthCount = periodSales.length;
 
 const averageBasket = monthCount
   ? monthRevenue / monthCount
-  : 0; averageBasket = monthCount
-  ? monthRevenue / monthCount
-  : 0;
+  : 0; 
     // COMPARAISON AVEC LA PERIODE PRECEDENTE
 
 let previousStart;
