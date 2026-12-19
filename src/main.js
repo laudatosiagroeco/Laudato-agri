@@ -4280,11 +4280,23 @@ const periodLabels = {
   quarter: 'Trimestriel',
   year: 'Annuel'
 };
-const monthSales = salesData.filter(sale => {
+const periodSales = salesData.filter(sale => {
   if (!sale.date) return false;
+
   const date = new Date(sale.date + 'T00:00:00');
-  return date.getFullYear() === currentYear &&
-    date.getMonth() === currentMonth;
+
+  if (salesPeriod === 'month') {
+    return date.getFullYear() === currentYear &&
+      date.getMonth() === currentMonth;
+  }
+
+  if (salesPeriod === 'quarter') {
+    return date.getFullYear() === currentYear &&
+      Math.floor(date.getMonth() / 3) ===
+      Math.floor(currentMonth / 3);
+  }
+
+  return date.getFullYear() === currentYear;
 });
 
 const monthRevenue = monthSales.reduce(
