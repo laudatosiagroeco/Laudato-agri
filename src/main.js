@@ -1775,6 +1775,12 @@ function render() {
     render();
   })
 );
+  app.querySelectorAll('[data-sales-period]').forEach(b =>
+  b.addEventListener('click', () => {
+    window.salesPeriod = b.dataset.salesPeriod;
+    render();
+  })
+);
 
   app.querySelector('#menuBtn')?.addEventListener('click', () =>
     app.querySelector('.sidebar').classList.toggle('show')
