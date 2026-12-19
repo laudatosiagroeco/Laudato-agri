@@ -6009,6 +6009,7 @@ if (existingItem) {
       address: '',
       type: 'Autre',
       source: 'Vente',
+      createdAt: new Date().toISOString().slice(0, 10),
       notes: 'Client ajouté automatiquement depuis une vente.'
     });
   }
