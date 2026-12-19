@@ -4308,7 +4308,42 @@ const monthCount = periodSales.length;
 
 const averageBasket = monthCount
   ? monthRevenue / monthCount
+  : 0; averageBasket = monthCount
+  ? monthRevenue / monthCount
   : 0;
+    // COMPARAISON AVEC LA PERIODE PRECEDENTE
+
+let previousStart;
+let previousEnd;
+
+if (salesPeriod === 'month') {
+  previousStart = new Date(currentYear, currentMonth - 1, 1);
+  previousEnd = new Date(currentYear, currentMonth, 1);
+} else if (salesPeriod === 'quarter') {
+  const currentQuarterStart = Math.floor(currentMonth / 3) * 3;
+  previousStart = new Date(currentYear, currentQuarterStart - 3, 1);
+  previousEnd = new Date(currentYear, currentQuarterStart, 1);
+} else {
+  previousStart = new Date(currentYear - 1, 0, 1);
+  previousEnd = new Date(currentYear, 0, 1);
+}
+
+const previousSales = salesData.filter(sale => {
+  if (!sale.date) return false;
+
+  const date = new Date(sale.date + 'T00:00:00');
+
+  return date >= previousStart && date < previousEnd;
+});
+
+const previousRevenue = previousSales.reduce(
+  (sum, sale) => sum + (Number(sale.amount) || 0),
+  0
+);
+
+const revenueDifference = previousRevenue
+  ? ((monthRevenue - previousRevenue) / previousRevenue) * 100
+  : null;
 const newClientsThisMonth = clientsData.filter(client => {
   if (!client.createdAt) return false;
 
