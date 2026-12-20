@@ -6004,7 +6004,16 @@ crops: [
   ['expectedHarvest', 'Date prévue de récolte'],
   ['notes', 'Observations agronomiques']
 ],
-  
+  harvests: [
+  ['type', 'Type de récolte (Prévision / Réelle)'],
+  ['crop', 'Culture'],
+  ['plot', 'Parcelle'],
+  ['date', 'Date de récolte'],
+  ['quantity', 'Quantité récoltée ou prévue'],
+  ['unit', 'Unité (kg, tonnes, caisses)'],
+  ['losses', 'Pertes après récolte'],
+  ['notes', 'Observations']
+],
     animals: [
       ['species', 'Espèce'],
       ['count', 'Effectif'],
