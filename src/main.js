@@ -6115,6 +6115,13 @@ if (id && !existingItem) return;
         ${fields.map(([key, label]) => `
          <label>
   ${esc(label)}
+  ${kind === 'harvests' && key === 'type' ? `
+  <select name="type" required>
+    <option value="">Choisir le type</option>
+    <option value="Prévisionnelle" ${existingItem?.type === 'Prévisionnelle' ? 'selected' : ''}>Prévisionnelle</option>
+    <option value="Réelle" ${existingItem?.type === 'Réelle' ? 'selected' : ''}>Réelle</option>
+  </select>
+` : 
   ${kind === 'crops' && key === 'name' ? `
     <select name="name" required>
       <option value="">Choisir une culture</option>
