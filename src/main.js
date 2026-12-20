@@ -1328,7 +1328,7 @@ function normalize(data) {
   result.farm = { ...clone(empty.farm), ...(data?.farm || {}) };
 
   for (const key of [
-    'plots', 'crops', 'animals', 'stocks',
+    'plots', 'crops','harvests', 'animals', 'stocks',
     'sales', 'clients','clientActivities', 'expenses', 'tasks',
     'cropCalendars', 'cropLogs'
   ]) {
