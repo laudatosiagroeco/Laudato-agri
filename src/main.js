@@ -5418,7 +5418,14 @@ ${nextClientFollowUp ? `
   `;
 }
   
-  
+  if (page === 'harvests')
+  return listPage(
+    'Récoltes prévisionnelles et réelles',
+    'harvests',
+    'Enregistrer une récolte',
+    ['type', 'crop', 'plot', 'date', 'quantity', 'unit', 'losses'],
+    ['Type', 'Culture', 'Parcelle', 'Date', 'Quantité', 'Unité', 'Pertes']
+  );
 
   if (page === 'expenses')
     return listPage('Dépenses enregistrées', 'expenses',
