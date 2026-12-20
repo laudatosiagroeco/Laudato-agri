@@ -6145,6 +6145,16 @@ if (id && !existingItem) return;
           </option>
         `).join('')}
     </select>
+    ` : kind === 'harvests' && key === 'plot' ? `
+  <select name="plot" required>
+    <option value="">Choisir une parcelle</option>
+    ${(db.plots || []).map(plot => `
+      <option value="${esc(plot.name)}"
+        ${existingItem?.plot === plot.name ? 'selected' : ''}>
+        ${esc(plot.name)}
+      </option>
+    `).join('')}
+  </select>
   ` : kind === 'crops' && key === 'plot' ? `
     <select name="plot" required>
       <option value="">Choisir une parcelle</option>
