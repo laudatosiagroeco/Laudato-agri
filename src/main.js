@@ -6122,6 +6122,19 @@ if (id && !existingItem) return;
     <option value="Réelle" ${existingItem?.type === 'Réelle' ? 'selected' : ''}>Réelle</option>
   </select>
 ` : 
+    
+  ${kind === 'harvests' && key === 'crop' ? `
+  <select name="crop" required>
+    <option value="">Choisir une culture</option>
+    ${(db.crops || []).map(crop => `
+      <option value="${esc(crop.name)}"
+        ${existingItem?.crop === crop.name ? 'selected' : ''}>
+        ${esc(crop.name)}
+        ${crop.variety ? ' — ' + esc(crop.variety) : ''}
+      </option>
+    `).join('')}
+  </select>
+` : 
   ${kind === 'crops' && key === 'name' ? `
     <select name="name" required>
       <option value="">Choisir une culture</option>
