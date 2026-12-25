@@ -6112,129 +6112,119 @@ if (id && !existingItem) return;
 }</h3>
 
       <form id="itemForm">
-        ${fields.map(([key, label]) => `
-         <label>
-  ${esc(label)}
-  ${kind === 'harvests' && key === 'type' ? `
-  <select name="type" required>
-    <option value="">Choisir le type</option>
-    <option value="Prévisionnelle" ${existingItem?.type === 'Prévisionnelle' ? 'selected' : ''}>Prévisionnelle</option>
-    <option value="Réelle" ${existingItem?.type === 'Réelle' ? 'selected' : ''}>Réelle</option>
-  </select>
-` : 
-    
-  ${kind === 'harvests' && key === 'crop' ? `
-  <select name="crop" required>
-    <option value="">Choisir une culture</option>
-    ${(db.crops || []).map(crop => `
-      <option value="${esc(crop.name)}"
-        ${existingItem?.crop === crop.name ? 'selected' : ''}>
-        ${esc(crop.name)}
-        ${crop.variety ? ' — ' + esc(crop.variety) : ''}
-      </option>
-    `).join('')}
-  </select>
-` : 
-  ${kind === 'crops' && key === 'name' ? `
-    <select name="name" required>
-      <option value="">Choisir une culture</option>
-      ${Object.values(catalogData)
-        .map(crop => `
-          <option value="${esc(crop.name)}">
-            ${esc(crop.name)}
+        
+${fields.map(([key, label]) => `
+  <label>
+    ${esc(label)}
+    ${kind === 'harvests' && key === 'type' ? `
+      <select name="type" required>
+        <option value="">Choisir le type</option>
+        <option value="Prévisionnelle" ${existingItem?.type === 'Prévisionnelle' ? 'selected' : ''}>Prévisionnelle</option>
+        <option value="Réelle" ${existingItem?.type === 'Réelle' ? 'selected' : ''}>Réelle</option>
+      </select>
+    ` : kind === 'harvests' && key === 'crop' ? `
+      <select name="crop" required>
+        <option value="">Choisir une culture</option>
+        ${(db.crops || []).map(crop => `
+          <option value="${esc(crop.name)}" ${existingItem?.crop === crop.name ? 'selected' : ''}>
+            ${esc(crop.name)} ${crop.variety ? '— ' + esc(crop.variety) : ''}
           </option>
         `).join('')}
-    </select>
+      </select>
     ` : kind === 'harvests' && key === 'plot' ? `
-  <select name="plot" required>
-    <option value="">Choisir une parcelle</option>
-    ${(db.plots || []).map(plot => `
-      <option value="${esc(plot.name)}"
-        ${existingItem?.plot === plot.name ? 'selected' : ''}>
-        ${esc(plot.name)}
-      </option>
-    `).join('')}
-  </select>
-  ` : kind === 'crops' && key === 'plot' ? `
-    <select name="plot" required>
-      <option value="">Choisir une parcelle</option>
-      ${(db.plots || []).map(plot => `
-        <option value="${esc(plot.name)}">
-          ${esc(plot.name)}
-        </option>
-      `).join('')}
-    </select>
-      ` : kind === 'cropLogs' && key === 'cropId' ? `
-    <select name="cropId" required>
-      <option value="">Choisir une culture</option>
-      ${(db.crops || []).map(crop => `
-        <option value="${esc(crop.id)}">
-          ${esc(crop.name)}
-          ${crop.variety ? ' — ' + esc(crop.variety) : ''}
-          ${crop.plot ? ' · ' + esc(crop.plot) : ''}
-        </option>
-      `).join('')}
-    </select>
-      ` : kind === 'cropLogs' && key === 'type' ? `
-    <select name="type" required>
-      <option value="">Choisir le type d'intervention</option>
-      <option value="Observation">Observation</option>
-      <option value="Fertilisation organique">Fertilisation organique</option>
-      <option value="Traitement phytosanitaire biologique">Traitement phytosanitaire biologique</option>
-      <option value="Irrigation">Irrigation</option>
-      <option value="Désherbage et entretien">Désherbage et entretien</option>
-      <option value="Repiquage">Repiquage</option>
-      <option value="Récolte">Récolte</option>
-    </select>
-    ` : kind === 'clientActivities' && key === 'clientId' ? `
-    <select name="clientId" required>
-      <option value="">Choisir un client</option>
-      ${(db.clients || []).map(client => `
-        <option value="${client.id}"
-          ${String(existingItem?.clientId || clientId || '') === String(client.id) ? 'selected' : ''}>
-          ${esc(client.name)}
-        </option>
-      `).join('')}
-    </select>
-  ` : kind === 'clientActivities' && key === 'type' ? `
-    <select name="type" required>
-      <option value="Appel" ${existingItem?.type === 'Appel' ? 'selected' : ''}>Appel téléphonique</option>
-<option value="WhatsApp" ${existingItem?.type === 'WhatsApp' ? 'selected' : ''}>WhatsApp</option>
-<option value="Visite" ${existingItem?.type === 'Visite' ? 'selected' : ''}>Visite</option>
-<option value="E-mail" ${existingItem?.type === 'E-mail' ? 'selected' : ''}>E-mail</option>
-<option value="Autre" ${existingItem?.type === 'Autre' ? 'selected' : ''}>Autre</option>
-    </select>
-  ` : kind === 'clients' && key === 'type' ? `
-    <select name="type" required>
-            <option value="">Choisir le type de client</option>
-      <option value="Particulier" ${existingItem?.type === 'Particulier' ? 'selected' : ''}>Particulier</option>
-      <option value="Commerçant" ${existingItem?.type === 'Commerçant' ? 'selected' : ''}>Commerçant</option>
-      <option value="Restaurant" ${existingItem?.type === 'Restaurant' ? 'selected' : ''}>Restaurant</option>
-      <option value="Grossiste" ${existingItem?.type === 'Grossiste' ? 'selected' : ''}>Grossiste</option>
-      <option value="Coopérative" ${existingItem?.type === 'Coopérative' ? 'selected' : ''}>Coopérative</option>
-      <option value="Autre" ${existingItem?.type === 'Autre' ? 'selected' : ''}>Autre</option>
-    </select>
-  ` : kind === 'clientActivities' && key === 'status' ? `
-    <select name="status" required>
-      <option value="À faire" ${existingItem?.status === 'À faire' ? 'selected' : ''}>À faire</option>
-      <option value="Effectuée" ${existingItem?.status === 'Effectuée' ? 'selected' : ''}>Effectuée</option>
-    </select>
-  ` : key === 'status' ? `
-    <select name="status" required>
-      <option value="À faire">À faire</option>
-      <option value="En cours">En cours</option>
-      <option value="Terminé">Terminé</option>
-    </select>
-  ` : `
-    <input name="${key}"
-    value="${esc(existingItem?.[key] || '')}"
-      type="${['date','followUp', 'sowing', 'transplanting', 'expectedHarvest'].includes(key) ? 'date' :
-        ['area', 'count', 'quantity', 'amount','losses'].includes(key) ? 'number' : 'text'}"
-      ${['area', 'count', 'quantity', 'amount','losses'].includes(key) ? 'step="any"' : ''}
-      required="${['name', 'species', 'product', 'label', 'title','phone', 'type'].includes(key)}">
-  `}
-</label>
+      <select name="plot" required>
+        <option value="">Choisir une parcelle</option>
+        ${(db.plots || []).map(plot => `
+          <option value="${esc(plot.name)}" ${existingItem?.plot === plot.name ? 'selected' : ''}>
+            ${esc(plot.name)}
+          </option>
         `).join('')}
+      </select>
+    ` : kind === 'crops' && key === 'name' ? `
+      <select name="name" required>
+        <option value="">Choisir une culture</option>
+        ${Object.values(catalogData).map(crop => `
+          <option value="${esc(crop.name)}">${esc(crop.name)}</option>
+        `).join('')}
+      </select>
+    ` : kind === 'crops' && key === 'plot' ? `
+      <select name="plot" required>
+        <option value="">Choisir une parcelle</option>
+        ${(db.plots || []).map(plot => `
+          <option value="${esc(plot.name)}">${esc(plot.name)}</option>
+        `).join('')}
+      </select>
+    ` : kind === 'cropLogs' && key === 'cropId' ? `
+      <select name="cropId" required>
+        <option value="">Choisir une culture</option>
+        ${(db.crops || []).map(crop => `
+          <option value="${esc(crop.id)}">
+            ${esc(crop.name)}
+            ${crop.variety ? ' — ' + esc(crop.variety) : ''}
+            ${crop.plot ? ' · ' + esc(crop.plot) : ''}
+          </option>
+        `).join('')}
+      </select>
+    ` : kind === 'cropLogs' && key === 'type' ? `
+      <select name="type" required>
+        <option value="">Choisir le type d'intervention</option>
+        <option value="Observation">Observation</option>
+        <option value="Fertilisation organique">Fertilisation organique</option>
+        <option value="Traitement phytosanitaire biologique">Traitement phytosanitaire biologique</option>
+        <option value="Irrigation">Irrigation</option>
+        <option value="Désherbage et entretien">Désherbage et entretien</option>
+        <option value="Repiquage">Repiquage</option>
+        <option value="Récolte">Récolte</option>
+      </select>
+    ` : kind === 'clientActivities' && key === 'clientId' ? `
+      <select name="clientId" required>
+        <option value="">Choisir un client</option>
+        ${(db.clients || []).map(client => `
+          <option value="${client.id}" ${String(existingItem?.clientId || clientId || '') === String(client.id) ? 'selected' : ''}>
+            ${esc(client.name)}
+          </option>
+        `).join('')}
+      </select>
+    ` : kind === 'clientActivities' && key === 'type' ? `
+      <select name="type" required>
+        <option value="Appel" ${existingItem?.type === 'Appel' ? 'selected' : ''}>Appel téléphonique</option>
+        <option value="WhatsApp" ${existingItem?.type === 'WhatsApp' ? 'selected' : ''}>WhatsApp</option>
+        <option value="Visite" ${existingItem?.type === 'Visite' ? 'selected' : ''}>Visite</option>
+        <option value="E-mail" ${existingItem?.type === 'E-mail' ? 'selected' : ''}>E-mail</option>
+        <option value="Autre" ${existingItem?.type === 'Autre' ? 'selected' : ''}>Autre</option>
+      </select>
+    ` : kind === 'clients' && key === 'type' ? `
+      <select name="type" required>
+        <option value="">Choisir le type de client</option>
+        <option value="Particulier" ${existingItem?.type === 'Particulier' ? 'selected' : ''}>Particulier</option>
+        <option value="Commerçant" ${existingItem?.type === 'Commerçant' ? 'selected' : ''}>Commerçant</option>
+        <option value="Restaurant" ${existingItem?.type === 'Restaurant' ? 'selected' : ''}>Restaurant</option>
+        <option value="Grossiste" ${existingItem?.type === 'Grossiste' ? 'selected' : ''}>Grossiste</option>
+        <option value="Coopérative" ${existingItem?.type === 'Coopérative' ? 'selected' : ''}>Coopérative</option>
+        <option value="Autre" ${existingItem?.type === 'Autre' ? 'selected' : ''}>Autre</option>
+      </select>
+    ` : kind === 'clientActivities' && key === 'status' ? `
+      <select name="status" required>
+        <option value="À faire" ${existingItem?.status === 'À faire' ? 'selected' : ''}>À faire</option>
+        <option value="Effectuée" ${existingItem?.status === 'Effectuée' ? 'selected' : ''}>Effectuée</option>
+      </select>
+    ` : key === 'status' ? `
+      <select name="status" required>
+        <option value="À faire">À faire</option>
+        <option value="En cours">En cours</option>
+        <option value="Terminé">Terminé</option>
+      </select>
+    ` : `
+      <input name="${key}"
+        value="${esc(existingItem?.[key] || '')}"
+        type="${['date', 'followUp', 'sowing', 'transplanting', 'expectedHarvest'].includes(key) ? 'date' :
+          ['area', 'count', 'quantity', 'amount', 'losses'].includes(key) ? 'number' : 'text'}"
+        ${['area', 'count', 'quantity', 'amount', 'losses'].includes(key) ? 'step="any"' : ''}
+        required="${['name', 'species', 'product', 'label', 'title', 'phone', 'type'].includes(key)}">
+    `}
+  </label>
+`).join('')}
+
 
         <div class="button-row">
           <button class="primary" type="submit">Enregistrer</button>
