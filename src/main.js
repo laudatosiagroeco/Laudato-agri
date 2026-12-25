@@ -6229,8 +6229,8 @@ if (id && !existingItem) return;
     <input name="${key}"
     value="${esc(existingItem?.[key] || '')}"
       type="${['date','followUp', 'sowing', 'transplanting', 'expectedHarvest'].includes(key) ? 'date' :
-        ['area', 'count', 'quantity', 'amount'].includes(key) ? 'number' : 'text'}"
-      ${['area', 'count', 'quantity', 'amount'].includes(key) ? 'step="any"' : ''}
+        ['area', 'count', 'quantity', 'amount','losses'].includes(key) ? 'number' : 'text'}"
+      ${['area', 'count', 'quantity', 'amount','losses'].includes(key) ? 'step="any"' : ''}
       required="${['name', 'species', 'product', 'label', 'title','phone', 'type'].includes(key)}">
   `}
 </label>
